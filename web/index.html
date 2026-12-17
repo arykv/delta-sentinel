@@ -270,9 +270,15 @@ body.simple .sp-lock .act{background:#15161a;border:1px solid #33343b;border-rad
 <main id="v-sup" class="hide">
   <div class="panel" id="sp-top" style="border-color:#2b3a52">
     <div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div style="max-width:880px"><h1 class="simple-only s2-h1">Each bot passes its own check. Together they can break your loss limit.</h1><p class="simple-only s2-sub">Sentinel checks the whole account before any bot's order reaches Delta.</p><h2 id="sp-hook" class="simple-only hide" aria-live="polite"></h2><h3 class="simple-only sp-intro">Before a bot's order goes in, Sentinel tests your whole account against your loss budget and gives one clear answer.</h3><h3 class="adv" style="font-size:18px;margin-bottom:4px">Sentinel supervises all your trading bots as one portfolio.</h3>
+      <div style="max-width:880px"><p class="tm-line rv">Team Claudus · Masters' Union<span class="tm-uid">team uid TM-7D302AB97D3</span></p><h1 class="simple-only s2-h1 rv">Each bot passes its own check.<br><span class="s2-h1b">Together they can break your loss limit.</span></h1><p class="simple-only s2-sub rv" style="--d:.08s">Sentinel checks the whole account before any bot's order reaches Delta, and answers in one word.</p>
+      <div class="s2-proof simple-only" role="list" aria-label="Evidence">
+        <button type="button" role="listitem" class="pf rv" style="--d:.14s" data-go="evidence"><span class="pk">Account replay</span><span class="pn"><b data-cnt="-4.46" data-dp="2" data-sfx="%">−4.46%</b><s>vs −47.07%</s></span><span class="pt">$40,000 account, 17 Sep – 10 Dec: Sentinel v3 against the same two bots with no control.</span></button>
+        <button type="button" role="listitem" class="pf rv" style="--d:.2s" data-go="delta"><span class="pk">Volume for Delta</span><span class="pn"><b data-cnt="22" data-pfx="+" data-sfx="%">+22%</b><s>BTC traded</s></span><span class="pt">More than a hard account limit, with 0 orders over budget, across 2,017 replayed hours.</span></button>
+        <button type="button" role="listitem" class="pf rv" style="--d:.26s" data-go="gate"><span class="pk">Real Delta order</span><span class="pn"><b>50 → 48</b><s>contracts</s></span><span class="pt">Sentinel resized a short strangle on Delta's testnet; call order 2182448417 filled 48 @ 405.</span></button>
+        <button type="button" role="listitem" class="pf rv" style="--d:.32s" data-go="delta"><span class="pk">Marketplace today</span><span class="pn"><b data-cnt="2427">2,427</b><s>subscriptions</s></span><span class="pt">Across 15 strategies on Delta's public API, each risk-checked on its own today.</span></button>
+      </div><h2 id="sp-hook" class="simple-only hide" aria-live="polite"></h2><h3 class="simple-only sp-intro">Before a bot's order goes in, Sentinel tests your whole account against your loss budget and gives one clear answer.</h3><h3 class="adv" style="font-size:18px;margin-bottom:4px">Sentinel supervises all your trading bots as one portfolio.</h3>
         <div class="muted adv">Two bots can each look safe on their own while together they break your risk limit. Pick a book, set your budget, move the market: every risk number below is recomputed on the server from the positions shown (on a historical book, the AI verdict is the one the frozen v3 run logged at that hour). Paper only: nothing here sends an order. The option orders shown are previews of the Delta bodies; this prototype's testnet connection sends only BTCUSD perpetual orders, from the Order gate tab.</div></div>
-      <div class="row"><span id="sp-kind" class="adv"></span><button class="act" id="sp-reset" title="Restore the chosen book and default settings">Reset demo</button></div>
+      <div class="row"><span id="sp-kind" class="adv"></span><button class="act" id="sp-tour" type="button" title="A guided tour of this screen, step by step"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>3-minute tour</button><button class="act" id="sp-reset" title="Restore the chosen book and default settings">Reset demo</button></div>
     </div>
     <div class="spctl">
       <label class="wide"><span>1 · Book</span><select id="sp-preset"></select></label>
@@ -1376,8 +1382,9 @@ function spRender(){
 function spQPill(){const el=$("#sp-qpill");if(!el)return;const L=(SP.presets||[]).find(p=>p.id==="live"&&p.t0);
   if(!L){el.textContent=SP.liveErr?"Paper mode · live quotes unavailable":"Paper mode";el.classList.remove("hide");return}
   const m=Math.max(0,Math.round((Date.now()/1000-L.t0)/60)),ph=window.matchMedia&&matchMedia("(max-width:700px)").matches;
-  el.textContent=ph?`Paper · ${m}m`:`Paper mode · Live Delta quotes · ${m} min ago`;el.title=`Latest Delta India quotes: ${utc(L.t0)}`;el.classList.remove("hide")}
-setInterval(()=>{try{spQPill()}catch(e){}},30000);
+  const md=!ph&&window.matchMedia&&matchMedia("(max-width:1399px)").matches;
+  el.textContent=ph?`Paper · ${m}m`:md?`Paper · Delta quotes ${m} min ago`:`Paper mode · Live Delta quotes · ${m} min ago`;el.title=`Latest Delta India quotes: ${utc(L.t0)}`;el.classList.remove("hide")}
+setInterval(()=>{try{spQPill()}catch(e){}},30000);addEventListener("resize",()=>{try{spQPill()}catch(e){}});
 function spSimple(){spQPill();const el=$("#sp-sbook"),d=SP.res,s=SP.st;if(!el||!d)return;
   const has=!!(s.order&&d.order);el.classList.toggle("hide",has);if(has){el.innerHTML="";return}
   const over=d.stress>d.budget+1e-6,mv=[s.move?`BTC ${s.move>0?"+":""}${s.move}%`:"",s.iv?`implied vol ${s.iv>0?"+":""}${s.iv} pts`:"",s.h?`${s.h} h later`:""].filter(Boolean).join(", ")||"no move yet";
@@ -1428,7 +1435,7 @@ function spXbot(){
     const arr='<div class="s2-arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></div>';
     const three=`${card("1 · Existing positions",o.stress_before,0)}${arr}${card(`2 · New order alone · ${btc(o.requested)} BTC`,o.stress_alone,0)}${arr}${card("3 · Both together",o.stress_full,!fit(o.stress_full))}`;
     const head=pend?"Checking…":F.fin>0?`Allow ${btc(F.fin)} BTC`:F.decision==="HOLD"?"Wait for fresh quotes":"Send nothing new";
-    const story=`<div class="s2-strip">${three}${arr}<div class="s2-card dec"><div class="l">4 · Sentinel's decision</div><div style="margin-top:12px"><span class="s2-badge c-${hP?"HEDGE":dc}">${pend?"Checking":hP?"HEDGE":F.decision}</span></div><div class="n">${hP?`Keep ${btc(hw.size)} BTC + wings`:head}</div><div class="st">${hP?`Wings ~${susd(hw.premium_paid)} · worst loss ${susd(hw.stress_after)}`:`Requested ${btc(o.requested)} BTC`}</div></div></div>`;
+    const story=`<div class="s2-strip">${three}${arr}<div class="s2-card dec d-${pend?"pending":hP?"HEDGE":dc}"><div class="l">4 · Sentinel's decision</div><div style="margin-top:12px"><span class="s2-badge c-${hP?"HEDGE":dc}">${pend?"Checking":hP?"HEDGE":F.decision}</span></div><div class="n">${hP?`Keep ${btc(hw.size)} BTC + wings`:head}</div><div class="st">${hP?`Wings ~${susd(hw.premium_paid)} · worst loss ${susd(hw.stress_after)}`:`Requested ${btc(o.requested)} BTC`}</div></div></div>`;
     const TIP={APPROVE:"The whole order fits your budget.",REDUCE:"A smaller size fits: send that.",HEDGE:"Keep the size and buy protection.",BLOCK:"Nothing new is sent.",HOLD:"Prices are too old: wait for fresh quotes."};
     const legend=`<div class="s2-legend"><span class="s2-lab">Decision framework</span><div class="s2-pills" role="list" aria-label="Sentinel's possible answers">${["APPROVE","REDUCE","HEDGE","BLOCK","HOLD"].map(a=>`<span role="listitem" class="s2-pill p-${a}${!pend&&a===(hP?"HEDGE":F.decision)?" on":""}" title="${TIP[a]}"${!pend&&a===(hP?"HEDGE":F.decision)?' aria-current="true"':""}>${a}${a==="HEDGE"&&hedgeOn&&!hP?' <i class="c-HEDGE">· second choice</i>':""}${a===F.decision&&hP?' <i>· second choice</i>':""}</span>`).join("")}</div></div>`;
     const A=(o.alternatives||[]).find(x=>!x.cuts&&x.kept_fraction==null&&!x.hedge_legs&&x.hedge_btc==null&&Math.abs(x.size-F.fin)<1e-9);
@@ -1891,7 +1898,7 @@ async function boot(){
 boot();setInterval(()=>{if(view==="gate")refresh()},1500);
 conn();setInterval(conn,60000);
 </script>
-<div id="ver" class="small dim" style="text-align:center;padding:10px 0 16px"></div>
+<div class="small dim" style="text-align:center;padding:14px 0 0">Delta Sentinel · Team Claudus (Aryan Rao, Priyam Rupapara) · Masters' Union · <span class="tm-uid">team uid TM-7D302AB97D3</span></div><div id="ver" class="small dim" style="text-align:center;padding:4px 0 16px"></div>
 <script>fetch("/version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.public_commit)document.getElementById("ver").innerHTML=`Build: public commit <a href="https://github.com/arykv/delta-sentinel/commit/${v.public_commit}" target="_blank" rel="noopener">${v.public_commit}</a> · published ${v.published_utc} UTC`}).catch(()=>{})</script>
 <style>
 #sp-ask .sc-inline{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
@@ -1934,5 +1941,202 @@ conn();setInterval(conn,60000);
 @media (max-width:560px){#sc{right:12px;bottom:12px}#sc .sc-lbl{display:none}#sc-launch{padding:12px}
  #sc.open{left:8px;right:8px;bottom:8px}#sc-panel{width:auto;left:0;right:0;height:min(78vh,620px)}}
 </style>
+<style id="ui2">
+/* ---- UI v2: depth, nav pills, proof strip, motion ---- */
+:root{--g1:#16171b;--g2:#101114;--ln:#24252b;--ln2:#2f3037}
+body.simple{background:radial-gradient(1200px 520px at 78% -120px,rgba(76,141,255,.08),transparent 60%),radial-gradient(900px 420px at 0% -80px,rgba(62,207,142,.05),transparent 60%),#0b0c0e}
+body.simple header{background:rgba(11,12,14,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+@media(min-width:1000px){
+ body nav#tabs{align-self:center;min-height:0;background:rgba(22,23,27,.7);border:1px solid var(--ln);border-radius:999px;padding:4px;gap:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+ body nav#tabs button,body.simple nav#tabs .xt{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:7px 10px;font-size:13px;line-height:1;transition:background .2s,color .2s}
+ body.simple header{flex-wrap:nowrap;column-gap:10px;padding:0 16px}body.simple nav#tabs button{padding:7px 9px}body.simple #sp-reset{white-space:nowrap}body.simple header .brand{flex:none}body.simple nav#tabs{flex:0 1 auto;min-width:0}
+ body nav#tabs button:hover{background:rgba(255,255,255,.05)}
+ body nav#tabs button.on{background:#ededf0;color:#0d0e11}
+ body nav#tabs button svg{width:14px;height:14px;flex:none;opacity:.85}
+}
+nav#tabs button svg{display:none}@media(min-width:1000px){nav#tabs button svg{display:block}}
+.s2-h1{font-size:44px;line-height:1.1;letter-spacing:-.028em;font-weight:650}
+.s2-h1b{color:#f2555a}
+body.simple .s2-proof{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 4px;max-width:none}
+#sp-top>.row{flex-wrap:nowrap!important;gap:16px}#sp-top>.row>div:first-child{max-width:none!important;flex:1;min-width:0}
+.pf{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,var(--g1),var(--g2));border:1px solid var(--ln);box-shadow:inset 0 1px 0 rgba(255,255,255,.035);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.pf:hover{transform:translateY(-2px);border-color:var(--ln2);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 30px -18px rgba(0,0,0,.9)}
+.pf:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}
+.pf .pk{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#8b8d96}
+.pf .pn{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pf .pn b{font-size:28px;font-weight:650;letter-spacing:-.02em;color:#ededf0;font-variant-numeric:tabular-nums}.pf .pn s{text-decoration:none;font-size:13px;color:#8b8d96}
+.pf:nth-child(1) .pn b{color:#3ecf8e}.pf:nth-child(2) .pn b{color:#4c8dff}
+.pf .pt{font-size:12.5px;line-height:1.45;color:#9a9ca5}
+@media(max-width:999px){.s2-proof{grid-template-columns:repeat(2,minmax(0,1fr))}.s2-h1{font-size:30px}}
+@media(max-width:560px){.s2-proof{gap:8px}.pf{padding:12px}.pf .pn b{font-size:22px}.pf .pt{display:none}.s2-h1{font-size:25px}}
+/* depth on the decision UI */
+.s2-card,.s2-box,.s2-auto,.s2-why,body.simple #sp-top{background:linear-gradient(180deg,var(--g1),var(--g2));border-color:var(--ln);box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+.s2-card,.s2-box{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .3s}
+.s2-card:hover,.s2-box:hover{border-color:var(--ln2)}
+.s2-card.dec{position:relative;overflow:hidden}
+.s2-card.dec::after{content:"";position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;filter:blur(50px);opacity:.22;pointer-events:none;transition:background .4s}
+.s2-card.dec.d-APPROVE{border-color:rgba(62,207,142,.45)}.s2-card.dec.d-APPROVE::after{background:#3ecf8e}
+.s2-card.dec.d-REDUCE{border-color:rgba(245,165,36,.45)}.s2-card.dec.d-REDUCE::after{background:#f5a524}
+.s2-card.dec.d-HEDGE{border-color:rgba(76,141,255,.5)}.s2-card.dec.d-HEDGE::after{background:#4c8dff}
+.s2-card.dec.d-BLOCK{border-color:rgba(242,85,90,.45)}.s2-card.dec.d-BLOCK::after{background:#f2555a}
+.s2-card.dec.d-HOLD::after{background:#8b8d96}
+html.anim .s2-bar i{transform-origin:left;animation:barIn .7s cubic-bezier(.2,.8,.2,1) both}
+.s2-btn{transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}.s2-btn:active{transform:scale(.97)}
+.s2-btn.pri{box-shadow:0 6px 20px -10px rgba(237,237,240,.45)}
+/* motion: reveal on load, a pulse when the answer changes */
+html.anim .rv{animation:rvIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.s2-card.dec.chg{animation:decIn .55s cubic-bezier(.2,.8,.2,1)}
+.s2-act.chg>.s2-box{animation:rvIn .5s cubic-bezier(.2,.8,.2,1) both}.s2-act.chg>.s2-box+.s2-box{animation-delay:.06s}
+@keyframes rvIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes decIn{0%{transform:scale(.97);opacity:.4}60%{transform:scale(1.01);opacity:1}100%{transform:none}}
+@keyframes barIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.rv,.s2-card.dec.chg,.s2-act.chg>.s2-box,.s2-bar i{animation:none!important}.pf,.s2-card,.s2-box{transition:none}}
+</style>
+<script>
+(function(){
+ // entrance motion only on first load, and always switched off after 1.5 s so content can never stay hidden
+ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("anim");setTimeout(()=>document.documentElement.classList.remove("anim"),1500)}
+ const I={sup:'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>',delta:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',how:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
+  gate:'<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/>',evidence:'<path d="M9 4h6l1 2h3v14H5V6h3l1-2Z"/><path d="M9 13l2 2 4-4"/>',
+  v3:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',replay:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="m10 9 5 3-5 3V9Z"/>'};
+ document.querySelectorAll("#tabs button[data-v]").forEach(b=>{const p=I[b.dataset.v];if(p&&!b.querySelector("svg"))b.insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`)});
+ document.querySelectorAll(".pf[data-go]").forEach(b=>b.onclick=()=>{const t=document.querySelector(`#tabs button[data-v="${b.dataset.go}"]`);if(t){t.click();scrollTo({top:0,behavior:"smooth"})}});
+ const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!red)document.querySelectorAll("[data-cnt]").forEach(el=>{const to=+el.dataset.cnt,dp=+(el.dataset.dp||0),pf=el.dataset.pfx||"",sf=el.dataset.sfx||"",fmt=v=>(v<0?"−":pf)+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:dp,maximumFractionDigits:dp})+sf,t0=performance.now()+250,D=1100;
+  const fin=el.textContent;let done=false;const step=t=>{if(done)return;const k=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=k>=1?fin:fmt(to*e);if(k<1)requestAnimationFrame(step);else done=true};requestAnimationFrame(step);setTimeout(()=>{done=true;el.textContent=fin},1600)});
+ // pulse the decision only when the answer changes
+ const box=document.getElementById("sp-xbot");if(box){let last="";new MutationObserver(()=>{const c=box.querySelector(".s2-card.dec");if(!c)return;const k=[...c.classList].find(x=>x.startsWith("d-"))+"|"+(c.querySelector(".n")||{}).textContent;
+  if(last&&k.split("|")[0]!==last.split("|")[0]){c.classList.add("chg");const a=box.querySelector(".s2-act");if(a)a.classList.add("chg")}last=k}).observe(box,{childList:true})}
+})();
+</script>
+<style id="tour">
+.tm-line{margin:0 0 14px;font-size:12px;letter-spacing:.02em;color:#9a9ca5;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.tm-uid{font:500 10.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#7d7f88}
+#sp-tour{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#sp-top>.row>.row{flex:none;flex-wrap:nowrap;gap:8px}
+body.simple #sp-tour{background:#15161a;border:1px solid #26272d;border-radius:8px;color:#ededf0;margin-top:18px}
+body.simple #sp-top>.row{position:relative}
+@media(min-width:701px){body.simple #sp-top>.row>.row{position:absolute;top:0;right:0}body.simple #sp-top .tm-line{min-height:31px;align-items:center;padding-right:250px}body.simple #sp-top #sp-tour,body.simple #sp-top #sp-reset{margin-top:0}}
+@media(max-width:700px){body.simple #sp-top>.row>.row{position:absolute;top:-2px;right:0;gap:6px}body.simple #sp-top #sp-reset{position:static;margin:0}body.simple #sp-top #sp-tour{margin:0;padding:3px 8px;font-size:11px;gap:5px}body.simple #sp-top .tm-line{margin:0;padding-top:36px}body.simple #sp-top .s2-h1{margin-top:10px}}
+@media(min-width:1000px) and (max-width:1599px){body nav#tabs button svg{display:none!important}}
+@media(min-width:1000px) and (max-width:1199px){body.simple header{flex-wrap:wrap;row-gap:0;padding:0 16px 8px}body.simple nav#tabs{order:9;flex:0 0 auto;margin:0 auto}body.simple #sp-qpill{margin-left:auto}}
+@media(max-width:999px){body.simple .s2-proof{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#tr-spot{position:fixed;z-index:9500;border-radius:14px;box-shadow:0 0 0 200vmax rgba(5,6,8,.62),0 0 0 1.5px rgba(237,237,240,.55);pointer-events:none;transition:top .3s cubic-bezier(.2,.8,.2,1),left .3s cubic-bezier(.2,.8,.2,1),width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1)}
+#tr-tip{position:fixed;z-index:9600;width:min(360px,calc(100vw - 24px));box-sizing:border-box;background:#15161a;border:1px solid #2f3037;border-radius:14px;padding:16px 18px 14px;box-shadow:0 24px 60px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04);color:#ededf0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;transition:top .3s cubic-bezier(.2,.8,.2,1),left .3s cubic-bezier(.2,.8,.2,1)}
+#tr-tip:focus{outline:none}
+#tr-tip .tk{font:500 11px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:#8b8d96;text-transform:uppercase}
+#tr-tip h4{margin:6px 0 6px;font-size:16px;font-weight:650;letter-spacing:-.01em}
+#tr-tip p{margin:0;font-size:13.5px;line-height:1.5;color:#b9bbc3}
+#tr-tip .tf{display:flex;align-items:center;gap:8px;margin-top:14px}
+#tr-tip .td{display:flex;gap:5px;flex:1}#tr-tip .td i{width:6px;height:6px;border-radius:50%;background:#33343b}#tr-tip .td i.on{background:#ededf0}
+#tr-tip button{font:600 13px inherit;font-family:inherit;border-radius:999px;padding:7px 14px;cursor:pointer;border:1px solid #2f3037;background:transparent;color:#ededf0}
+#tr-tip button.pri{background:#ededf0;color:#0d0e11;border-color:#ededf0}
+#tr-tip button.sk{border:0;padding:7px 4px;color:#8b8d96}
+#tr-tip button:hover{border-color:#4a4b53}#tr-tip button.pri:hover{background:#fff}
+#tr-tip button:focus-visible{outline:2px solid #4c8dff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#tr-spot,#tr-tip{transition:none}}
+</style>
+<script>
+(function(){
+ const STEPS=[
+  {s:"#sp-preset",t:"Pick a book",b:"A real replay hour, or Delta India's live quotes. On the 27 Oct book the straddle bot asks to sell while the strangle bot's position is still open."},
+  {s:"#sp-bud",t:"Set your risk budget",b:"The most you accept losing if BTC moves 5% either way with implied vol 10 points higher. Drag it: the server recomputes every number."},
+  {s:"#sp-xbot .s2-strip, #sp-after .s2-strip",t:"Check the whole account",b:"Positions alone, the new order alone, then both together. Each can pass on its own while the total breaks the budget."},
+  {s:"#sp-xbot .s2-card.dec",t:"Sentinel's answer",b:"One word and the size allowed: APPROVE, REDUCE, HEDGE, BLOCK or HOLD. The card takes the answer's colour."},
+  {s:"#sp-xbot .s2-auto",t:"REDUCE or HEDGE",b:"REDUCE sends a smaller size. HEDGE keeps more size and buys protective wings. Auto picks HEDGE only if it fits the budget, the extra size earns more than the wings cost, and the wings cost at most a quarter of the budget."},
+  {s:"#sp-xbot .s2-act",t:"Apply it",b:"Use REDUCE or Use HEDGE updates this paper book. This page is paper only: nothing is sent to Delta."},
+  {s:"#sc-launch",t:"Ask Sentinel",b:"Ask in plain words, for example “why REDUCE?” or “what if BTC drops 8%?” Gemini words Sentinel's computed answer; a reply with any number Sentinel did not compute is thrown out."},
+  {s:".s2-proof",t:"The evidence",b:"Replay results and the real testnet order. Click a card to open the study behind it."},
+  {s:"#tabs",t:"Go deeper",b:"Order gate runs the same check when a bot's alert arrives. Case for Delta, Evidence and Replay hold the studies and their numbers."}];
+ const red=matchMedia("(prefers-reduced-motion: reduce)").matches,$=q=>document.querySelector(q);
+ let on=false,i=0,spot,tip,tick,back;
+ const find=st=>[...document.querySelectorAll(st.s)].find(e=>e.getClientRects().length)||null;
+ const avail=()=>STEPS.map((x,k)=>find(x)?k:-1).filter(k=>k>=0);
+ function place(){if(!on)return;const el=find(STEPS[i]);if(!el){move(1);return}
+  const r=el.getBoundingClientRect(),P=6,vw=innerWidth,vh=innerHeight,t=Math.max(r.top-P,4),l=Math.max(r.left-P,4),
+   w=Math.min(r.right+P,vw-4)-l,h=Math.min(r.bottom+P,vh-4)-t;
+  Object.assign(spot.style,{top:t+"px",left:l+"px",width:Math.max(w,0)+"px",height:Math.max(h,0)+"px"});
+  const tw=tip.offsetWidth,th=tip.offsetHeight,G=12;let y;
+  if(t+h+G+th<=vh-8)y=t+h+G;else if(t-G-th>=8)y=t-G-th;else y=vh-th-G;
+  y=Math.min(Math.max(y,8),vh-th-8);const x=Math.min(Math.max(l,G),vw-tw-G);tip.style.top=y+"px";tip.style.left=x+"px"}
+ function render(){const A=avail(),k=A.indexOf(i),st=STEPS[i],last=k===A.length-1;
+  tip.innerHTML=`<div class="tk">Step ${k+1} of ${A.length}</div><h4 id="tr-h">${st.t}</h4><p>${st.b}</p><div class="tf"><div class="td" aria-hidden="true">${A.map(x=>`<i class="${x===i?"on":""}"></i>`).join("")}</div><button type="button" class="sk" data-a="x">Skip</button>${k>0?'<button type="button" data-a="b">Back</button>':""}<button type="button" class="pri" data-a="n">${last?"Done":"Next"}</button></div>`;
+  tip.querySelector('[data-a="n"]').focus({preventScroll:true})}
+ function show(n){i=n;const el=find(STEPS[i]);render();
+  if(el&&getComputedStyle(el).position!=="fixed")el.scrollIntoView({block:"center",behavior:red?"auto":"smooth"});
+  place();setTimeout(place,red?0:380)}
+ function move(d){const A=avail();if(!A.length){end();return}
+  let n=i+d;while(n>=0&&n<STEPS.length&&!A.includes(n))n+=d;
+  if(n>=STEPS.length){end();return}if(n<0)n=A[0];show(n)}
+ function key(e){if(!on)return;if(e.key==="Escape"){e.preventDefault();end();return}
+  const tg=e.target,typing=tg&&/^(INPUT|SELECT|TEXTAREA)$/.test(tg.tagName);if(typing)return;
+  if(e.key==="ArrowRight"){e.preventDefault();move(1)}else if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}}
+ function end(){if(!on)return;on=false;clearInterval(tick);removeEventListener("scroll",place,true);removeEventListener("resize",place);
+  document.removeEventListener("keydown",key);spot.remove();tip.remove();if(back&&back.focus)back.focus({preventScroll:true})}
+ function start(){if(on)return;const ae=document.activeElement;back=ae&&ae!==document.body?ae:$("#sp-tour");
+  if(!document.body.classList.contains("simple")){const b=$('[data-ui="simple"]');if(b)b.click()}
+  const pt=$('#tabs [data-v="sup"]');if(pt&&!pt.classList.contains("on"))pt.click();
+  let tries=0;const go=()=>{const A=avail();if(A.length<3&&tries++<20){setTimeout(go,150);return}if(!A.length)return;
+   on=true;spot=document.createElement("div");spot.id="tr-spot";spot.setAttribute("aria-hidden","true");
+   tip=document.createElement("div");tip.id="tr-tip";tip.setAttribute("role","dialog");tip.setAttribute("aria-labelledby","tr-h");tip.tabIndex=-1;
+   tip.onclick=e=>{const a=e.target.closest("button");if(!a)return;a.dataset.a==="n"?move(1):a.dataset.a==="b"?move(-1):end()};
+   document.body.append(spot,tip);addEventListener("scroll",place,{passive:true,capture:true});addEventListener("resize",place);
+   document.addEventListener("keydown",key);tick=setInterval(place,400);show(A[0])};go()}
+ const btn=$("#sp-tour");if(btn)btn.onclick=start;
+})();
+</script>
+<style id="spring">
+/* ---- tactile pills and spring motion (ideas from Ape AI's pressable pills and Q-Helios's springy controls; own code) ---- */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--ease-x:cubic-bezier(.16,1,.3,1)}
+@supports (transition-timing-function:linear(0,1)){:root{--spring:linear(0.0, 0.0723, 0.243, 0.4533, 0.6605, 0.8378, 0.9724, 1.0617, 1.1101, 1.1261, 1.1193, 1.099, 1.0727, 1.0463, 1.0232, 1.0054, 0.9934, 0.9867, 0.9841, 0.9847, 0.9871, 0.9903, 0.9937, 0.9967, 0.9991, 1.0007, 1.0016, 1.002, 1.002, 1.0017, 1.0013, 1.0008, 1.0005, 1.0002, 1)}}
+body.simple .s2-h1{font-weight:720;letter-spacing:-.038em}
+/* primary pills: keyline + solid lower lip; press sinks into the lip, release springs back */
+body.simple .s2-btn.pri,body.simple #sp-tour{border-radius:999px;border:1.5px solid transparent;transition:transform .55s var(--spring),box-shadow .2s,background .2s,filter .2s}
+body.simple .s2-btn.pri{background:#ededf0;color:#0d0e11;border-color:#c9cad0;box-shadow:0 2px 0 #8d8f98,0 10px 24px -14px rgba(237,237,240,.5)}
+body.simple #sp-tour{background:#2f6fe4;color:#fff;border-color:#1d4fae;box-shadow:0 2px 0 #163f8c,0 10px 24px -14px rgba(76,141,255,.7);font-weight:650}
+body.simple .s2-btn.pri:hover:not(:disabled),body.simple #sp-tour:hover{transform:translateY(-1px);filter:brightness(1.06)}
+body.simple .s2-btn.pri:hover:not(:disabled){box-shadow:0 3px 0 #8d8f98,0 14px 28px -14px rgba(237,237,240,.55)}
+body.simple #sp-tour:hover{box-shadow:0 3px 0 #163f8c,0 14px 28px -14px rgba(76,141,255,.8)}
+body.simple .s2-btn.pri:active:not(:disabled),body.simple #sp-tour:active{transform:translateY(2px) scale(.98);box-shadow:0 0 0 #8d8f98;transition:transform .08s,box-shadow .08s}
+body.simple #sp-tour:active{box-shadow:0 0 0 #163f8c}
+/* every other button: a soft press with a springy release */
+.act,.s2-btn:not(.pri),.s2-seg button,#tr-tip button,.vsw button,nav#tabs button,#sc-launch{transition:transform .5s var(--spring),background .2s,color .2s,border-color .2s,box-shadow .2s}
+.act:active,.s2-btn:not(.pri):active,.s2-seg button:active,#tr-tip button:active,.vsw button:active,nav#tabs button:active,#sc-launch:active{transform:scale(.95);transition:transform .08s}
+#sc-launch:hover{transform:translateY(-2px)}
+/* proof cards: one-pixel solid lip instead of soft elevation, springy lift */
+.pf{box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 1px 0 #2a2b31;transition:transform .55s var(--spring),border-color .25s,box-shadow .25s}
+.pf:hover{transform:translateY(-3px)}.pf:active{transform:translateY(0) scale(.98);transition:transform .08s}
+/* floating inset header on wide screens */
+@media(min-width:701px){body.simple header{margin:10px 12px 0;top:10px;border:1px solid #24252b;border-radius:16px;box-shadow:0 1px 0 #1a1b20,0 18px 40px -28px rgba(0,0,0,.9)}}
+/* spring slider: filled track, round knob that squashes while held and springs back */
+body.simple input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:transparent;cursor:pointer;--p:50%}
+body.simple input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,#4c8dff 0,#4c8dff var(--p),#2a2b31 var(--p),#2a2b31 100%)}
+body.simple input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:#2a2b31}
+body.simple input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:#4c8dff}
+body.simple input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dcdde2 70%);border:0;box-shadow:0 0 0 4px rgba(76,141,255,.18),0 2px 6px rgba(0,0,0,.5);transition:transform .5s var(--spring),box-shadow .25s}
+body.simple input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dcdde2 70%);border:0;box-shadow:0 0 0 4px rgba(76,141,255,.18),0 2px 6px rgba(0,0,0,.5);transition:transform .5s var(--spring),box-shadow .25s}
+body.simple input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.12);box-shadow:0 0 0 6px rgba(76,141,255,.22),0 2px 8px rgba(0,0,0,.5)}
+body.simple input[type=range]:hover::-moz-range-thumb{transform:scale(1.12)}
+body.simple input[type=range]:active::-webkit-slider-thumb{transform:scale(1.32,1.12);box-shadow:0 0 0 9px rgba(76,141,255,.25),0 2px 10px rgba(0,0,0,.5);transition:transform .12s,box-shadow .12s}
+body.simple input[type=range]:active::-moz-range-thumb{transform:scale(1.32,1.12)}
+body.simple input[type=range]:focus-visible{outline:none}body.simple input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #0d0e11,0 0 0 5px #4c8dff}
+.vpop{display:inline-block;animation:vPop .5s var(--spring)}
+@keyframes vPop{0%{transform:scale(1.14)}100%{transform:none}}
+#tr-tip.pop{animation:tPop .45s var(--ease-x)}
+@keyframes tPop{0%{opacity:0;filter:blur(5px);transform:translateY(6px) scale(.96)}100%{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.vpop,#tr-tip.pop{animation:none!important}body.simple .s2-btn.pri,body.simple #sp-tour,.act,.pf,#sc-launch,.s2-btn,body.simple input[type=range]::-webkit-slider-thumb{transition:none!important}}
+</style>
+<script>
+(function(){
+ const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function fill(r){const mn=+r.min||0,mx=+r.max||100,v=+r.value;r.style.setProperty("--p",((v-mn)/(mx-mn)*100).toFixed(2)+"%")}
+ const all=()=>document.querySelectorAll('input[type=range]');all().forEach(fill);
+ document.addEventListener("input",e=>{if(e.target.type==="range")fill(e.target)},true);
+ setInterval(()=>all().forEach(fill),600);   // programmatic resets do not fire input events
+ // pop the budget readout when it changes
+ const bv=document.getElementById("sv-bud");if(bv&&!red){let last=bv.textContent;new MutationObserver(()=>{if(bv.textContent===last)return;last=bv.textContent;bv.classList.remove("vpop");void bv.offsetWidth;bv.classList.add("vpop")}).observe(bv,{childList:true,characterData:true,subtree:true})}
+ // pop the tour card on every step
+ if(!red)new MutationObserver(()=>{const t=document.getElementById("tr-tip");if(t&&!t.dataset.obs){t.dataset.obs=1;new MutationObserver(()=>{t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop")}).observe(t,{childList:true})}}).observe(document.body,{childList:true});
+})();
+</script>
 </body>
 </html>
