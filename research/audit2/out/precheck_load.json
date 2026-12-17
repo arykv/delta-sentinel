@@ -1,0 +1,36 @@
+{
+ "generated_utc": "2026-12-17 07:29 UTC",
+ "machine": "arm64 Darwin 25.6.0, Python 3.14.6, one process",
+ "books": 1,
+ "decisions_seen": {
+  "REDUCE": 700
+ },
+ "sequential_round_trip": {
+  "n": 300,
+  "p50_ms": 13.1,
+  "p95_ms": 18.7,
+  "p99_ms": 26.5,
+  "max_ms": 33.8,
+  "mean_ms": 12.4,
+  "throughput_per_s": 80.5
+ },
+ "sequential_compute_only": {
+  "n": 300,
+  "p50_ms": 10.7,
+  "p95_ms": 14.3,
+  "p99_ms": 18.6,
+  "max_ms": 26.2,
+  "mean_ms": 9.9,
+  "throughput_per_s": 80.5
+ },
+ "four_clients_round_trip": {
+  "n": 400,
+  "p50_ms": 50.1,
+  "p95_ms": 89.4,
+  "p99_ms": 105.8,
+  "max_ms": 110.3,
+  "mean_ms": 51.1,
+  "throughput_per_s": 77.9
+ },
+ "note": "Localhost round trips on a laptop, Python's built-in HTTP server, the budget rule only (no health lock, no AI check). A production service would run several workers; this is a floor for what one process does."
+}

@@ -28,7 +28,6 @@ import time
 
 import numpy as np
 from scipy.optimize import linprog
-from scipy.stats import norm
 
 YEAR_S = 365 * 86400
 INC = 0.001                      # BTC per contract: Delta India BTC options and the BTCUSD perpetual
@@ -47,13 +46,19 @@ class Invalid(ValueError):
 
 
 # ---- pricing ------------------------------------------------------------------------------------------------------
+def _ncdf(x):
+    """Standard normal CDF for one float, via erfc: the same value scipy's normal CDF gives (max difference about
+    2e-16 over -9..9), without scipy's per-call array overhead, which was 90% of a pre-trade check's time."""
+    return 0.5 * math.erfc(-x / math.sqrt(2.0))
+
+
 def bs(S, K, T, v, kind):
     if T <= 0:
         return max(0.0, S - K) if kind == "C" else max(0.0, K - S)
     v = max(v, 1e-3)
     d1 = (math.log(S / K) + 0.5 * v * v * T) / (v * math.sqrt(T))
     d2 = d1 - v * math.sqrt(T)
-    return S * norm.cdf(d1) - K * norm.cdf(d2) if kind == "C" else K * norm.cdf(-d2) - S * norm.cdf(-d1)
+    return S * _ncdf(d1) - K * _ncdf(d2) if kind == "C" else K * _ncdf(-d2) - S * _ncdf(-d1)
 
 
 def solve_iv(price, S, K, T, kind):
@@ -78,7 +83,7 @@ def delta(S, K, T, v, kind):
     if T <= 0:
         return (1.0 if S > K else 0.0) if kind == "C" else (-1.0 if S < K else 0.0)
     d1 = (math.log(S / K) + 0.5 * v * v * T) / (v * math.sqrt(T))
-    return norm.cdf(d1) if kind == "C" else norm.cdf(d1) - 1.0
+    return _ncdf(d1) if kind == "C" else _ncdf(d1) - 1.0
 
 
 # ---- inputs -------------------------------------------------------------------------------------------------------

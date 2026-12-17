@@ -16,8 +16,8 @@ header{display:flex;align-items:center;gap:8px 18px;padding:0 24px;min-height:52
 .brand{font-weight:650;font-size:15px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px}
 .brand::before{content:"";width:9px;height:9px;background:var(--acid);border-radius:2px;align-self:center}
 .brand small{color:var(--muted);font:500 11px var(--mono);letter-spacing:.02em;margin-left:0}
-nav{display:flex;gap:2px;align-self:stretch;min-height:52px}
-nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:0 10px;font:500 13.5px var(--sans);cursor:pointer;transition:color .15s,border-color .15s}
+nav{display:flex;gap:2px;align-self:stretch;min-height:52px;max-width:100%;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;flex:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:0 10px;font:500 13.5px var(--sans);cursor:pointer;transition:color .15s,border-color .15s}
 nav button:hover{color:var(--ink)}
 nav button.on{color:var(--ink);border-bottom-color:var(--acid)}
 .mode{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -99,7 +99,7 @@ a{color:var(--stone);text-underline-offset:2px}
 <body>
 <header>
   <div class="brand">Sentinel <small>AlgoHub risk guard · prototype</small></div>
-  <nav id="tabs"><button data-v="sup" class="on">Portfolio</button><button data-v="replay">Replay</button><button data-v="v3">Trade quality</button><button data-v="evidence">Evidence</button><button data-v="gate">Order gate</button><button data-v="delta">Case for Delta</button><button data-v="how">How it works</button></nav>
+  <nav id="tabs" aria-label="Sections, in demo order"><button data-v="sup" class="on">Portfolio</button><button data-v="delta">Case for Delta</button><button data-v="how">How it works</button><button data-v="gate">Order gate</button><button data-v="evidence">Evidence</button><button data-v="v3">Trade quality</button><button data-v="replay">Replay</button></nav>
   <div class="mode" id="modebar"></div>
 </header>
 <div class="conn" id="conn" aria-live="polite"><span>Checking the connection to Delta…</span></div>
@@ -108,7 +108,7 @@ a{color:var(--stone);text-underline-offset:2px}
   <div class="panel" style="border-color:#2b3a52">
     <div class="row" style="justify-content:space-between;align-items:flex-start">
       <div style="max-width:880px"><h3 style="font-size:18px;margin-bottom:4px">Sentinel supervises all your trading bots as one portfolio.</h3>
-        <div class="muted">Two bots can each look safe on their own while together they break your risk limit. Pick a book, set your budget, move the market: every number below is recomputed on the server from the positions shown. Paper only: nothing here sends an order.</div></div>
+        <div class="muted">Two bots can each look safe on their own while together they break your risk limit. Pick a book, set your budget, move the market: every risk number below is recomputed on the server from the positions shown (on a historical book, the AI verdict is the one the frozen v3 run logged at that hour). Paper only: nothing here sends an order.</div></div>
       <div class="row"><span id="sp-kind"></span><button class="act" id="sp-reset" title="Restore the chosen book and default settings">Reset demo</button></div>
     </div>
     <div class="spctl">
@@ -120,7 +120,7 @@ a{color:var(--stone);text-underline-offset:2px}
       <label><span>Stress test</span><select id="sp-set"><option value="admission">v3 admission: BTC ±5%, IV +10 pts</option><option value="custom">Custom shock</option><option value="grid">Wider grid: worst of 45</option></select></label>
       <label id="sp-custom" class="hide"><span>Shock: BTC ±<b id="sv-ds">5%</b>, IV <b id="sv-dv">+10 pts</b></span><span class="row" style="flex-wrap:nowrap"><input type="range" id="sp-ds" min="1" max="20" value="5"><input type="range" id="sp-dv" min="-10" max="40" value="10"></span></label>
     </div>
-    <div class="small dim" id="sp-src" style="margin-top:6px"></div>
+    <div class="small dim" id="sp-src" style="margin-top:6px"></div><div class="small dim" id="sp-auto"></div>
   </div>
   <div class="panel xb hide" id="sp-xbot"></div>
   <div class="grid">
@@ -337,12 +337,17 @@ a{color:var(--stone);text-underline-offset:2px}
   <div class="grid">
     <section>
       <div class="panel ship"><h2>How Delta could ship it</h2><div class="kv">
-        <b>Where it sits</b><span>One call per account, between a bot's order and Delta's order API. In: the account's positions, current quotes, the trader's budget. Out: a decision and the exact <code>/v2/orders</code> bodies.</span>
+        <b>Where it sits</b><span>One call per account, between a bot's order and Delta's order API. In: the account's positions, current quotes, the trader's budget. Out: a decision and the <code>/v2/orders</code> bodies it would send, built by the same validator as the testnet client.</span>
         <b>Speed</b><span id="how-speed" class="muted">Timing one live check…</span>
-        <b>What runs</b><span>Python with numpy and scipy. Each check is stateless; the forecast model is frozen, so nothing trains at run time.</span>
-        <b>Safety in code</b><span>Production hosts refused; signed writes never retried; a client order ID is never sent twice; at most 50 contracts per call; the API key file is readable only by its owner and never logged.</span>
+        <b>What runs</b><span>Python with numpy and scipy. Each supervisor check uses only what the request sends (no stored state); the order gate keeps its ledger in SQLite. The forecast model is frozen, so nothing trains at run time.</span>
+        <b>Safety in code</b><span>Production hosts refused; signed writes never retried; the running server never reuses a client order ID, and after a lost reply it looks the order up by that ID before any resend; at most 50 contracts per call; the API key file is readable only by its owner and never logged.</span>
         <b>Rollout</b><span>Shadow mode (score only), then recommendations, then opt-in enforcement. The pilot and its KPIs are in the Case for Delta tab.</span>
-        <b>Not built yet</b><span>A real AlgoHub hook (the bots here are simulated), hedges on testnet (mock only) and load tests beyond one account.</span></div></div>
+        <b>Not built yet</b><span>A real AlgoHub hook (the bots here are simulated), hedges on testnet (mock only), and more than one server process.</span></div></div>
+      <div class="panel" id="pc-panel"><h2>The pre-trade check, as an API: <code>POST /api/v1/precheck</code></h2>
+        <div class="small muted">What AlgoHub would call before a bot's order reaches Delta. In: the account's positions, the new order, the trader's budget. Out: APPROVE, REDUCE, BLOCK or HOLD with the size allowed and the reason. A timeout or error means send nothing new (fail closed for new risk); reduce-only exits never go through it. The budget rule only; the health lock and the AI check are separate layers. Contract: <code>docs/PRECHECK_API.md</code>.</div>
+        <div id="pc-load" class="small" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:10px"><button class="act pri" id="pc-go">Send the 27 Oct order to the API</button><span class="small muted">Real HTTP call to this server; nothing goes to Delta.</span></div>
+        <pre id="pc-out" class="receipt hide" style="margin-top:8px;max-height:320px;overflow:auto"></pre></div>
       <div class="panel"><h2>What Sentinel may and may not do</h2>
         <div class="two"><div><h3 class="pos">Can</h3><ul class="tight"><li>Check every new order before it reaches Delta</li><li>Shrink a new order to fit the trader's stress budget</li><li>Hold new entries while market health is below 70</li><li>Lock new risk after a top-1% hour, until the trader re-arms</li></ul></div>
         <div><h3 class="neg">Cannot</h3><ul class="tight"><li>Close or reduce positions without the trader's click (it proposes reduce-only fixes)</li><li>Place a trade without the trader's click</li><li>Block an exit that reduces a position</li><li>Move funds or change leverage</li></ul></div></div></div>
@@ -780,7 +785,20 @@ async function loadFlow(){
       </tbody></table></div>`).join("")
      +`<div class="small dim" style="margin-top:8px">Rules only: the AI check can still turn an order into BLOCK (Portfolio tab). These are ${rows.length} books, not a rate: the supervisor's volume effect over months is not measured yet; that is what the pilot measures. The 12-week numbers below are for the v2/v3 entry gates, which cut volume by ${DC&&DC.headline?DC.headline.volume_given_up_pct+"%":"most"}.</div>`}
   catch(e){el.dataset.done="";el.innerHTML=`<h2>Order flow · the same order under three rules</h2><div class="small neg">${esc(e.message)}</div>`}}
+async function pcTry(){const o=$("#pc-out");o.classList.remove("hide");o.textContent="Sending…";
+  try{const p=(await J("/api/sup/presets")).presets.find(x=>x.id==="admit_27oct");if(!p)throw new Error("27 Oct book unavailable");
+    const body={positions:p.positions,S0:p.S0,t0:p.t0,budget:3000,order:p.order},t=performance.now();
+    const r=await fetch("/api/v1/precheck",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const d=await r.json(),ms=Math.round(performance.now()-t);
+    o.textContent=`HTTP ${r.status} · round trip ${ms} ms from this browser\n\n`+JSON.stringify(d,null,1)}
+  catch(e){o.textContent="Request failed: "+e.message+". A platform would treat this as BLOCK (send nothing new)."}}
+async function pcLoad(){const el=$("#pc-load");if(el.dataset.done)return;el.dataset.done=1;
+  try{const d=await J("/api/v1/precheck"),L=d.load_test;if(!L)throw new Error("not measured on this server");
+    const a=L.sequential_round_trip,b=L.four_clients_round_trip;
+    el.innerHTML=`<b>Measured</b> (${esc(L.generated_utc)}, ${esc(L.machine)}): one client p50 <b>${a.p50_ms} ms</b>, p95 <b>${a.p95_ms} ms</b>, ${Math.round(a.throughput_per_s)} checks/s · four clients at once p50 ${b.p50_ms} ms, p95 ${b.p95_ms} ms. Localhost round trips; a production service would run several processes. Script: <code>research/audit2/precheck_load.py</code>.`}
+  catch(e){el.dataset.done="";el.innerHTML=`<span class="muted">Load test: ${esc(e.message)}</span>`}}
 async function loadHow(){
+  pcLoad();$("#pc-go").onclick=pcTry;
   const el=$("#how-speed");if(el.dataset.done)return;el.dataset.done=1;
   try{const p=(await J("/api/sup/presets")).presets.find(x=>x.id==="live"&&!x.error&&x.order);if(!p)throw new Error("live book unavailable right now");
     const d=await J("/api/sup/eval?q="+encodeURIComponent(JSON.stringify({positions:p.positions,S0:p.S0,t0:p.t0,budget:p.budget||3000,market:{move_pct:0,iv_pts:0,hours:0},stress:{set:"admission",dS_pct:5,dv_pts:10},order:p.order})));
@@ -851,8 +869,9 @@ let SP={presets:[],st:null,res:null,ctl:null,seq:0,log:[]};
 const susd=(x,d=0)=>(x<0?"−$":"$")+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const kusd=x=>{const a=Math.abs(x);return (x<0?"−":"")+(a>=1000?"$"+(a/1000).toFixed(a>=10000?0:1)+"k":"$"+a.toFixed(0))};
 const btc=x=>(+x).toFixed(3);
-function spDefaults(p){return {preset:p.id,positions:JSON.parse(JSON.stringify(p.positions||[])),order:p.order?JSON.parse(JSON.stringify(p.order)):null,S0:p.S0,t0:p.t0,
-  budget:p.budget||3000,move:0,iv:0,h:0,set:"admission",ds:5,dv:10}}
+function spSig(s){return JSON.stringify([(s.positions||[]).map(P=>[P.id,P.qty]),s.order?s.order.qty:null])}
+function spDefaults(p){const st={preset:p.id,positions:JSON.parse(JSON.stringify(p.positions||[])),order:p.order?JSON.parse(JSON.stringify(p.order)):null,S0:p.S0,t0:p.t0,
+  budget:p.budget||3000,move:0,iv:0,h:0,set:"admission",ds:5,dv:10};st.sig=spSig(st);return st}
 function spSave(){try{sessionStorage.setItem("sp_state",JSON.stringify(SP.st));sessionStorage.setItem("sp_log",JSON.stringify(SP.log))}catch(e){}}
 function spPreset(){return SP.presets.find(p=>p.id===SP.st.preset)||{}}
 function spSyncCtl(){const s=SP.st;$("#sp-preset").value=s.preset;$("#sp-bud").value=s.budget;$("#sp-mv").value=s.move;$("#sp-iv").value=s.iv;$("#sp-h").value=s.h;$("#sp-set").value=s.set;$("#sp-ds").value=s.ds;$("#sp-dv").value=s.dv;spLabels()}
@@ -969,7 +988,7 @@ function spApplyAlt(a){
   s.order=null;spEval()}
 function spFix(){
   const d=SP.res,el=$("#sp-fix");
-  if(!d.proposals){el.innerHTML=`<h2>5 · Continuous supervision</h2><div class="small">Within budget: no action needed. Sentinel re-checks the whole book every time the market or a position changes, not only when a bot enters. Try moving BTC or the hours slider.</div>`;return}
+  if(!d.proposals){el.innerHTML=`<h2>5 · Continuous supervision</h2><div class="small">Within budget: no action needed. Sentinel re-checks the whole book whenever the market or a position changes on screen, and the live book every 60 s, not only when a bot enters. Try moving BTC or the hours slider.</div>`;return}
   const rec=d.recommended;
   el.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">5 · Sentinel's corrective proposals · reduce-only, paper</h2>${rec?'<span class="pill paper">action proposed</span>':'<span class="pill bad">no feasible fix</span>'}</div>
    <div class="small muted" style="margin:6px 0">Each row reprices the whole remaining book in every stress scenario. Sentinel never opens or flips a position to fix risk, and rounds to whole 0.001 BTC contracts.</div>
@@ -1021,7 +1040,9 @@ async function spModel(){
   if(SP.ml&&SP.ml.key===key)return;
   if(p.id!=="live"){SP.ml={key,tq:p.tqe,h:p.health!=null?{health:p.health,locked:false}:null,hist:true,src:"logged by the frozen v3 run at this hour (historical); the sliders do not re-run history"};return}
   SP.ml={key,loading:true};
-  try{const r=await J(`/api/sup/model?bot=${encodeURIComponent(s.order.bot)}&iv=${encodeURIComponent(s.iv)}`);
+  try{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),25000);let r;
+    try{r=await (await fetch(`/api/sup/model?bot=${encodeURIComponent(s.order.bot)}&iv=${encodeURIComponent(s.iv)}`,{signal:ac.signal})).json()}
+    catch(e){throw new Error(e.name==="AbortError"?"the AI check took over 25 s and was stopped":e.message)}finally{clearTimeout(tm)}
     if(!SP.ml||SP.ml.key!==key)return;
     if(!r.ok||!r.tqe)throw new Error(r.error||"no assessment");
     SP.ml={key,tq:r.tqe,h:r.health,iv:r.iv_pts,src:r.source+(r.computed_utc?" · computed "+utc(r.computed_utc):"")}}
@@ -1034,10 +1055,26 @@ function spFinal(o){
   return {rules,ml,fin,use,lock,stale,pending:!stale&&SP.useModel!==false&&!!m.loading,by:stale?"stale":use&&ml<rules?"model":lock?"health":"rules",decision:stale?"HOLD":fin===0?"BLOCK":fin<o.requested-1e-9?"REDUCE":"APPROVE"}}
 function spStaleWhy(o){const q=o.stale_quotes;return `quotes are ${Math.round(q.age_s/60)} min old (limit ${Math.round(q.max_age_s/60)} min): no new risk on stale prices; reduce-only exits stay allowed`}
 const spFreshBtn='<button class="act pri" data-fresh style="padding:3px 9px;font-size:12px;margin-top:6px">Load fresh quotes</button>';
-async function spFresh(){try{const d=await J("/api/sup/presets");const ps=d.presets.filter(p=>!p.error);if(ps.length){SP.presets=ps;SP.liveErr=(d.presets.find(p=>p.error)||{}).error}}catch(e){}
+async function spFresh(pre){try{const d=pre||await J("/api/sup/presets");const ps=d.presets.filter(p=>!p.error);if(ps.length){SP.presets=ps;SP.liveErr=(d.presets.find(p=>p.error)||{}).error}}catch(e){}
   const L=SP.presets.find(p=>p.id==="live"),o=SP.st;if(!L){SP.liveErr=SP.liveErr||"live quotes unavailable";spEval();return}
   SP.st=Object.assign(spDefaults(L),{budget:o.budget,move:o.move,iv:o.iv,h:o.h,set:o.set,ds:o.ds,dv:o.dv});SP.lastOrder=null;SP.ml=null;
-  spLogAdd(`Loaded fresh Delta quotes (snapshot ${utc(L.t0)})`,null,null);spSyncCtl();spEval()}
+  spLogAdd(`${pre?"Auto re-check: loaded":"Loaded"} fresh Delta quotes (snapshot ${utc(L.t0)})`,null,null);spSyncCtl();spEval()}
+// The live book re-checks itself every 60 s while the Portfolio tab is open: new recorded quotes are loaded and both
+// checks run again; if the trader has edited the book, the edit is kept and the screen says new quotes are waiting.
+// With the same quotes the rules check still re-runs, so quote age (and a stale-quote HOLD) stays current.
+const SP_AUTO_S=60;
+function spAutoNote(t){const el=$("#sp-auto");if(el)el.innerHTML=t}
+async function spAuto(){
+  if(view!=="sup"||document.hidden||!SP.st||SP.st.preset!=="live")return spAutoNote(SP.st&&SP.st.preset!=="live"?"Historical book: no auto re-check (history does not change).":"");
+  const at=new Date().toISOString().slice(11,16)+" UTC";let d;
+  try{d=await J("/api/sup/presets")}catch(e){return spAutoNote(`<span class="neg">Auto re-check at ${at} failed: server unreachable. The last answer is shown greyed until it returns.</span>`)}
+  const L=(d.presets||[]).find(p=>p.id==="live"&&!p.error&&p.order);
+  if(!L)return spAutoNote(`<span class="neg">Auto re-check at ${at}: live quotes unavailable.</span>`);
+  if(L.t0>SP.st.t0){
+    if(spSig(SP.st)===SP.st.sig){await spFresh(d);return spAutoNote(`Auto re-check every ${SP_AUTO_S} s · ${at}: new Delta quotes (${utc(L.t0)}) loaded, both checks re-run.`)}
+    return spAutoNote(`Auto re-check · ${at}: newer Delta quotes (${utc(L.t0)}) are waiting. You edited this book, so nothing was replaced. ${spFreshBtn}`)}
+  spEval();spAutoNote(`Auto re-check every ${SP_AUTO_S} s · ${at}: no newer quotes yet (Delta quotes are recorded every 5 min); rules check re-run.`)}
+setInterval(spAuto,SP_AUTO_S*1000);
 document.addEventListener("click",e=>{if(e.target.closest("[data-fresh]"))spFresh()});
 function spAIRow(o,F){
   const m=SP.ml||{},D=MLD(o),iv=+SP.st.iv;
@@ -1145,18 +1182,22 @@ async function conn(){let c;try{c=await J("/api/conn")}catch(e){$("#conn").inner
     document.body.dataset.conn="paper";return}
   $("#conn").innerHTML=`<span>${dot}<b>${head}</b></span><span>Authentication: <b>${ok?"signed request accepted":bad?"rejected":"not attempted"}</b></span><span>Last successful sync: <b>${t.last_ok?ago(c.now-t.last_ok):"never"}</b></span><span>${qs}</span><span>Environment: <b>${esc(c.environment)}</b></span>`;
   document.body.dataset.conn=ok?"testnet":"paper"}
+// The replay tab loads on its own: the Portfolio tab (the demo's first screen) never waits for it or fails with it.
+async function bootReplay(){
+  try{IDX=await J("/api/replays");if(!Array.isArray(IDX)||!IDX.length)throw new Error("no replay windows on this server");
+    $("#win").innerHTML=IDX.map(w=>`<option value="${esc(w.id)}">${w.id==="crash"?"Crash · 28 Nov – 9 Dec (seen before the study)":"Week of "+day(w.t0)}</option>`).join("");
+    $("#win").onchange=e=>loadReplay(e.target.value);
+    const w=Q.get("win");await loadReplay(IDX.some(x=>x.id===w)?w:IDX[0].id);$("#win").value=R.id;
+    if(Q.has("at")){idx=Math.round(Math.min(1,Math.max(0,+Q.get("at")))*(R.timeline.length-1));$("#scrub").value=idx;draw();side()}
+    if(Q.get("reveal")==="1"){REVEAL=true;$("#reveal").textContent="Hide outcome"}cards();draw();
+    if(Q.has("s"))$("#sl-s").value=Q.get("s");if(Q.has("v"))$("#sl-v").value=Q.get("v");scen()}
+  catch(e){$("#cards").innerHTML=`<div class="card" style="grid-column:1/-1"><div class="k">Replay unavailable</div><div class="small neg">${esc(e.message)}. The other tabs do not depend on it.</div></div>`}}
 async function boot(){
-  modebar();IDX=await J("/api/replays");
-  $("#win").innerHTML=IDX.map(w=>`<option value="${esc(w.id)}">${w.id==="crash"?"Crash · 28 Nov – 9 Dec (seen before the study)":"Week of "+day(w.t0)}</option>`).join("");
-  $("#win").onchange=e=>loadReplay(e.target.value);
-  const w=Q.get("win");await loadReplay(IDX.some(x=>x.id===w)?w:IDX[0].id);$("#win").value=R.id;
-  if(Q.has("at")){idx=Math.round(Math.min(1,Math.max(0,+Q.get("at")))*(R.timeline.length-1));$("#scrub").value=idx;draw();side()}
-  if(Q.get("reveal")==="1"){REVEAL=true;$("#reveal").textContent="Hide outcome"}cards();draw();
-  if(Q.has("s"))$("#sl-s").value=Q.get("s");if(Q.has("v"))$("#sl-v").value=Q.get("v");scen();
+  modebar();const rp=bootReplay();
   $("#po-go").onclick=paperOrder;$("#po-bot").onchange=paperOrder;
   const syncB=v=>{$("#po-bud").value=v;$("#po-slider").value=v;renderPO()};$("#po-bud").oninput=e=>syncB(e.target.value);$("#po-slider").oninput=e=>syncB(e.target.value);
   if(Q.has("budget"))syncB(Q.get("budget"));if(Q.has("bot"))$("#po-bot").value=Q.get("bot");
-  spBind();await show(Q.get("view")||"sup");
+  spBind();if((Q.get("view")||"sup")==="replay")await rp;await show(Q.get("view")||"sup");
   if(view==="v3"&&Q.get("check")==="1")await paperOrder();
   for(const a of (Q.get("script")||"").split(",").filter(x=>ACT[x])){
     if(a==="reset"){stale=false;locked=true;await post("/api/reset",{position:3,locked:true});$("#receipt").textContent="Reset: long 3 lots, account locked, feed fresh.";await refresh();continue}

@@ -6,7 +6,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "includeFiles": "{*.py,data/*.json,data/replays/**,data/quotes/**,data/forward/**,data/raw/**}"
+      "includeFiles": "{*.py,data/*.json,data/replays/**,data/quotes/**,data/forward/**,data/raw/**,research/audit2/out/*.json}"
     }
   },
   "rewrites": [

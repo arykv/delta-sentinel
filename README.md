@@ -83,16 +83,25 @@ unmanaged bots and no margin call, but sent 85% less option volume and $605 less
 measured retention, so we propose a 90-day opt-in pilot: shadow mode first, then recommendations to a random half,
 measuring retention, margin calls and net fees per trader against the control group.
 
+## How Delta would call it: `POST /api/v1/precheck`
+One call per new bot order, before it reaches Delta's order API. In: the account's positions, the new order, the
+trader's budget. Out: APPROVE, REDUCE, BLOCK or HOLD, the size allowed and the reason. Fail closed for new risk: a
+malformed request answers HTTP 400 with BLOCK, and a timeout means send nothing new; reduce-only exits never go
+through it. Measured on 17 Dec (one Python process on the team laptop, localhost): p50 13.1 ms, p95 18.7 ms, about 80
+checks a second; four clients at once p50 50.1 ms, p95 89.4 ms (`research/audit2/precheck_load.py`). Contract and
+limits: [docs/PRECHECK_API.md](docs/PRECHECK_API.md). The How it works tab sends a real request to it.
+
 ## Run and test
 ```
 python3 -m venv .venv && .venv/bin/pip install numpy scipy requests
 .venv/bin/python server.py                      # http://localhost:8800
-.venv/bin/python -m unittest discover -s tests  # 142 tests
+.venv/bin/python -m unittest discover -s tests  # 147 tests
 ```
 **Testnet key:** create it yourself on Delta India's Demo account (Read + Trading, your own IP whitelisted). Either
 export `DELTA_TESTNET_API_KEY` and `DELTA_TESTNET_API_SECRET` before starting the server, or put those two
-`NAME=value` lines in `~/.sentinel/testnet.env` with `chmod 600`. The key is never shown, logged or returned, and the
-hosted copy never reads that file.
+`NAME=value` lines in `~/.sentinel/testnet.env` with `chmod 600`. The secret is never shown, logged or returned; the
+screen shows only the last 4 characters of the key ID, so you can tell which key is loaded. The hosted copy never reads
+that file.
 
 Files: `supervisor.py` (portfolio supervisor) · `gate.py`, `delta_testnet.py` (order gate, signed testnet client) ·
 `tqe.py`, `health.py` (model, market health) · `server.py`, `web/index.html` (API, dashboard) · `research/` (audits).

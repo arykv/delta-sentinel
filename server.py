@@ -770,6 +770,13 @@ class H(SimpleHTTPRequestHandler):
             return self._json(model_whatif((q.get("bot") or [""])[0], round(iv)))
         if u.path == "/api/paper_order":
             return self._json(paper_order(q.get("bot", ["Straddle 3d"])[0]))
+        if u.path == "/api/v1/precheck":                       # GET: what the POST does, plus the measured load test
+            lt = None
+            try:
+                lt = json.loads((HERE / "research/audit2/out/precheck_load.json").read_text())
+            except (OSError, ValueError):
+                pass
+            return self._json({"api": "sentinel.precheck.v1", "method": "POST", "doc": "docs/PRECHECK_API.md", "load_test": lt})
         if u.path == "/api/sup/presets":
             return self._json(sup_presets())
         if u.path == "/api/sup/orders":
@@ -842,6 +849,15 @@ class H(SimpleHTTPRequestHandler):
                 return self._json(explain.explain(body.get("facts") if isinstance(body, dict) else None))
             except explain.Invalid as e:
                 return self._json({"ok": False, "error": str(e)}, 400)
+        if u.path == "/api/v1/precheck":                   # pre-trade check for an algo platform: pure, outside the gate lock
+            import precheck
+            import supervisor
+            try:
+                return self._json(precheck.precheck(body))
+            except supervisor.Invalid as e:
+                return self._json(precheck.refusal(str(e)), 400)
+            except Exception as e:                       # malformed shapes: refuse (BLOCK), never drop the connection
+                return self._json(precheck.refusal(f"bad request ({type(e).__name__}): check the book and order fields"), 400)
         if u.path == "/api/testnet/hedge":                 # reads live data (slow): outside the gate lock
             return self._json(tn_hedge(body.get("size_btc") if isinstance(body, dict) else None))
         with LOCK:
