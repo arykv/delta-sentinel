@@ -69,7 +69,7 @@ import numpy as np
 
 WALL0 = time.time()
 ROOT = Path(__file__).resolve().parents[2]
-MAIN = ROOT.parents[2] if ROOT.parent.name == "worktrees" else ROOT      # a .claude/worktrees/<name> checkout
+MAIN = ROOT.parents[2] if ROOT.parent.name == "worktrees" else ROOT      # a git worktree checkout
 OUT = Path(__file__).resolve().parent / "out" / "stress_coverage.json"
 sys.path.insert(0, str(ROOT))
 
