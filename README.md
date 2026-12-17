@@ -35,12 +35,43 @@ The site opens in a **Simple view**; **Show details** opens the full controls. T
    bot asks to sell 1 BTC while the strangle bot is open.
 2. Sentinel prices the order alone and on top of the other bot's positions: book alone + order alone →
    together → decision.
-3. The answer: **REDUCE** to 0.931 BTC, or **HEDGE**: keep 1 BTC and buy protective wings, worst loss $2,242
-   against the $3,000 budget.
+3. The answer: **REDUCE** to 0.931 BTC (first choice), or **HEDGE** (second choice): keep 1 BTC and buy protective
+   wings for about $144, worst loss $2,242 against the $3,000 budget. **Use REDUCE** and **Use HEDGE** each apply
+   their choice to the paper book; the Auto setting explains which one Sentinel picks and why (below).
 4. Move the BTC, implied-vol and time sliders. Over budget, Sentinel proposes reduce-only fixes. **Apply (paper)**
    writes a receipt, and each step shows the Delta `POST /v2/orders` body it would send.
 
 The **Order gate** tab sends testnet orders when run locally with your own key.
+
+## How Sentinel decides
+Every order gets one answer, checked in this order:
+
+| Check | Answer |
+|---|---|
+| Quotes older than the limit | **HOLD**: wait for fresh prices (reduce-only exits stay allowed) |
+| Market-health lock is on, or the AI check (the frozen volatility forecast) says skip | **BLOCK** new entries |
+| The whole order fits the budget with the rest of the account | **APPROVE** |
+| Only part fits | **REDUCE** to the largest whole 0.001 BTC size that fits |
+| Nothing fits | **BLOCK** |
+
+**REDUCE or HEDGE.** When the answer is REDUCE or a budget BLOCK, Sentinel also prices a HEDGE: keep the order and
+buy protective options further out (wings: for each option sold, the same kind 5%, 3% or 1.5% further out, the widest that fits first, so a
+straddle becomes an iron butterfly). Both appear side by side with **Use REDUCE** and **Use HEDGE**. The trader sets
+once how Sentinel picks between them:
+
+- **Auto (default).** Sentinel picks HEDGE only if all three hold, otherwise REDUCE:
+  1. *It fits:* with the wings, the whole account's worst loss is within budget.
+  2. *It pays for itself:* the premium the extra size brings in (the most it can ever earn) is more than the wings
+     cost. Otherwise the insurance costs more than the trade it keeps.
+  3. *It is affordable:* the wings cost at most 10% of the loss budget. Wings are bought options, so the most they
+     can lose is that premium, and they can be sold back before expiry.
+- **Always REDUCE:** never buys wings.
+- **Always HEDGE if it fits:** takes the wings whenever rule 1 holds.
+
+On 27 Oct ($3,000 budget), Auto picks REDUCE: the extra 0.069 BTC earns at most about $142 of premium, and the wings
+cost about $144. At a $2,500 budget, Auto picks HEDGE: the extra 0.323 BTC earns up to about $664 for $144 of wings,
+and the worst loss is $2,242. HEDGE is never offered while quotes are stale, the health lock is on, or the AI check
+says skip. Wing prices are Black-Scholes model prices at the sold legs' implied vol: check the live ask before buying.
 
 ## How it works
 - **Stress repricing** (`supervisor.py`): Black-Scholes repricing of every leg at its own implied vol.

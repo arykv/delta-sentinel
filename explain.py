@@ -479,6 +479,29 @@ def check_question(q):
     return q
 
 
+def _choice_line(f, hw):
+    """Why Sentinel picks REDUCE or HEDGE under the trader's setting (auto / reduce / hedge), from the numbers only."""
+    ch = f.get("choice")
+    if not isinstance(ch, dict) or ch.get("pick") not in ("REDUCE", "HEDGE"):
+        return ""
+    n = lambda k: ch.get(k) if isinstance(ch.get(k), (int, float)) and not isinstance(ch.get(k), bool) else None
+    mode, pick, extra, credit, cost = ch.get("setting"), ch["pick"], n("extra_btc"), n("extra_premium"), n("wing_cost")
+    if mode == "reduce":
+        return " The trader's setting is Always REDUCE, so Sentinel sends the smaller size and buys no wings."
+    if mode == "hedge":
+        return (" The trader's setting is HEDGE whenever it fits, so Sentinel picks HEDGE." if pick == "HEDGE" else
+                " The trader's setting is HEDGE, but the wings do not bring the loss within budget, so Sentinel picks REDUCE.")
+    if None in (extra, credit, cost):
+        return f" In Auto mode Sentinel picks {pick}."
+    if pick == "HEDGE":
+        return (f" In Auto mode Sentinel picks HEDGE: keeping {extra} BTC more earns up to about {_usd(credit)} of premium, "
+                f"more than the {_usd(cost)} the wings cost.")
+    if credit <= cost:
+        return (f" In Auto mode Sentinel picks REDUCE: the most the extra {extra} BTC can earn is its premium, about "
+                f"{_usd(credit)}, less than the {_usd(cost)} the wings cost.")
+    return f" In Auto mode Sentinel picks REDUCE: the wings cost more than 10% of the budget, or do not fit it."
+
+
 def answer_template(f, intent):
     """A fixed answer for the four canned questions, using only numbers already in the facts."""
     o = f.get("order") if isinstance(f.get("order"), dict) else None
@@ -504,7 +527,8 @@ def answer_template(f, intent):
             return "Sentinel did not find a hedge option for this decision, so there is no hedged size to compare."
         return (f"Instead of cutting the size, Sentinel's hedge option keeps {hw.get('size')} BTC and buys protective wings "
                 f"{hw.get('width_pct')}% further out. With the wings the worst stress loss is {_usd(hw.get('stress_after', 0))}, "
-                f"and the wings cost about {_usd(hw.get('premium', 0))} at model prices; check the live ask before trading.")
+                f"and the wings cost about {_usd(hw.get('premium', 0))} at model prices; check the live ask before trading."
+                + _choice_line(f, hw))
     if intent == "drop":
         d5 = f.get("if_btc_down_5") if isinstance(f.get("if_btc_down_5"), dict) else None
         out = []
