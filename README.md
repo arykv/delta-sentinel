@@ -53,6 +53,9 @@ The **Order gate** tab sends testnet orders when run locally with your own key.
 - **Plain-words explanation** (`explain.py`, optional): Google Gemini only words the numbers already on screen. It
   never makes or changes a decision. An answer that adds any number not in Sentinel's calculation is discarded for
   a fixed template.
+- **Ask Sentinel** (`POST /api/ask`): the trader asks about the decision on screen ("why this size?", "what if I
+  hedge?", "what if BTC falls 5%?"). Gemini answers from Sentinel's numbers only, with the same invented-number check;
+  questions that try to change its instructions are never sent to the model.
 
 ## Pre-trade API: `POST /api/v1/precheck`
 One call per new bot order, before it reaches Delta's order API. It returns the decision, the size allowed and
@@ -101,7 +104,7 @@ All historical replays, not live results. Full figures and caveats: [FINAL_EVIDE
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.9 or newer
 .venv/bin/python server.py                      # http://localhost:8800
-.venv/bin/python -m unittest discover -s tests  # 203 tests
+.venv/bin/python -m unittest discover -s tests  # 210 tests
 ```
 **Testnet key:** create it on Delta India's Demo account (Read + Trading, your own IP whitelisted). Export
 `DELTA_TESTNET_API_KEY` and `DELTA_TESTNET_API_SECRET`, or put those two `NAME=value` lines in

@@ -964,6 +964,13 @@ class H(SimpleHTTPRequestHandler):
                 return self._json(explain.explain(body.get("facts") if isinstance(body, dict) else None))
             except explain.Invalid as e:
                 return self._json({"ok": False, "error": str(e)}, 400)
+        if u.path == "/api/ask":                           # Ask Sentinel: answers from the decision's numbers only
+            import explain
+            try:
+                b = body if isinstance(body, dict) else {}
+                return self._json(explain.ask(b.get("facts"), b.get("question")))
+            except explain.Invalid as e:
+                return self._json({"ok": False, "error": str(e)}, 400)
         if u.path == "/api/v1/precheck":                   # pre-trade check for an algo platform: pure, outside the gate lock
             import precheck
             import supervisor

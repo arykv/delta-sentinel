@@ -45,6 +45,7 @@ b{font-weight:600}
 canvas{width:100%;display:block}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 select,button.act{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:4px;padding:7px 11px;font:500 13px var(--sans);cursor:pointer;transition:border-color .15s,background .15s}
+input.askq{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);border-radius:4px;padding:7px 11px;font:400 13px var(--sans);flex:1;min-width:180px}
 button.act:hover,select:hover{border-color:#4a4943}button.act:active{transform:translateY(1px)}
 button.pri{background:var(--acid);color:#0b0b0a;border:0;font-weight:600}button.pri:hover{background:#d2ff4d}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -195,6 +196,7 @@ body.simple .sp-ans.simple-only{display:grid}
   <div class="grid">
     <section>
       <div class="panel ld" id="sp-verdict"><div class="small muted">Loading the book…</div></div>
+      <div class="panel" id="sp-ask" aria-live="polite"></div>
       <div class="panel adv" id="sp-order"></div>
       <div class="panel adv" id="sp-fix"></div>
       <div class="panel adv"><h2>Stress grid · whole-book P&amp;L in $ if this happened now · BTC move across, IV change down · information only</h2><div id="sp-grid" style="overflow-x:auto"></div><div class="small muted" id="sp-gridnote" style="margin-top:6px"></div></div>
@@ -1269,7 +1271,7 @@ function spRender(){
    <ul class="tight" style="margin-top:10px">${d.explain.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
    ${d.flags.length?`<div style="margin-top:6px">${d.flags.map(f=>`<div class="small"><span class="pill paper">degraded input</span> ${esc(f)}</div>`).join("")}</div>`:""}
    <div id="sp-ex"></div>`;
-  spModel();spXbot();spOrder();spFix();spPos();spBots();spGrid();spML();spLog();spExRender();spRail();spSimple();
+  spModel();spXbot();spOrder();spFix();spPos();spBots();spGrid();spML();spLog();spExRender();spAskRender();spRail();spSimple();
 }
 // Simple view only: the account's stress against the budget once no order is pending (server numbers, as in the panel above)
 function spSimple(){const el=$("#sp-sbook"),d=SP.res,s=SP.st;if(!el||!d)return;
@@ -1344,7 +1346,7 @@ function spOrder(){
   el.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>spMistake(b.dataset.pm));
   $("#sp-oq").onchange=e=>{const v=+e.target.value;if(v>=0.001&&v<=50){s.order.qty=v;spEval()}else{e.target.value=s.order.qty;e.target.title="Enter 0.001 to 50 BTC";e.target.style.outline="1px solid var(--bad)";setTimeout(()=>e.target.style.outline="",1500)}};
   el.querySelectorAll("[data-alt]").forEach(b=>b.onclick=()=>spApplyAlt(o.alternatives[+b.dataset.alt]));
-  const u=$("#sp-usem");if(u)u.onchange=e=>{SP.useModel=e.target.checked;spXbot();spOrder();spML();spExRender()};
+  const u=$("#sp-usem");if(u)u.onchange=e=>{SP.useModel=e.target.checked;spXbot();spOrder();spML();spExRender();spAskRender()};
 }
 // Preset mistakes: each only sets inputs (order size or market move), then runs the normal check (spEval). Every result shown comes from the server.
 function spMistakeTargets(o){const q=SP.st.order.qty,big=Math.round(q*10*1000)/1000,cap=Math.round((o.allowed-0.001)*1000)/1000;
@@ -1467,7 +1469,7 @@ async function spModel(){
     if(!r.ok||!r.tqe)throw new Error(r.error||"no assessment");
     SP.ml={key,tq:r.tqe,h:r.health,iv:r.iv_pts,src:r.source+(r.computed_utc?" · computed "+utc(r.computed_utc):"")}}
   catch(e){if(SP.ml&&SP.ml.key===key)SP.ml={key,err:e.message}}
-  if(SP.res&&SP.res.order&&SP.st.order&&SP.ml&&SP.ml.key===key){spXbot();spOrder();spML();spExRender();spRail()}
+  if(SP.res&&SP.res.order&&SP.st.order&&SP.ml&&SP.ml.key===key){spXbot();spOrder();spML();spExRender();spAskRender();spRail()}
 }
 function spFinal(o){
   const m=SP.ml||{},stale=o.decision==="HOLD",lock=!!(m.h&&m.h.locked)&&!SP.rearmed,rules=lock||stale?0:o.allowed,use=SP.useModel!==false&&!!m.tq,
@@ -1573,6 +1575,35 @@ function spExRender(){
       if(SP.ex.key!==key)return;SP.ex=r.ok?{key,r}:{key,err:r.error||"could not explain"}}
     catch(e){if(SP.ex.key===key)SP.ex={key,err:e.message}}
     spExRender()}}
+// "Ask Sentinel": a trader's question about this decision, answered on the server from these numbers only (Gemini, checked) or a template
+const SP_ASKQ=["Why this size?","What if I hedge instead?","What if BTC falls 5%?"];
+function spAskFacts(){
+  const f=spFacts(),d=SP.res,m=SP.ml||{},g=d.grid;
+  f.health_locked=!!(m.h&&m.h.locked);if(d.worst_scenario)f.worst_scenario=d.worst_scenario;
+  if(g){const k=g.btc.findIndex(x=>Math.abs(x+0.05)<1e-9),j0=g.iv_pts.indexOf(0),j10=g.iv_pts.indexOf(10);
+    if(k>=0&&j0>=0){f.if_btc_down_5={iv_unchanged:r0(g.pnl[j0][k])};if(j10>=0)f.if_btc_down_5.iv_up_10=r0(g.pnl[j10][k])}}
+  if(d.order&&SP.st.order){const hw=d.order.hedge_wings,F=spFinal(d.order);
+    if(!F.pending&&hw&&F.decision==="REDUCE"&&hw.size>F.fin+1e-9)f.hedge={size:hw.size,width_pct:hw.width_pct,stress_after:r0(hw.stress_after),premium:r0(hw.premium_paid)}}
+  return f}
+function spAskRender(){
+  const el=$("#sp-ask");if(!el)return;
+  if(!SP.res||(SP.st.order&&SP.ml&&SP.ml.loading)){el.innerHTML='<h2>Ask Sentinel about this decision</h2><div class="small muted">Waiting for the decision…</div>';return}
+  const key=JSON.stringify(spAskFacts()),x=SP.ask&&SP.ask.key===key?SP.ask:{};
+  const ans=x.loading?`<div class="exbox small muted">Checking Sentinel's numbers…</div>`
+    :x.err?`<div class="small neg" style="margin-top:8px">${esc(x.err)}</div>`
+    :x.r?`<div class="exbox"><div class="row" style="justify-content:space-between"><b>${esc(x.q)}</b><span class="pill ${x.r.source==="gemini"?"ok":"paper"}">${x.r.source==="gemini"?"AI · Gemini, checked against Sentinel's numbers":"template"}</span></div>
+      <div style="margin-top:6px">${esc(x.r.text)}</div><div class="small dim" style="margin-top:6px">${esc(x.r.note||"")} Answers never change the decision.</div></div>`:"";
+  el.innerHTML=`<h2>Ask Sentinel about this decision</h2>
+   <form id="sp-askf" class="row" style="margin-top:6px"><input class="askq" id="sp-askq" maxlength="300" placeholder="Ask about this decision, e.g. why was the order cut?" aria-label="Ask Sentinel about this decision"><button class="act" type="submit">Ask</button></form>
+   <div class="row" style="margin-top:6px">${SP_ASKQ.map((q,i)=>`<button type="button" class="act" data-askc="${i}" style="padding:4px 8px;font-size:12px">${esc(q)}</button>`).join("")}</div>
+   <div class="small dim" style="margin-top:4px">Answers use only the numbers on this screen; any answer with a number Sentinel did not compute is replaced by a fixed template.</div>${ans}`;
+  const go=async q=>{q=(q||"").trim();if(!q)return;SP.ask={key,q,loading:true};spAskRender();
+    try{const r=await (await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({facts:JSON.parse(key),question:q})})).json();
+      if(!SP.ask||SP.ask.key!==key||SP.ask.q!==q)return;SP.ask=r.ok?{key,q,r}:{key,q,err:r.error||"could not answer"}}
+    catch(e){if(SP.ask&&SP.ask.key===key)SP.ask={key,q,err:e.message}}
+    spAskRender()};
+  $("#sp-askf").onsubmit=e=>{e.preventDefault();go($("#sp-askq").value)};
+  el.querySelectorAll("[data-askc]").forEach(b=>b.onclick=()=>go(SP_ASKQ[+b.dataset.askc]))}
 function spLogAdd(what,before,after,rec){SP.log.unshift({t:Date.now()/1000,book:SP.st.preset,what,record:rec||null,budget:SP.st.budget,stress_before:before,stress_after:after,market:{btc_move_pct:SP.st.move,iv_pts:SP.st.iv,hours:SP.st.h}});SP.log=SP.log.slice(0,50);spSave()}
 function spLog(){$("#sp-log").innerHTML=SP.log.length?SP.log.map(r=>`<div class="c"><time>${new Date(r.t*1000).toLocaleTimeString()} · book ${esc(r.book)} · budget ${susd(r.budget)} · BTC ${r.market.btc_move_pct}% · IV ${r.market.iv_pts} pts · +${r.market.hours} h</time>${esc(r.what)}${r.stress_before!=null?` · stress ${susd(r.stress_before)}${r.stress_after!=null?" → "+susd(r.stress_after):""}`:""}${r.record?`<dl class="rec">${[["Trader did",r.record.did],["Detected",r.record.detected],["Decision",r.record.decision],["Why",r.record.why],["Action",r.record.action]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}</div>`).join(""):'<div class="c muted">No actions yet. Apply a proposal or an alternative and it is recorded here with the inputs used.</div>'}
 function spHow(){$("#sp-how").innerHTML=`<ul class="tight"><li><b>Pricing:</b> every option is repriced with Black-Scholes at its own implied vol, solved from its mark at the snapshot (if a mark cannot be inverted, for example below intrinsic value, the leg is priced at 30% IV as v2/v3 did, and the screen flags it) (the pricing v2/v3 use at admission). The market sliders move BTC, every IV and the clock, then reprice. Perpetuals move one-for-one with BTC.</li>
