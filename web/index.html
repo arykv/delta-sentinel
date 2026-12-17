@@ -1038,6 +1038,7 @@ function spOrder(){
   el.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">4 · ${esc(o.bot)} asks to sell</h2>${F.pending?'<span class="pill paper">'+esc(!(SP.ml&&SP.ml.h)?"Checking market health":F.rules===0?"BLOCK":F.rules<o.requested-1e-9?"REDUCE to "+btc(F.rules)+" BTC":"APPROVE")+' · provisional, AI check running</span>':`<span class="pill ${pill}">${F.decision}${F.decision==="REDUCE"?" to "+btc(F.fin)+" BTC":""}</span>`}</div>
    ${F.stale?`<div class="aichk skip"><span class="pill bad">HOLD</span> <span class="small">${esc(spStaleWhy(o))}. With fresh quotes the rules said ${esc(o.stale_quotes.decision_if_fresh)}${o.stale_quotes.allowed_if_fresh>0&&o.stale_quotes.decision_if_fresh!=="APPROVE"?" to "+btc(o.stale_quotes.allowed_if_fresh)+" BTC":""}.</span><div>${spFreshBtn}</div></div>`:spAIRow(o,F)}
    <div class="row small" style="margin-top:8px"><span>Sell</span><input id="sp-oq" type="number" min="0.001" max="50" step="0.1" value="${s.order.qty}" style="width:80px" class="inp"><span>BTC of ${L.map(l=>esc(l.sym)).join(" + ")} · premium ${susd(o.premium_per_btc)} per BTC · estimated entry cost ${susd(o.entry_cost_per_btc)} per BTC</span></div>
+   <div class="row small" style="margin-top:6px"><span class="muted">Try a mistake:</span>${spMistakes(o)}</div>
    <div class="two" style="margin-top:8px"><div class="card"><div class="k">This order alone</div><div class="v">${susd(o.stress_alone)}</div><div class="small muted">${o.stress_alone<=SP.res.budget?"fits your budget":"over your budget"}</div></div>
    <div class="card"><div class="k">Book + full order</div><div class="v ${o.stress_full>SP.res.budget?"neg":""}">${susd(o.stress_full)}</div><div class="small muted">book alone ${susd(o.stress_before)} · adds ${susd(o.incremental_full)}</div></div></div>
    <ul class="tight" style="margin-top:8px">${o.why.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
@@ -1048,10 +1049,26 @@ function spOrder(){
    <div class="small dim" style="margin-top:6px">Costs: the distance from the mark to the recorded bid or ask you would trade at (else the study's 1.5% assumption) plus Delta's option fee fields. Estimates, not fills.</div>
    <details class="paybox" id="sp-opay" style="margin-top:8px"><summary class="small"><b>Delta orders for this decision</b> · POST /v2/orders · preview, nothing is sent</summary><div class="small muted" style="margin-top:4px">Loading…</div></details>`;
   spPayBox("#sp-opay",F.pending?[]:F.fin>0?L.map(l=>({sym:l.sym,side:l.side||"sell",btc:F.fin,bid:l.bid,ask:l.ask,reduce_only:false})):[],"o",F.pending?"Waiting for the AI check before building the order.":F.fin>0?"":`${F.decision}: Sentinel sends no order for this request.`);
+  el.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>spMistake(b.dataset.pm));
   $("#sp-oq").onchange=e=>{const v=+e.target.value;if(v>=0.001&&v<=50){s.order.qty=v;spEval()}else{e.target.value=s.order.qty;e.target.title="Enter 0.001 to 50 BTC";e.target.style.outline="1px solid var(--bad)";setTimeout(()=>e.target.style.outline="",1500)}};
   el.querySelectorAll("[data-alt]").forEach(b=>b.onclick=()=>spApplyAlt(o.alternatives[+b.dataset.alt]));
   const u=$("#sp-usem");if(u)u.onchange=e=>{SP.useModel=e.target.checked;spXbot();spOrder();spML();spExRender()};
 }
+// Preset mistakes: each only sets inputs (order size or market move), then runs the normal check (spEval). Every result shown comes from the server.
+function spMistakeTargets(o){const q=SP.st.order.qty,big=Math.round(q*10*1000)/1000,cap=Math.round((o.allowed-0.001)*1000)/1000;
+  let capWhy=null;
+  if(o.decision==="HOLD")capWhy="Quotes are stale, so the server gives no size to read.";
+  else if(o.decision==="APPROVE")capWhy="This size already fits. The server only reports the largest fit up to the size asked, so there is no cap to read yet. Try the fat finger first.";
+  else if(cap<0.001)capWhy="The server says no size fits the budget, so there is no cap to sit under.";
+  return {big,bigWhy:big>50?"10x would be over the 50 BTC input limit.":null,cap,capWhy}}
+function spMistakes(o){const t=spMistakeTargets(o),B=(id,txt,why)=>`<button class="act" data-pm="${id}" style="padding:3px 8px;font-size:12px"${why?` disabled title="${esc(why)}"`:""}>${txt}</button>`;
+  return B("fat","Fat finger: 10x the size",t.bigWhy)+B("cap","Near the cap",t.capWhy)+B("crash","Crash: BTC −10%",null)}
+function spMistake(k){const s=SP.st;if(!s.order||!SP.res||!SP.res.order)return;const t=spMistakeTargets(SP.res.order);
+  if(k==="fat"&&!t.bigWhy)s.order.qty=t.big;
+  else if(k==="cap"&&!t.capWhy)s.order.qty=t.cap;
+  else if(k==="crash")s.move=-10;
+  else return;
+  spSyncCtl();spEval()}
 function spAddOrder(size){const s=SP.st;for(const L of s.order.legs){const sg=(L.side||s.order.side||"sell")==="buy"?1:-1;s.positions.push({...L,id:L.sym+"#"+s.order.bot,bot:s.order.bot,type:"option",qty:sg*Math.round(size*1000)/1000,reducible:true})}}
 function spRail(){const el=$("#sp-rail");if(!el||!SP.res)return;
   const s=SP.st,d=SP.res,Rl=SP.rail||(SP.rail={}),noOrder=!spPreset().order,moved=s.move!==0||s.h>0||s.iv!==0,
