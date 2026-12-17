@@ -94,6 +94,14 @@ a{color:var(--stone);text-underline-offset:2px}
 .grid>section,.grid>aside{min-width:0}.panel{overflow-x:auto}
 @media (max-width:1400px){.brand small{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.rail{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.rail .st{font:11px/1 var(--mono);color:var(--muted);padding:5px 8px;border:1px solid var(--line);white-space:nowrap}
+.rail .st.done{color:var(--good);border-color:#24402c}.rail .st.skip{color:var(--muted);text-decoration:line-through}
+.rail .st.now{color:#0b0b0a;background:var(--acid);border-color:var(--acid)}
+.rail .nx{flex:1 1 300px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:6px}
+.stale-x{opacity:.3;pointer-events:none;filter:grayscale(1)}
+.rec{display:grid;grid-template-columns:92px 1fr;gap:2px 10px;margin:6px 0 2px;font-size:12px}
+.rec dt{font:11px var(--mono);color:var(--muted);padding-top:1px}.rec dd{margin:0}
 </style>
 </head>
 <body>
@@ -121,6 +129,7 @@ a{color:var(--stone);text-underline-offset:2px}
       <label id="sp-custom" class="hide"><span>Shock: BTC ±<b id="sv-ds">5%</b>, IV <b id="sv-dv">+10 pts</b></span><span class="row" style="flex-wrap:nowrap"><input type="range" id="sp-ds" min="1" max="20" value="5"><input type="range" id="sp-dv" min="-10" max="40" value="10"></span></label>
     </div>
     <div class="small dim" id="sp-src" style="margin-top:6px"></div><div class="small dim" id="sp-auto"></div>
+    <div class="rail" id="sp-rail" aria-label="Guided walk-through"></div>
   </div>
   <div class="panel xb hide" id="sp-xbot"></div>
   <div class="grid">
@@ -202,6 +211,7 @@ a{color:var(--stone);text-underline-offset:2px}
   <div class="panel"><h3 id="e-head">Evidence</h3><div class="lede" id="e-lede"></div><div class="small muted" id="e-sub"></div></div>
   <div class="grid">
     <section>
+      <div class="panel" id="hs-panel"><h2>Does the health lock come before bigger moves? Pre-registered, out of sample</h2><div class="small muted">Loading…</div></div>
       <div class="panel"><h2>Every week: Sentinel minus stops-only (P&amp;L, percentage points)</h2><canvas id="echart" height="260"></canvas>
         <div class="legend"><span><i style="background:var(--good)"></i>Sentinel better than stops</span><span><i style="background:var(--bad)"></i>Sentinel worse than stops</span><span><i style="background:var(--m)"></i>Sentinel minus stops at the same average size</span></div></div>
       <div class="panel"><h2>All policies, all weeks</h2><table id="etable"></table><div class="small dim" style="margin-top:6px">ES10% = average of the worst 10% of days, pooled across weeks (small sample). CI = bootstrap over weeks.</div></div>
@@ -281,6 +291,7 @@ a{color:var(--stone);text-underline-offset:2px}
   <div class="grid">
     <section>
       <div class="panel xb" id="dc-flow"><h2>Order flow · the same order under three rules</h2><div class="small muted">Computing on the server…</div></div>
+      <div class="panel" id="af-panel"><h2>Over 12 weeks · every order under each rule, Delta's recorded marks</h2><div class="small muted">Loading…</div></div>
       <div class="panel"><h2>What this means for Delta · one $40,000 account, 12 weeks, BTC options · v2/v3 entry gates</h2>
         <p class="small muted" style="margin-top:0">Every number below comes from this prototype's audited replay: one continuous account, two option bots, 17 Sep – 10 Dec 2026 00:00 UTC (the same end time for every policy), trades held to settlement, stop or margin call. Delta's fees use Delta's own published option fee fields (<span id="dc-fee"></span>).</p>
         <div class="row"><span class="small muted">Compare</span><select id="dc-a"></select><span class="small muted">with</span><select id="dc-b"></select><span class="small muted">· accounts like this</span><input id="dc-n" type="number" min="1" max="100000" step="1" value="1" style="width:90px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit"></div>
@@ -329,7 +340,7 @@ a{color:var(--stone);text-underline-offset:2px}
   <div class="panel"><h2>How an order flows · each step names the code that runs it</h2>
     <div class="flow">
       <div><b>1 · A bot wants to trade</b>Each bot sends its order as it does today. Here: two BTC option bots (Straddle 3d, Strangle 7d) on Delta India quotes from the public <code>GET /v2/tickers</code>, no key needed.</div>
-      <div><b>2 · Account check (rules)</b><code>supervisor.py</code> reprices every open leg of every bot, plus the new order, with Black-Scholes at each leg's own implied vol, for BTC ±5% and implied vol +10 pts. A linear program finds the largest size within the trader's budget: APPROVE, REDUCE or BLOCK.</div>
+      <div><b>2 · Account check (rules)</b><code>supervisor.py</code> reprices every open leg of every bot, plus the new order, with Black-Scholes at each leg's own implied vol, for BTC ±5% and implied vol +10 pts. It checks every size in whole 0.001 BTC contracts, up to the size asked, and keeps the largest within the trader's budget: APPROVE, REDUCE or BLOCK. (The linear programme is used only for reduce-only fixes.)</div>
       <div><b>3 · AI check</b><code>tqe.py</code>: a frozen volatility forecast and 10,000 simulated paths; an order with no positive expected P&amp;L is blocked. <code>health.py</code> locks new risk after a top-1% market hour.</div>
       <div><b>4 · Trader sees why, then clicks</b>The decision, the reason and the Delta order body are shown before anything is sent. Explain puts Sentinel's own numbers into words (Gemini if a key is set, else a template) and never changes a decision.</div>
       <div><b>5 · Delta API</b><code>delta_testnet.py</code> signs and sends <code>POST /v2/orders</code> (place), <code>PUT /v2/orders</code> (resize) and <code>DELETE /v2/orders</code> (cancel); fixes are reduce-only. Only Delta India testnet is allowed; production hosts are refused in code.</div>
@@ -340,7 +351,7 @@ a{color:var(--stone);text-underline-offset:2px}
         <b>Where it sits</b><span>One call per account, between a bot's order and Delta's order API. In: the account's positions, current quotes, the trader's budget. Out: a decision and the <code>/v2/orders</code> bodies it would send, built by the same validator as the testnet client.</span>
         <b>Speed</b><span id="how-speed" class="muted">Timing one live check…</span>
         <b>What runs</b><span>Python with numpy and scipy. Each supervisor check uses only what the request sends (no stored state); the order gate keeps its ledger in SQLite. The forecast model is frozen, so nothing trains at run time.</span>
-        <b>Safety in code</b><span>Production hosts refused; signed writes never retried; the running server never reuses a client order ID, and after a lost reply it looks the order up by that ID before any resend; at most 50 contracts per call; the API key file is readable only by its owner and never logged.</span>
+        <b>Safety in code</b><span>Production hosts refused; signed writes never retried; the running server never reuses a client order ID, and a write with no reply stops with "outcome unknown": the order must be looked up by that ID (<code>order_by_client_id</code>) before anything is resent; at most 50 contracts per call; the API key file is readable only by its owner and never logged.</span>
         <b>Rollout</b><span>Shadow mode (score only), then recommendations, then opt-in enforcement. The pilot and its KPIs are in the Case for Delta tab.</span>
         <b>Not built yet</b><span>A real AlgoHub hook (the bots here are simulated), hedges on testnet (mock only), and more than one server process.</span></div></div>
       <div class="panel" id="pc-panel"><h2>The pre-trade check, as an API: <code>POST /api/v1/precheck</code></h2>
@@ -456,7 +467,20 @@ $("#play").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("#play").tex
   timer=setInterval(()=>{idx++;if(idx>=R.timeline.length-1){clearInterval(timer);timer=null;$("#play").textContent="▶ Play"}$("#scrub").value=idx;cards();draw();side()},60)};
 addEventListener("resize",()=>{if(view==="replay"&&R)draw();if(view==="evidence"&&EV&&!EV.error)echart()});
 
-async function loadEvidence(){
+async function loadHealthStudy(){const el=$("#hs-panel");if(el.dataset.done)return;el.dataset.done=1;
+  const h2=el.querySelector("h2").outerHTML;
+  try{const d=await J("/api/study/health");if(d.error)throw new Error(d.error);
+    const G=d.groups,C=d.comparisons,E=d.early_warning.LOCK_or_WATCH,x=v=>v.toFixed(2)+"×",pc=v=>Math.round(v*100)+"%",p1=v=>(v*100).toFixed(1)+"%";
+    const ci=c=>`${c[0].toFixed(2)}–${c[1].toFixed(2)}`;
+    const row=(k,l,c)=>{const g=G[k];return `<tr><td>${l}</td><td class="n">${g.hours.toLocaleString()}</td><td class="n">${p1(g.share_of_hours)}</td><td class="n">${c?`<b>${x(c.point)}</b> <span class="dim">(${ci(c.ci95)})</span>`:"1.00×"}</td><td class="n">${pc(g.big24_rate)}</td></tr>`};
+    el.innerHTML=h2+`<div class="small muted">Health was refit every 30 days on the 90 days before, with its thresholds fixed in advance, so all ${d.data.evaluated_hours.toLocaleString()} hours (${esc(d.data.evaluated_first_bar_open_utc.slice(0,10))} to ${esc(d.data.evaluated_last_bar_open_utc.slice(0,10))}) are out of sample. Outcome: realised volatility over the next 24 h, against each hour's own trailing 72 h volatility.</div>
+    <table style="margin-top:8px"><tr><th>Hour type</th><th class="n">Hours</th><th class="n">Share</th><th class="n">Next 24 h volatility vs normal (95% CI)</th><th class="n">3% move within 24 h</th></tr>
+    ${row("NORMAL","Normal (health 70+)")}${row("WATCH","Watch (40–70)",C.WATCH_vs_NORMAL&&C.WATCH_vs_NORMAL.ratio24_mean_times)}${row("LOCK","<b>Lock (under 40)</b>",C.LOCK_vs_NORMAL.ratio24_mean_times)}${row("SHOCK","Plain big-candle rule (baseline)",C.SHOCK_vs_NORMAL.ratio24_mean_times)}</table>
+    <div class="two" style="margin-top:10px"><div class="exbox"><b class="pos">What holds</b><div class="small" style="margin-top:4px">The alarm budget is honest out of sample: the lock fired on ${p1(G.LOCK.share_of_hours)} of hours (designed for 1%), watch on ${p1(G.WATCH.share_of_hours)} (designed for 4%). After a lock hour, the next day was ${x(C.LOCK_vs_NORMAL.ratio24_mean_times.point)} as volatile as normal, so it pauses new short-volatility risk when the market really is rougher.</div></div>
+    <div class="exbox" style="border-left-color:var(--bad)"><b class="neg">What does not</b><div class="small" style="margin-top:4px">A plain big-candle rule did at least as well (${x(C.SHOCK_vs_NORMAL.ratio24_mean_times.point)}), and the lock gives no early warning: ${pc(E.hit_rate)} of big moves had an alarm in the 24 h before, the same as chance (${pc(E.chance_rate_all_NORMAL_hours)}). It is a calibrated circuit breaker, not a forecast.</div></div></div>
+    <div class="small dim" style="margin-top:8px">Limits: one asset, about 11 months; overlapping 24 h windows (day-block bootstrap, 2,000 resamples; 7-day blocks give the same range); volatility clusters, so any big-move detector looks somewhat predictive, which is why the big-candle baseline is there. Script: <code>research/audit2/health_event_study.py</code>, design hashed before the first run.</div>`}
+  catch(e){el.dataset.done="";el.innerHTML=h2+`<div class="small muted">${esc(e.message)}</div>`}}
+async function loadEvidence(){loadHealthStudy();
   EV=await J("/api/study");if(EV.error){$("#e-lede").textContent="Study not generated yet.";return}
   const A=EV.aggregate,c=A.C_sentinel,m=A.B_matched_size,n=EV.n_windows;
   $("#e-head").textContent=`${n} consecutive weeks, every one reported (17 Sep – 10 Dec 2026)`;
@@ -765,7 +789,32 @@ function liveDraw(d){
   const s=d.straddle;if(s)$("#straddle").innerHTML=`BTC ${fmt(d.spot)} · ATM straddle ${esc(s.strike)} exp ${esc(s.expiry)}: `+s.legs.map(l=>`${esc(l.symbol.split("-")[0])} ${fmt(l.mark)} IV ${(l.iv*100).toFixed(0)}%`).join(" · ");
 }
 let DC=null;
-async function loadFlow(){
+async function loadAdmissionStudy(){const el=$("#af-panel");if(el.dataset.done)return;el.dataset.done=1;
+  const h2=el.querySelector("h2").outerHTML;
+  try{const d=await J("/api/study/flow");if(d.error)throw new Error(d.error);
+    const V={...d.variants},X={...((d.post_hoc&&d.post_hoc.by_variant)||{})},P4=d.post_hoc&&d.post_hoc.P4_continuous_supervision,H=d.headline.P3_vs_P2;
+    if(P4){V.P4=P4.metrics;X.P4=P4.severity}
+    const ks=Object.keys(V).filter(k=>/^P[1-4]$/.test(k)).sort();
+    const usd=v=>"$"+Math.round(v).toLocaleString(),best=(f,lo)=>{const xs=ks.map(k=>f(V[k],k));const b=lo?Math.min(...xs):Math.max(...xs);return xs.map(x=>x===b)};
+    const row=(lab,f,fmt,lo,note)=>{const b=lo===undefined?ks.map(()=>false):best(f,lo);return `<tr><td>${lab}${note?` <span class="dim">${note}</span>`:""}</td>${ks.map((k,i)=>`<td class="n"${k==="P4"?' style="border-left:1px solid var(--line2)"':""}>${b[i]?"<b>":""}${fmt(f(V[k],k))}${b[i]?"</b>":""}</td>`).join("")}</tr>`};
+    const head={P1:'Per-bot check<br><span class="dim">today</span>',P2:'Hard account limit<br><span class="dim">reject on breach</span>',P3:'Sentinel, entry only<br><span class="dim">size down to fit</span>',P4:'Sentinel + hourly fixes<br><span class="dim">designed after the run</span>'};
+    const pv=V.P4,pp=pv?Math.round((pv.btc_admitted/V.P2.btc_admitted-1)*100):0;
+    el.innerHTML=h2+`<div class="small muted">Delta's recorded BTC option marks, ${esc(d.data_span_utc.decisions_from.slice(0,10))} to ${esc(d.data_span_utc.decisions_to.slice(0,10))}: one $40,000 account, two option-selling bots, simulated fills, a $${d.budget_usd.toLocaleString()} budget for the whole account (BTC ±5% with implied vol +10 pts). Each bot asks for 1 BTC when it is flat. The first three columns were designed before the run; the engine first reproduced the audited replay exactly.${pv?" The fourth adds Sentinel's own reduce-only fix each hour the held book is over budget; it was designed after we saw the first three, so treat it as a follow-up, not a test.":""}</div>
+    <table style="margin-top:8px"><tr><th></th>${ks.map(k=>`<th class="n"${k==="P4"?' style="border-left:1px solid var(--line2)"':""}>${head[k]}</th>`).join("")}</tr>
+    ${row("Orders: full / part / rejected",v=>v,v=>`${v.admitted_full} / ${v.admitted_partly} / ${v.rejected}`)}
+    ${row("BTC admitted",v=>v.btc_admitted,v=>v.toFixed(3))}
+    ${row("Delta fees",v=>v.delta_fees_usd,usd)}
+    ${row("Orders that took the account over budget",v=>v.admission_breaches,v=>v,true)}
+    ${row("Hours over budget, of "+V.P1.hours_on_path.toLocaleString(),v=>v.hours_over_budget,v=>v.toLocaleString(),true)}
+    ${X.P1?row("Hours more than 50% over budget",(v,k)=>X[k].hours_stress_over_4500,v=>v.toLocaleString(),true,"(added after the run)"):""}
+    ${row("Worst drawdown",v=>v.max_drawdown_pct,v=>v.toFixed(1)+"%",false)}
+    ${row("Account at the end (started $40,000)",v=>v.final_equity_usd,usd,false)}
+    ${pv?`<tr><td>Reduce-only fixes <span class="dim">(trader pays)</span></td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n" style="border-left:1px solid var(--line2)">${pv.reduce_only_fixes_applied} fixes, ${pv.btc_closed_by_fixes.toFixed(1)} BTC, ${usd(pv.fix_cost_usd)}</td></tr>`:""}</table>
+    <div class="two" style="margin-top:10px"><div class="exbox"><b class="pos">What holds</b><div class="small" style="margin-top:4px">Pre-registered: against a hard limit, sizing down kept <b>${H.extra_btc_admitted_pct.toFixed(0)}% more volume</b> and ${H.extra_delta_fees_pct.toFixed(0)}% more fees, with no order sent over budget; the per-bot check sent ${V.P1.admission_breaches} orders that each fit alone but took the account over budget.${pv?` With its hourly fixes (designed after the run), Sentinel spent <b>fewer hours over budget than the hard limit</b> (${pv.hours_over_budget} vs ${V.P2.hours_over_budget}), never went 50% over, had the shallowest drawdown (${pv.max_drawdown_pct.toFixed(1)}%), and still admitted ${pp}% more BTC.`:""}</div></div>
+    <div class="exbox" style="border-left-color:var(--bad)"><b class="neg">What does not</b><div class="small" style="margin-top:4px">Entry checks alone left the most hours over budget (${V.P3.hours_over_budget.toLocaleString()}): held positions drift after entry.${pv?` The fixes are a stream of small trims (${pv.reduce_only_fixes_applied}, median under 0.01 BTC per leg) costing the trader ${usd(pv.fix_cost_usd)}; ${usd(pv.delta_fees_fix_usd)} of the fourth column's Delta fees come from those closes. It ended ${usd(V.P3.final_equity_usd-pv.final_equity_usd)} below entry-only Sentinel.`:""} All of them lost money in this window; this is about staying within a limit, not about profit.</div></div></div>
+    <div class="small dim" style="margin-top:8px">Limits: one 12-week window, one account, two stylised bots; fills at recorded hourly marks with a 1.5% cost, no order-book depth; fixes fill one hour after the check, like a stop. Every one of Sentinel's 38 entry decisions matches the live supervisor's answer on the same book. Script: <code>research/audit2/admission_flow.py</code>.</div>`}
+  catch(e){el.dataset.done="";el.innerHTML=h2+`<div class="small muted">${esc(e.message)}</div>`}}
+async function loadFlow(){loadAdmissionStudy();
   const el=$("#dc-flow");if(el.dataset.done)return;el.dataset.done=1;
   try{
     const ps=(await J("/api/sup/presets")).presets.filter(p=>!p.error&&p.order);
@@ -870,7 +919,7 @@ const susd=(x,d=0)=>(x<0?"−$":"$")+Math.abs(x).toLocaleString("en-US",{minimum
 const kusd=x=>{const a=Math.abs(x);return (x<0?"−":"")+(a>=1000?"$"+(a/1000).toFixed(a>=10000?0:1)+"k":"$"+a.toFixed(0))};
 const btc=x=>(+x).toFixed(3);
 function spSig(s){return JSON.stringify([(s.positions||[]).map(P=>[P.id,P.qty]),s.order?s.order.qty:null])}
-function spDefaults(p){const st={preset:p.id,positions:JSON.parse(JSON.stringify(p.positions||[])),order:p.order?JSON.parse(JSON.stringify(p.order)):null,S0:p.S0,t0:p.t0,
+function spDefaults(p){SP.rail={};const st={preset:p.id,positions:JSON.parse(JSON.stringify(p.positions||[])),order:p.order?JSON.parse(JSON.stringify(p.order)):null,S0:p.S0,t0:p.t0,
   budget:p.budget||3000,move:0,iv:0,h:0,set:"admission",ds:5,dv:10};st.sig=spSig(st);return st}
 function spSave(){try{sessionStorage.setItem("sp_state",JSON.stringify(SP.st));sessionStorage.setItem("sp_log",JSON.stringify(SP.log))}catch(e){}}
 function spPreset(){return SP.presets.find(p=>p.id===SP.st.preset)||{}}
@@ -893,15 +942,16 @@ async function loadSup(){
   await spEval()}
 function spReq(){const s=SP.st;return {positions:s.positions,S0:s.S0,t0:s.t0,budget:+s.budget,market:{move_pct:+s.move,iv_pts:+s.iv,hours:+s.h},
   stress:{set:s.set,dS_pct:+s.ds,dv_pts:+s.dv},order:s.order,quotes_max_age_s:s.preset==="live"?1800:undefined}}
+function spStale(on){["#sp-xbot","#sp-order","#sp-fix","#sp-grid","#sp-pos","#sp-bots","#sp-ml","#sp-rail"].forEach(k=>{const e=$(k);if(!e)return;const P=e.classList.contains("panel")||k==="#sp-rail"?e:e.closest(".panel")||e;P.classList.toggle("stale-x",!!on)})}
 async function spEval(){
   const my=++SP.seq;if(SP.ctl)SP.ctl.abort();SP.ctl=new AbortController();
   $("#sp-verdict").style.opacity=.55;
   try{
     const r=await fetch("/api/sup/eval?q="+encodeURIComponent(JSON.stringify(spReq())),{signal:SP.ctl.signal});
     const d=await r.json();if(my!==SP.seq)return;
-    if(!d.ok){$("#sp-verdict").style.opacity=1;$("#sp-verdict").innerHTML=`<span class="pill bad">Input not accepted</span><div style="margin-top:6px">${esc(d.error)}</div>`;return}
-    SP.res=d;spRender();spSave()
-  }catch(e){if(e.name==="AbortError")return;$("#sp-verdict").style.opacity=1;$("#sp-verdict").innerHTML=`<span class="pill bad">Server unreachable</span><div class="small" style="margin-top:6px">${esc(e.message)}. The last result is not shown, so nothing on screen is out of date. Restart the server and press Reset.</div>`}
+    if(!d.ok){$("#sp-verdict").style.opacity=1;spStale(true);$("#sp-verdict").innerHTML=`<span class="pill bad">Input not accepted</span><div style="margin-top:6px">${esc(d.error)}</div><div class="small muted" style="margin-top:4px">The panels below are greyed out: they show the last accepted inputs, not these.</div>`;return}
+    SP.res=d;spStale(false);spRender();spSave()
+  }catch(e){if(e.name==="AbortError")return;$("#sp-verdict").style.opacity=1;$("#sp-verdict").innerHTML=`<span class="pill bad">Server unreachable</span><div class="small" style="margin-top:6px">${esc(e.message)}. Every panel below is greyed out and locked: it shows the last result, not the current inputs. Restart the server and press Reset, or open the hosted copy.</div>`;spStale(true)}
 }
 let spT=null;function spSoon(){clearTimeout(spT);spT=setTimeout(spEval,120)}
 function spRender(){
@@ -922,7 +972,7 @@ function spRender(){
    <ul class="tight" style="margin-top:10px">${d.explain.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
    ${d.flags.length?`<div style="margin-top:6px">${d.flags.map(f=>`<div class="small"><span class="pill paper">degraded input</span> ${esc(f)}</div>`).join("")}</div>`:""}
    <div id="sp-ex"></div>`;
-  spModel();spXbot();spOrder();spFix();spPos();spBots();spGrid();spML();spLog();spExRender();
+  spModel();spXbot();spOrder();spFix();spPos();spBots();spGrid();spML();spLog();spExRender();spRail();
 }
 function spPayBox(sel,legs,tag,none){
   const el=$(sel);if(!el)return;const body=el.querySelector("div");
@@ -969,7 +1019,7 @@ function spOrder(){
    <table><thead><tr><th>Option</th><th class="n">Size BTC</th><th class="n">Stress after</th><th class="n">Adds</th><th class="n">Budget left</th><th class="n">Est. cost</th><th></th></tr></thead><tbody>
    ${o.alternatives.map((a,i)=>`<tr><td>${esc(a.name)}${a.cuts?`<div class="small muted">closes ${a.cuts.map(c=>btc(c.close_btc)+" BTC of "+esc(c.sym)).join(", ")}</div>`:""}${a.kept_fraction!=null?`<div class="small muted">keeps ${(a.kept_fraction*100).toFixed(1)}% of each existing position</div>`:""}</td><td class="n">${btc(a.size)}</td><td class="n ${a.fits?"":"neg"}">${susd(a.stress_after)}</td><td class="n">${susd(a.incremental_stress)}</td><td class="n ${a.remaining_budget<0?"neg":""}">${susd(a.remaining_budget)}</td><td class="n">${susd(a.est_entry_cost,2)}</td>
      <td>${!a.fits?'<span class="small neg">over budget</span>':a.size>0&&F.pending?'<span class="small muted">waiting for AI check</span>':a.size>0&&F.fin===0?`<span class="small neg">${F.by==="stale"?"held: quotes stale":F.by==="model"?"AI check blocks entry":"health lock blocks entry"}</span>`:`<button class="act" data-alt="${i}" style="padding:3px 8px;font-size:12px">Apply (paper)</button>`}</td></tr>`).join("")}</tbody></table>
-   <div class="small dim" style="margin-top:6px">Costs: half the recorded bid/ask spread where Delta quotes exist (else the study's 1.5% assumption) plus Delta's option fee fields. Estimates, not fills.</div>
+   <div class="small dim" style="margin-top:6px">Costs: the distance from the mark to the recorded bid or ask you would trade at (else the study's 1.5% assumption) plus Delta's option fee fields. Estimates, not fills.</div>
    <details class="paybox" id="sp-opay" style="margin-top:8px"><summary class="small"><b>Delta orders for this decision</b> · POST /v2/orders · preview, nothing is sent</summary><div class="small muted" style="margin-top:4px">Loading…</div></details>`;
   spPayBox("#sp-opay",F.pending?[]:F.fin>0?L.map(l=>({sym:l.sym,side:l.side||"sell",btc:F.fin,bid:l.bid,ask:l.ask,reduce_only:false})):[],"o",F.pending?"Waiting for the AI check before building the order.":F.fin>0?"":`${F.decision}: Sentinel sends no order for this request.`);
   $("#sp-oq").onchange=e=>{const v=+e.target.value;if(v>=0.001&&v<=50){s.order.qty=v;spEval()}else{e.target.value=s.order.qty;e.target.title="Enter 0.001 to 50 BTC";e.target.style.outline="1px solid var(--bad)";setTimeout(()=>e.target.style.outline="",1500)}};
@@ -977,6 +1027,22 @@ function spOrder(){
   const u=$("#sp-usem");if(u)u.onchange=e=>{SP.useModel=e.target.checked;spXbot();spOrder();spML();spExRender()};
 }
 function spAddOrder(size){const s=SP.st;for(const L of s.order.legs){const sg=(L.side||s.order.side||"sell")==="buy"?1:-1;s.positions.push({...L,id:L.sym+"#"+s.order.bot,bot:s.order.bot,type:"option",qty:sg*Math.round(size*1000)/1000,reducible:true})}}
+function spRail(){const el=$("#sp-rail");if(!el||!SP.res)return;
+  const s=SP.st,d=SP.res,Rl=SP.rail||(SP.rail={}),noOrder=!spPreset().order,moved=s.move!==0||s.h>0||s.iv!==0,
+    over=d.stress>d.budget+1e-6,fixSkip=moved&&!over&&!Rl.fix,o=s.order&&d.order;
+  const st=[["1 · Check the order",Rl.order||noOrder,noOrder&&!Rl.order],["2 · Move the market",moved],
+    ["3 · Fix the held book",Rl.fix||fixSkip,fixSkip],["4 · Keep the receipt",Rl.dl]];
+  const cur=st.findIndex(x=>!x[1]);let nx="",go=null;
+  if(cur===0&&o){const F=spFinal(d.order),A=F.pending?null:(d.order.alternatives||[]).find(x=>x.fits&&!x.cuts&&x.kept_fraction==null&&Math.abs(x.size-F.fin)<1e-9);
+    nx=`${esc(d.order.bot)} asks for ${btc(d.order.requested)} BTC. Sentinel's answer: <b>${F.pending?"checking…":F.decision+(F.decision==="REDUCE"?" to "+btc(F.fin)+" BTC":"")}</b>. The order panel lists the other choices.`;
+    go=A?[`Apply Sentinel's answer (paper)`,()=>spApplyAlt(A)]:["Go to the order",()=>$("#sp-order").scrollIntoView({behavior:"smooth",block:"start"})]}
+  else if(cur===0){nx="This book has a pending order: pick a choice in the order panel.";go=["Go to the order",()=>$("#sp-order").scrollIntoView({behavior:"smooth",block:"start"})]}
+  else if(cur===1){nx="Markets move after entry. An entry check alone would not see what happens next.";go=["Shock it: BTC −8%, 12 h later",()=>{s.move=-8;s.h=12;spSyncCtl();spEval()}]}
+  else if(cur===2){nx=d.proposals?"The held book is now over budget. Sentinel proposes reduce-only fixes; the highlighted one closes the fewest contracts.":"Over budget, and no reduce-only fix fits with the positions marked as cuttable.";go=d.proposals&&d.recommended?["Apply the recommended fix (paper)",()=>{const b=document.querySelector("#sp-fix button.pri[data-fix]");if(b)b.click();else $("#sp-fix").scrollIntoView({behavior:"smooth",block:"start"})}]:null}
+  else if(cur===3){nx="Each action is recorded: what the trader did, what Sentinel detected, the decision, why, and what was done.";go=["Download receipts",()=>{$("#sp-dl").click()}]}
+  else nx=`Walk-through done${fixSkip?" (no fix was needed after this move)":""}. <b>Reset demo</b> runs it again.`;
+  el.innerHTML=st.map((x,i)=>`<span class="st ${i===cur?"now":x[2]?"skip":x[1]?"done":""}">${x[1]&&!x[2]&&i!==cur?"✓ ":""}${x[0]}</span>`).join("")+`<span class="nx"><span>${nx}</span>${go?'<button class="act pri" id="sp-go" style="padding:4px 10px;font-size:12px">'+go[0]+'</button>':""}</span>`;
+  if(go)$("#sp-go").onclick=go[1]}
 function spApplyAlt(a){
   const s=SP.st,before=SP.res.stress,o=SP.res.order;
   if(a.size>0){
@@ -984,11 +1050,15 @@ function spApplyAlt(a){
     if(a.kept_fraction!=null)for(const P of s.positions)if(P.reducible!==false)P.qty=Math.trunc(P.qty*a.kept_fraction*1000)/1000;
     spAddOrder(a.size)}
   SP.lastOrder=`Last order: ${o.bot} asked for ${btc(o.requested)} BTC; you chose "${a.name}" (${btc(a.size)} BTC). Sentinel's decision was ${spFinal(o).decision}.`;
-  const F=spFinal(o);spLogAdd(`${o.bot} order: ${F.decision} (allowed ${btc(F.fin)} of ${btc(o.requested)} BTC; rules ${btc(F.rules)}, AI check ${SP.ml&&SP.ml.tq?SP.ml.tq.decision:"n/a"}) → applied "${a.name}"`,before,a.stress_after);
+  const F=spFinal(o);spLogAdd(`${o.bot} order: ${F.decision} (allowed ${btc(F.fin)} of ${btc(o.requested)} BTC; rules ${btc(F.rules)}, AI check ${SP.ml&&SP.ml.tq?SP.ml.tq.decision:"n/a"}) → applied "${a.name}"`,before,a.stress_after,
+    {did:`${o.bot} asked to open ${btc(o.requested)} BTC`,detected:`book alone ${susd(o.stress_before)}, order alone ${susd(o.stress_alone)}, together ${susd(o.stress_full)}; budget ${susd(SP.st.budget)}`,
+     decision:`${F.decision}: ${btc(F.fin)} of ${btc(o.requested)} BTC allowed (rules ${btc(F.rules)}, AI check ${SP.ml&&SP.ml.tq?SP.ml.tq.decision:"n/a"})`,
+     why:(o.why||[]).join(" ")||"largest whole-contract size within the budget",action:`trader chose "${a.name}" (${btc(a.size)} BTC), paper only`});
+  (SP.rail||(SP.rail={})).order=1;
   s.order=null;spEval()}
 function spFix(){
   const d=SP.res,el=$("#sp-fix");
-  if(!d.proposals){el.innerHTML=`<h2>5 · Continuous supervision</h2><div class="small">Within budget: no action needed. Sentinel re-checks the whole book whenever the market or a position changes on screen, and the live book every 60 s, not only when a bot enters. Try moving BTC or the hours slider.</div>`;return}
+  if(!d.proposals){el.innerHTML=`<h2>5 · Continuous supervision</h2><div class="small">Within budget: no action needed. Sentinel re-checks the whole book whenever the market or a position changes on screen, and the live book every 60 s while this tab is open, not only when a bot enters. Try moving BTC or the hours slider.</div>`;return}
   const rec=d.recommended;
   el.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">5 · Sentinel's corrective proposals · reduce-only, paper</h2>${rec?'<span class="pill paper">action proposed</span>':'<span class="pill bad">no feasible fix</span>'}</div>
    <div class="small muted" style="margin:6px 0">Each row reprices the whole remaining book in every stress scenario. Sentinel never opens or flips a position to fix risk, and rounds to whole 0.001 BTC contracts.</div>
@@ -1001,7 +1071,10 @@ function spFix(){
   if(rec){const P=d.proposals.find(x=>x.name===rec);spPayBox("#sp-fpay",SP.st.positions.map((X,i)=>{const c=Math.abs(X.qty)-Math.abs(P.qty_after[i]);
     return c>1e-9?{sym:X.type==="perp"?(X.sym||"BTCUSD"):(X.sym||X.id),side:X.qty<0?"buy":"sell",btc:Math.round(c*1000)/1000,bid:X.bid,ask:X.ask,reduce_only:true}:null}).filter(Boolean),"f","")}
   el.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>{const p=d.proposals[+b.dataset.fix],before=d.stress;
-    SP.st.positions.forEach((P,i)=>{P.qty=p.qty_after[i]});spLogAdd(`Applied "${p.name}": closed ${p.contracts_closed} contracts, est. cost ${susd(p.est_cost_usd,2)}`,before,p.stress_after);spEval()})}
+    SP.st.positions.forEach((P,i)=>{P.qty=p.qty_after[i]});spLogAdd(`Applied "${p.name}": closed ${p.contracts_closed} contracts, est. cost ${susd(p.est_cost_usd,2)}`,before,p.stress_after,
+    {did:`held the book while BTC moved ${SP.st.move}%, IV ${SP.st.iv>=0?"+":""}${SP.st.iv} pts, ${SP.st.h} h passed`,detected:`stress ${susd(before)} against a ${susd(SP.st.budget)} budget`,
+     decision:`reduce-only fix "${p.name}"${p.name===d.recommended?" (recommended)":""}`,why:p.why||"",action:`closed ${p.contracts_closed} contracts on paper, est. cost ${susd(p.est_cost_usd,2)}; stress after ${susd(p.stress_after)}`});
+    (SP.rail||(SP.rail={})).fix=1;spEval()})}
 function spPos(){
   const d=SP.res,s=SP.st;
   $("#sp-pos").innerHTML=`<table><thead><tr><th>Bot</th><th>Instrument</th><th class="n">Size BTC</th><th class="n">Price now</th><th class="n">IV now</th><th class="n">Hours left</th><th class="n">Loss in worst case</th><th class="n">Alone</th><th>Can cut</th></tr></thead><tbody>
@@ -1085,7 +1158,8 @@ function spAIRow(o,F){
   return `<div class="aichk ${skip&&F.use?"skip":""}"><div class="row" style="justify-content:space-between"><span><span class="pill ${skip?"bad":"ok"}">AI check: ${skip?"SKIP":"APPROVE"}</span> <b>${skip?"The premium does not pay for the volatility the model forecasts.":"The premium pays for the volatility the model forecasts."}</b></span>
     <label class="small"><input type="checkbox" id="sp-usem" ${SP.useModel!==false?"checked":""}> use the AI check</label></div>
     <div class="small" style="margin-top:4px">Implied vol ${(t.implied_vol*100).toFixed(1)}% vs the model's forecast ${(t.forecast_vol*100).toFixed(1)}% over ${t.horizon} h · expected P&amp;L after costs ${susd(t.expected_pnl)} per BTC · loss probability ${(t.p_loss*100).toFixed(0)}%${m.h&&m.h.locked?" · market health locked":""}${m.hist?" · logged at that hour":""}</div>
-    <div class="small muted" style="margin-top:2px">Rules alone: <b>${D(F.rules)}</b> · rules + AI: <b>${D(F.ml)}</b>${F.use?"":" · AI check off: the rules decide"}${m.hist?"":" · The model reads Delta's BTC price history and these option prices; try a lower implied vol."}</div></div>`}
+    <div class="small muted" style="margin-top:2px">Rules alone: <b>${D(F.rules)}</b> · rules + AI: <b>${D(F.ml)}</b>${F.use?"":" · AI check off: the rules decide"}${m.hist?"":" · The model reads Delta's BTC price history and these option prices; try a lower implied vol."}</div>
+    <div class="small dim" style="margin-top:4px"><b>How much to trust it:</b> its volatility forecasts scored better than a standard EWMA forecast (QLIKE 0.396 vs 0.682, on a slice that also chose the model). Its trade calls are not proven: over 12 weeks, expected P&amp;L had a −0.07 correlation with what trades made. Read ${skip?"SKIP":"APPROVE"} as "${skip?"the premium looks thin for the risk the model forecasts":"the premium covers the risk the model forecasts"}", not as a prediction of profit or loss. The budget rule above never depends on it.</div></div>`}
 function spML(){
   const el=$("#sp-ml"),s=SP.st,m=SP.ml;
   if(!s.order){el.innerHTML=`<h2>Does the AI change this decision?</h2><div class="small">The model only judges <b>new entries</b> (is the option premium worth the volatility we forecast?). Corrective proposals use the stress rules alone, so the model plays no part here. Pick a book where a bot asks to trade to compare rules-only with rules + model.</div>`;return}
@@ -1129,13 +1203,13 @@ function spExRender(){
       if(SP.ex.key!==key)return;SP.ex=r.ok?{key,r}:{key,err:r.error||"could not explain"}}
     catch(e){if(SP.ex.key===key)SP.ex={key,err:e.message}}
     spExRender()}}
-function spLogAdd(what,before,after){SP.log.unshift({t:Date.now()/1000,book:SP.st.preset,what,budget:SP.st.budget,stress_before:before,stress_after:after,market:{btc_move_pct:SP.st.move,iv_pts:SP.st.iv,hours:SP.st.h}});SP.log=SP.log.slice(0,50);spSave()}
-function spLog(){$("#sp-log").innerHTML=SP.log.length?SP.log.map(r=>`<div class="c"><time>${new Date(r.t*1000).toLocaleTimeString()} · book ${esc(r.book)} · budget ${susd(r.budget)} · BTC ${r.market.btc_move_pct}% · IV ${r.market.iv_pts} pts · +${r.market.hours} h</time>${esc(r.what)}${r.stress_before!=null?` · stress ${susd(r.stress_before)}${r.stress_after!=null?" → "+susd(r.stress_after):""}`:""}</div>`).join(""):'<div class="c muted">No actions yet. Apply a proposal or an alternative and it is recorded here with the inputs used.</div>'}
-function spHow(){$("#sp-how").innerHTML=`<ul class="tight"><li><b>Pricing:</b> every option is repriced with Black-Scholes at its own implied vol, solved from its mark at the snapshot (the pricing v2/v3 use at admission). The market sliders move BTC, every IV and the clock, then reprice. Perpetuals move one-for-one with BTC.</li>
+function spLogAdd(what,before,after,rec){SP.log.unshift({t:Date.now()/1000,book:SP.st.preset,what,record:rec||null,budget:SP.st.budget,stress_before:before,stress_after:after,market:{btc_move_pct:SP.st.move,iv_pts:SP.st.iv,hours:SP.st.h}});SP.log=SP.log.slice(0,50);spSave()}
+function spLog(){$("#sp-log").innerHTML=SP.log.length?SP.log.map(r=>`<div class="c"><time>${new Date(r.t*1000).toLocaleTimeString()} · book ${esc(r.book)} · budget ${susd(r.budget)} · BTC ${r.market.btc_move_pct}% · IV ${r.market.iv_pts} pts · +${r.market.hours} h</time>${esc(r.what)}${r.stress_before!=null?` · stress ${susd(r.stress_before)}${r.stress_after!=null?" → "+susd(r.stress_after):""}`:""}${r.record?`<dl class="rec">${[["Trader did",r.record.did],["Detected",r.record.detected],["Decision",r.record.decision],["Why",r.record.why],["Action",r.record.action]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}</div>`).join(""):'<div class="c muted">No actions yet. Apply a proposal or an alternative and it is recorded here with the inputs used.</div>'}
+function spHow(){$("#sp-how").innerHTML=`<ul class="tight"><li><b>Pricing:</b> every option is repriced with Black-Scholes at its own implied vol, solved from its mark at the snapshot (if a mark cannot be inverted, for example below intrinsic value, the leg is priced at 30% IV as v2/v3 did, and the screen flags it) (the pricing v2/v3 use at admission). The market sliders move BTC, every IV and the clock, then reprice. Perpetuals move one-for-one with BTC.</li>
 <li><b>Stress:</b> the largest loss over the chosen scenarios. Default: v3's admission pair (BTC −5% and +5%, each with IV +10 pts). The bot rows show each bot priced alone; "together" prices the whole book at once, so offsets count.</li>
 <li><b>New orders:</b> the largest size, in whole 0.001 BTC contracts, that keeps the book within budget. Frozen v3 used 0.1 BTC steps.</li>
 <li><b>Corrective proposals:</b> a linear programme closes the fewest contracts that bring every scenario within budget, then the cheapest; results are rounded up to whole contracts and re-checked by full repricing. Reduce-only: no position grows or flips. Positions whose full close would raise stress (hedges) are flagged, and closing one alone is shown as "does not fix it". The optimiser may still trim part of a hedge when that lowers the worst loss.</li>
-<li><b>Costs:</b> half the recorded bid/ask spread (or the study's 1.5% assumption when no quote was recorded) plus Delta's option fee fields (taker 0.01% of notional, capped at 3.5% of premium). The perpetual fee (0.05%) is an assumption.</li>
+<li><b>Costs:</b> the distance from the mark to the recorded bid or ask you would trade at (or the study's 1.5% assumption when no quote was recorded) plus Delta's option fee fields (taker 0.01% of notional, capped at 3.5% of premium). The perpetual fee (0.05%) is an assumption.</li>
 <li><b>Not shown here:</b> liquidity beyond the top of the book, margin, funding, and jumps larger than the grid. New on 17 Dec 2026: no historical performance validation.</li></ul>`}
 function spCard(){$("#sp-card").innerHTML=`<div class="kv"><span class="muted">Predicts</span><b>BTC realised volatility over the option's life (72 h or 168 h)</b>
 <span class="muted">Model</span><b>Ridge regression (alpha 10) on 5 features from hourly BTC returns: log realised vol over 6 h, 24 h, 7 days and 30 days, and log(RV 24 h / RV 7 d)</b>
@@ -1156,7 +1230,7 @@ function spBind(){
   $("#sp-reset").onclick=spReset;
   $("#sp-hedge").onclick=()=>{const d=SP.res;if(!d)return;const q=-Math.round(d.delta_btc*1000)/1000;if(!q){return}
     SP.st.positions.push({id:"perp-"+Date.now(),bot:"Hedge",type:"perp",qty:q,sym:"BTCUSD perp",entry:d.spot,reducible:true});spLogAdd(`Added BTCUSD perpetual ${btc(q)} BTC at ${susd(d.spot)} to cancel the book's ${btc(d.delta_btc)} BTC delta`,d.stress,null);spEval()};
-  $("#sp-dl").onclick=()=>{const b=new Blob([JSON.stringify({receipts:SP.log,request:spReq(),result:SP.res},null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sentinel-receipts.json";a.click()};
+  $("#sp-dl").onclick=()=>{const b=new Blob([JSON.stringify({receipts:SP.log,request:spReq(),result:SP.res},null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sentinel-receipts.json";a.click();(SP.rail||(SP.rail={})).dl=1;spRail()};
 }
 
 async function show(v){

@@ -1,0 +1,531 @@
+{
+ "title": "Does the health lock precede bigger moves? Out-of-sample event study",
+ "script": "research/audit2/health_event_study.py",
+ "preregistration": "Out-of-sample event study: does Sentinel's market-health lock come BEFORE bigger BTC moves, or only after them?\n\nPRE-REGISTRATION. This docstring was written before the first run of this script and is not edited after any\noutcome was seen. Thresholds (40, 70, 3x, 3 %) are the app's own and are not tuned. Its SHA-256 is stored in the\noutput so a later edit is detectable.\n\nQuestion. When health < 40 (a top-1 % hour by construction) Sentinel locks new short-volatility risk. Does that\nstate carry information about the NEXT 24 h beyond what a naive rule knows, or does it only react to the last move?\n\nData. data/btc_1h.json, 10,000 contiguous hourly BTCUSD candles (read-only); `time` is the candle's open time.\nBar i is known at its close; health at i may use closes[:i+1] only.\n\n1. Out-of-sample health. Walk forward in non-overlapping 30-day blocks: i0 = 90*24, 90*24 + 720, ...; the last\n   block may be shorter. For each block, MarketHealth(closes[:i0+len], fit=slice(i0-90*24, i0-30*24),\n   calib=slice(i0-30*24, i0)) exactly as server.py / forward.py build it, and health = mh.at(i)[\"health\"] (rounded\n   to 0.1 as the app returns it) for every bar i in the block. Fit and calibration data always end before the block.\n   Causality checks (run, reported, must pass): (a) features(closes[:k+1]) equals features(closes)[:k+1]\n   bit-for-bit at 8 check bars; (b) at the same bars, MarketHealth built on closes[:k+1] gives the identical at(k)\n   and changepoint value as the block build, so nothing after bar k leaks into health at k. Sensitivity check\n   (reported, not used): rebuild each block on only the last 125 days before i0 (the app's live window), compare.\n2. Outcomes at bar i (all strictly after i): fwd24 = sqrt(sum of squared hourly log returns over bars i+1..i+24);\n   fwd6 the same over i+1..i+6; big24 = 1 if max_j |close[j]/close[i] - 1| >= 3 % for j in i+1..i+24 (closes only).\n   Normalised by what was known at i: ratio24 = fwd24 / (slow[i] * sqrt(24)), ratio6 = fwd6 / (slow[i] * sqrt(6)),\n   slow = health.features()['slow'] (EWMA hourly vol, half-life 72 h, which includes bar i's own return). Bars whose\n   24-h outcome runs past the end of the data are dropped from every statistic.\n3. Groups: LOCK health < 40; WATCH 40 <= health < 70; NORMAL health >= 70; ALARM = LOCK or WATCH.\n4. Naive baseline (no AI): SHOCK = shock feature > 3, i.e. |log return at i| > 3 x the previous bar's slow vol.\n   Also reported: LOCK_not_SHOCK (does the vol-ratio / changepoint part add anything beyond one big candle?),\n   SHOCK_not_LOCK, ALL.\n5. Per group: hours, episodes (a run of consecutive flagged hours = 1), mean and median ratio24 and ratio6, big24\n   rate, and (descriptive) mean/median raw fwd24 in %. Uncertainty: block bootstrap over whole UTC days (day of the\n   candle open time), resampled with replacement, 2,000 resamples, numpy default_rng(7). Intervals are the 2.5 and\n   97.5 percentiles. Bootstrapped, for g in LOCK, SHOCK, LOCK_not_SHOCK, WATCH against NORMAL: difference in mean\n   ratio24, ratio of mean ratio24 (g / NORMAL, the \"times as volatile\" figure) and difference in big24 rate; plus\n   LOCK minus SHOCK (mean ratio24 and big24). Sensitivity (pre-declared, reported, headline unchanged): the same\n   bootstrap with 7-day blocks, default_rng(7).\n6. Early warning. A big-move event = a run of consecutive hours with big24 = 1; it starts at the run's first hour.\n   Over events whose start hour s is NORMAL and whose hours s-24..s-1 are all evaluated: hit rate = share with at\n   least one ALARM hour in s-24..s-1 (Wilson 95 % interval). Chance level = the same share over ALL NORMAL hours.\n   Alarm cost = share of all evaluated hours that are ALARM. The same three numbers with SHOCK as the alarm. An\n   hour-level version (every NORMAL hour with big24 = 1) is reported too.\n7. Verdict rule (fixed now). X, Y, Z = mean ratio24 of LOCK, SHOCK, LOCK_not_SHOCK divided by NORMAL's, with\n   day-bootstrap 95 % CIs. If X's CI includes 1: no reliable sign the lock precedes bigger moves. If X's upper\n   bound is below 1: lock hours were followed by LESS volatility than normal hours. Else, if\n   LOCK_not_SHOCK has < 5 episodes: too few lock hours without a big candle to tell whether the lock adds anything\n   beyond it. Else if Z's lower bound > 1: the non-shock parts add information beyond one big candle. Else: no\n   reliable evidence the lock adds anything beyond a plain big-candle rule. The sentence states X, Y and Z.\nOutputs: research/audit2/out/health_event_study.json and .md. Nothing else is written; no network; no existing\nfile is changed.",
+ "preregistration_sha256": "1a10d219524624cebdc47456f6521e4f9cd00c41050c9d71582abe98a0ce6784",
+ "data": {
+  "file": "data/btc_1h.json",
+  "bars": 10000,
+  "first_bar_open_utc": "2025-10-23 17:00 UTC",
+  "last_bar_open_utc": "2026-12-14 08:00 UTC",
+  "evaluated_first_bar_open_utc": "2026-01-21 17:00 UTC",
+  "evaluated_last_bar_open_utc": "2026-12-13 08:00 UTC",
+  "evaluated_hours": 7816,
+  "evaluated_utc_days": 327,
+  "note": "evaluated bars start after 90 days of fit + calibration history and stop 24 h before the data end"
+ },
+ "blocks": [
+  {
+   "i0": 2160,
+   "bars": 720,
+   "start_utc": "2026-01-21 17:00 UTC",
+   "end_utc": "2026-02-20 16:00 UTC",
+   "lock_share": 0.0069,
+   "watch_share": 0.0472
+  },
+  {
+   "i0": 2880,
+   "bars": 720,
+   "start_utc": "2026-02-20 17:00 UTC",
+   "end_utc": "2026-03-22 16:00 UTC",
+   "lock_share": 0.0042,
+   "watch_share": 0.0292
+  },
+  {
+   "i0": 3600,
+   "bars": 720,
+   "start_utc": "2026-03-22 17:00 UTC",
+   "end_utc": "2026-04-21 16:00 UTC",
+   "lock_share": 0.0111,
+   "watch_share": 0.0458
+  },
+  {
+   "i0": 4320,
+   "bars": 720,
+   "start_utc": "2026-04-21 17:00 UTC",
+   "end_utc": "2026-05-21 16:00 UTC",
+   "lock_share": 0.0083,
+   "watch_share": 0.0292
+  },
+  {
+   "i0": 5040,
+   "bars": 720,
+   "start_utc": "2026-05-21 17:00 UTC",
+   "end_utc": "2026-06-20 16:00 UTC",
+   "lock_share": 0.0208,
+   "watch_share": 0.0708
+  },
+  {
+   "i0": 5760,
+   "bars": 720,
+   "start_utc": "2026-06-20 17:00 UTC",
+   "end_utc": "2026-07-20 16:00 UTC",
+   "lock_share": 0.0125,
+   "watch_share": 0.0264
+  },
+  {
+   "i0": 6480,
+   "bars": 720,
+   "start_utc": "2026-07-20 17:00 UTC",
+   "end_utc": "2026-08-19 16:00 UTC",
+   "lock_share": 0.0083,
+   "watch_share": 0.0236
+  },
+  {
+   "i0": 7200,
+   "bars": 720,
+   "start_utc": "2026-08-19 17:00 UTC",
+   "end_utc": "2026-09-18 16:00 UTC",
+   "lock_share": 0.0264,
+   "watch_share": 0.0528
+  },
+  {
+   "i0": 7920,
+   "bars": 720,
+   "start_utc": "2026-09-18 17:00 UTC",
+   "end_utc": "2026-10-18 16:00 UTC",
+   "lock_share": 0.0111,
+   "watch_share": 0.0181
+  },
+  {
+   "i0": 8640,
+   "bars": 720,
+   "start_utc": "2026-10-18 17:00 UTC",
+   "end_utc": "2026-11-17 16:00 UTC",
+   "lock_share": 0.0056,
+   "watch_share": 0.0653
+  },
+  {
+   "i0": 9360,
+   "bars": 640,
+   "start_utc": "2026-11-17 17:00 UTC",
+   "end_utc": "2026-12-14 08:00 UTC",
+   "lock_share": 0.0172,
+   "watch_share": 0.0344
+  }
+ ],
+ "causality": {
+  "features_prefix_identical": true,
+  "health_prefix_identical": true,
+  "check_bars": [
+   {
+    "bar": 2160,
+    "utc": "2026-01-21 17:00 UTC",
+    "health_prefix_only": 44.0,
+    "health_block_build": 44.0,
+    "identical": true
+   },
+   {
+    "bar": 2879,
+    "utc": "2026-02-20 16:00 UTC",
+    "health_prefix_only": 84.6,
+    "health_block_build": 84.6,
+    "identical": true
+   },
+   {
+    "bar": 6693,
+    "utc": "2026-07-29 14:00 UTC",
+    "health_prefix_only": 70.9,
+    "health_block_build": 70.9,
+    "identical": true
+   },
+   {
+    "bar": 7060,
+    "utc": "2026-08-13 21:00 UTC",
+    "health_prefix_only": 70.2,
+    "health_block_build": 70.2,
+    "identical": true
+   },
+   {
+    "bar": 7523,
+    "utc": "2026-09-02 04:00 UTC",
+    "health_prefix_only": 72.3,
+    "health_block_build": 72.3,
+    "identical": true
+   },
+   {
+    "bar": 9194,
+    "utc": "2026-11-10 19:00 UTC",
+    "health_prefix_only": 76.6,
+    "health_block_build": 76.6,
+    "identical": true
+   },
+   {
+    "bar": 9360,
+    "utc": "2026-11-17 17:00 UTC",
+    "health_prefix_only": 87.5,
+    "health_block_build": 87.5,
+    "identical": true
+   },
+   {
+    "bar": 9568,
+    "utc": "2026-11-26 09:00 UTC",
+    "health_prefix_only": 72.6,
+    "health_block_build": 72.6,
+    "identical": true
+   }
+  ],
+  "app_125_day_window_sensitivity": {
+   "bars_compared": 6400,
+   "max_abs_health_diff": 0.5,
+   "mean_abs_health_diff": 0.001,
+   "group_label_agreement": 1.0
+  },
+  "note": "features() uses only closes[:i+1] (EWMAs are sequential, shock divides by the previous bar's slow vol); BOCPD is a sequential filter; fit/calibration slices end before each block. slow[i] used as the outcome denominator includes bar i's own return, which slightly lowers ratio24 for big-candle hours (conservative for SHOCK and LOCK)."
+ },
+ "groups": {
+  "ALL": {
+   "hours": 7816,
+   "episodes": 1,
+   "share_of_hours": 1.0,
+   "ratio24_mean": 0.9565,
+   "ratio24_median": 0.8637,
+   "ratio6_mean": 0.8665,
+   "ratio6_median": 0.7233,
+   "big24_rate": 0.2549,
+   "fwd24_mean_pct": 2.144,
+   "fwd24_median_pct": 1.892
+  },
+  "NORMAL": {
+   "hours": 7406,
+   "episodes": 221,
+   "share_of_hours": 0.9475,
+   "ratio24_mean": 0.9484,
+   "ratio24_median": 0.8588,
+   "ratio6_mean": 0.8552,
+   "ratio6_median": 0.7162,
+   "big24_rate": 0.249,
+   "fwd24_mean_pct": 2.113,
+   "fwd24_median_pct": 1.871
+  },
+  "WATCH": {
+   "hours": 316,
+   "episodes": 206,
+   "share_of_hours": 0.0404,
+   "ratio24_mean": 1.0977,
+   "ratio24_median": 0.96,
+   "ratio6_mean": 1.0734,
+   "ratio6_median": 0.8585,
+   "big24_rate": 0.3481,
+   "fwd24_mean_pct": 2.689,
+   "fwd24_median_pct": 2.303
+  },
+  "LOCK": {
+   "hours": 94,
+   "episodes": 61,
+   "share_of_hours": 0.012,
+   "ratio24_mean": 1.1211,
+   "ratio24_median": 1.0105,
+   "ratio6_mean": 1.0661,
+   "ratio6_median": 0.8554,
+   "big24_rate": 0.4043,
+   "fwd24_mean_pct": 2.827,
+   "fwd24_median_pct": 2.596
+  },
+  "ALARM": {
+   "hours": 410,
+   "episodes": 221,
+   "share_of_hours": 0.0525,
+   "ratio24_mean": 1.103,
+   "ratio24_median": 0.9724,
+   "ratio6_mean": 1.0717,
+   "ratio6_median": 0.8577,
+   "big24_rate": 0.361,
+   "fwd24_mean_pct": 2.721,
+   "fwd24_median_pct": 2.333
+  },
+  "SHOCK": {
+   "hours": 148,
+   "episodes": 135,
+   "share_of_hours": 0.0189,
+   "ratio24_mean": 1.187,
+   "ratio24_median": 1.0454,
+   "ratio6_mean": 1.2543,
+   "ratio6_median": 0.9886,
+   "big24_rate": 0.4189,
+   "fwd24_mean_pct": 2.852,
+   "fwd24_median_pct": 2.258
+  },
+  "LOCK_not_SHOCK": {
+   "hours": 52,
+   "episodes": 28,
+   "share_of_hours": 0.0067,
+   "ratio24_mean": 1.0763,
+   "ratio24_median": 1.019,
+   "ratio6_mean": 0.9012,
+   "ratio6_median": 0.7591,
+   "big24_rate": 0.4231,
+   "fwd24_mean_pct": 2.831,
+   "fwd24_median_pct": 2.789
+  },
+  "SHOCK_not_LOCK": {
+   "hours": 106,
+   "episodes": 99,
+   "share_of_hours": 0.0136,
+   "ratio24_mean": 1.1911,
+   "ratio24_median": 1.1098,
+   "ratio6_mean": 1.248,
+   "ratio6_median": 0.9886,
+   "big24_rate": 0.434,
+   "fwd24_mean_pct": 2.864,
+   "fwd24_median_pct": 2.208
+  }
+ },
+ "lock_watch_top_driver_hours": {
+  "LOCK": {
+   "vol_ratio": 29,
+   "shock": 35,
+   "changepoint": 30
+  },
+  "WATCH": {
+   "vol_ratio": 110,
+   "shock": 93,
+   "changepoint": 113
+  }
+ },
+ "comparisons": {
+  "LOCK_vs_NORMAL": {
+   "ratio24_mean_times": {
+    "point": 1.1821,
+    "ci95": [
+     1.012,
+     1.3268
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.018,
+    "ci95_7day_blocks": [
+     1.0091,
+     1.3251
+    ]
+   },
+   "ratio24_mean_diff": {
+    "point": 0.1727,
+    "ci95": [
+     0.0113,
+     0.313
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.018,
+    "ci95_7day_blocks": [
+     0.0084,
+     0.3113
+    ]
+   },
+   "big24_rate_diff": {
+    "point": 0.1553,
+    "ci95": [
+     -0.0078,
+     0.3118
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.033,
+    "ci95_7day_blocks": [
+     -0.0091,
+     0.2987
+    ]
+   }
+  },
+  "SHOCK_vs_NORMAL": {
+   "ratio24_mean_times": {
+    "point": 1.2516,
+    "ci95": [
+     1.1561,
+     1.3513
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.0,
+    "ci95_7day_blocks": [
+     1.1469,
+     1.3498
+    ]
+   },
+   "ratio24_mean_diff": {
+    "point": 0.2386,
+    "ci95": [
+     0.1495,
+     0.3338
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.0,
+    "ci95_7day_blocks": [
+     0.1377,
+     0.3317
+    ]
+   },
+   "big24_rate_diff": {
+    "point": 0.1699,
+    "ci95": [
+     0.0813,
+     0.254
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.0,
+    "ci95_7day_blocks": [
+     0.0848,
+     0.2447
+    ]
+   }
+  },
+  "LOCK_not_SHOCK_vs_NORMAL": {
+   "ratio24_mean_times": {
+    "point": 1.1349,
+    "ci95": [
+     0.9521,
+     1.2838
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.0725,
+    "ci95_7day_blocks": [
+     0.9609,
+     1.2732
+    ]
+   },
+   "ratio24_mean_diff": {
+    "point": 0.1279,
+    "ci95": [
+     -0.0446,
+     0.2731
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.0725,
+    "ci95_7day_blocks": [
+     -0.0377,
+     0.2583
+    ]
+   },
+   "big24_rate_diff": {
+    "point": 0.1741,
+    "ci95": [
+     -0.0506,
+     0.4048
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.0715,
+    "ci95_7day_blocks": [
+     -0.0427,
+     0.3575
+    ]
+   }
+  },
+  "WATCH_vs_NORMAL": {
+   "ratio24_mean_times": {
+    "point": 1.1574,
+    "ci95": [
+     1.07,
+     1.2519
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.0,
+    "ci95_7day_blocks": [
+     1.0663,
+     1.253
+    ]
+   },
+   "ratio24_mean_diff": {
+    "point": 0.1493,
+    "ci95": [
+     0.067,
+     0.2373
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.0,
+    "ci95_7day_blocks": [
+     0.062,
+     0.2413
+    ]
+   },
+   "big24_rate_diff": {
+    "point": 0.0991,
+    "ci95": [
+     0.0204,
+     0.1827
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.006,
+    "ci95_7day_blocks": [
+     0.0331,
+     0.1572
+    ]
+   }
+  },
+  "LOCK_minus_SHOCK": {
+   "ratio24_mean_diff": {
+    "point": -0.0659,
+    "ci95": [
+     -0.2135,
+     0.0605
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.8585,
+    "ci95_7day_blocks": [
+     -0.1965,
+     0.0511
+    ]
+   },
+   "big24_rate_diff": {
+    "point": -0.0146,
+    "ci95": [
+     -0.1638,
+     0.1379
+    ],
+    "valid_resamples": 2000,
+    "share_at_or_below_null": 0.607,
+    "ci95_7day_blocks": [
+     -0.1614,
+     0.1148
+    ]
+   }
+  }
+ },
+ "bootstrap": {
+  "unit": "UTC day (candle open time)",
+  "resamples": 2000,
+  "seed": 7,
+  "sensitivity_unit": "7 consecutive UTC days"
+ },
+ "early_warning": {
+  "events_total": 243,
+  "events_by_start_group": {
+   "NORMAL": 225,
+   "WATCH": 16,
+   "LOCK": 2
+  },
+  "LOCK_or_WATCH": {
+   "alarm": "LOCK or WATCH (health < 70)",
+   "alarm_cost_share_of_hours": 0.0525,
+   "events_starting_in_NORMAL": 225,
+   "preceded_by_alarm_within_24h": 109,
+   "hit_rate": 0.4844,
+   "hit_rate_wilson95": [
+    0.42,
+    0.5495
+   ],
+   "chance_rate_all_NORMAL_hours": 0.4782,
+   "lift_vs_chance": 1.013,
+   "hour_level": {
+    "NORMAL_hours_with_big24": 1844,
+    "hit_rate": 0.5401
+   }
+  },
+  "SHOCK": {
+   "alarm": "SHOCK (|return| > 3x slow vol)",
+   "alarm_cost_share_of_hours": 0.0189,
+   "events_starting_in_NORMAL": 225,
+   "preceded_by_alarm_within_24h": 70,
+   "hit_rate": 0.3111,
+   "hit_rate_wilson95": [
+    0.2542,
+    0.3743
+   ],
+   "chance_rate_all_NORMAL_hours": 0.3024,
+   "lift_vs_chance": 1.0289,
+   "hour_level": {
+    "NORMAL_hours_with_big24": 1844,
+    "hit_rate": 0.3156
+   }
+  }
+ },
+ "verdict": "After a lock hour (health < 40) the next 24 h were 1.18 times as volatile as after a normal hour, each measured against its own trailing 72-h volatility (95% CI 1.01 to 1.33); a plain big-candle rule scored 1.25 (1.16 to 1.35) and lock hours with no big candle scored 1.13 (0.95 to 1.28), so there is no reliable evidence that the lock adds anything beyond a plain big-candle rule.",
+ "runtime_seconds": 68.2,
+ "runtime_walk_forward_seconds": 34.7
+}

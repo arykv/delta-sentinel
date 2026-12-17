@@ -6,8 +6,8 @@ Team Claudus (Masters' Union) · Techfest IIT Bombay 2026 × Delta Exchange, Alg
 http://localhost:8800 (paper mode, plus Delta testnet orders with your own key, sent only after a click).
 
 ## The problem
-A trader on AlgoHub often runs several bots. Each one may size itself sensibly, but nothing checks the bots against
-each other. Two option sellers can be exposed to the same BTC move, so together they break a loss limit that neither
+A trader on AlgoHub often runs several bots. Each one may size itself sensibly, but in the controls we could see, nothing checks the
+bots against each other. Two option sellers can be exposed to the same BTC move, so together they break a loss limit that neither
 breaks alone. Stops and margin act one position at a time, or only at the exchange's limit.
 Delta's own Algo Marketplace help page describes the design: "Subscriptions are isolated, so you can copy multiple
 strategies independently at once", and it recommends subscribing to several. The risk controls it lists (a trailing
@@ -43,6 +43,10 @@ book, quotes over 30 minutes old make the server hold new orders (HOLD) until fr
 - **Volatility forecast** (`tqe.py`, frozen 16 Dec): ridge regression on 5 realised-vol features from Delta's hourly
   BTC marks. It drives 10,000 block-bootstrap paths; enter only if expected P&L after costs and stops is above 0.
 - **Market health** (`health.py`): a Bayesian change-point detector plus anomaly scores, which can lock new entries.
+  Tested out of sample (pre-registered, 7,816 hours): it fires on 1.2% of hours as designed, and the next 24 h after a
+  lock are 1.18x as volatile as normal (95% CI 1.01 to 1.33), but a plain big-candle rule does as well and it gives
+  no early warning. It is a calibrated circuit breaker, not a forecast
+  (`research/audit2/out/health_event_study.md`).
 - **Supervisor** (`supervisor.py`): Black-Scholes repricing of every leg at its own implied vol, and a linear
   programme for the reduce-only fixes.
 - **"Explain in plain words"** (`explain.py`, optional): Google Gemini turns the numbers already on screen into a short
@@ -77,7 +81,14 @@ book, quotes over 30 minutes old make the server hold new orders (HOLD) until fr
 ## The case for Delta
 The **Case for Delta** tab opens on order flow: the same order under a per-bot check (sent in full, account over
 budget), a hard account limit (blocked outright) and Sentinel (the largest size that fits). On the live book Sentinel
-kept about half the order that a hard limit drops. These are two books, not a rate; the replay below is the v2/v3 gates.
+kept about half the order that a hard limit drops. Over 12 weeks of recorded marks (pre-registered, every order, one
+$40,000 account, two bots, $3,000 budget): sizing down admitted 22% more BTC and 16% more fees than rejecting on
+breach, with no order sent over budget; the per-bot check sent 17 orders that took the account over budget. But
+Sentinel's entry check alone left the most hours over budget (1,042 of 2,017), because held positions drift. Adding
+its hourly reduce-only fixes (a follow-up designed after that result) cut this to 405 hours, fewer than the hard
+limit's 496, with the shallowest drawdown (−24.7% vs −32.5%) and still 27% more BTC admitted; the 396 small fixes cost
+the trader $289. The extra fees are tens of dollars on one account, so the case is order flow kept
+(`research/audit2/out/admission_flow.md`). The replay below is the v2/v3 gates.
 In one replayed account (2.76 months of rebuilt Delta history, not a live result), v3 ended with $17,043 more than the
 unmanaged bots and no margin call, but sent 85% less option volume and $605 less in fees. The calculator shows protected traders must stay active about 7.2× as long (v3) to pay that back. We have not
 measured retention, so we propose a 90-day opt-in pilot: shadow mode first, then recommendations to a random half,

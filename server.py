@@ -770,6 +770,12 @@ class H(SimpleHTTPRequestHandler):
             return self._json(model_whatif((q.get("bot") or [""])[0], round(iv)))
         if u.path == "/api/paper_order":
             return self._json(paper_order(q.get("bot", ["Straddle 3d"])[0]))
+        if u.path in ("/api/study/health", "/api/study/flow"):    # pre-registered audit studies (research/audit2)
+            name = {"/api/study/health": "health_event_study.json", "/api/study/flow": "admission_flow.json"}[u.path]
+            try:
+                return self._json(json.loads((HERE / "research/audit2/out" / name).read_text()))
+            except (OSError, ValueError):
+                return self._json({"error": "study not generated on this server"})
         if u.path == "/api/v1/precheck":                       # GET: what the POST does, plus the measured load test
             lt = None
             try:
