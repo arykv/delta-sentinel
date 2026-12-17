@@ -26,8 +26,9 @@ breaks alone. Stops and margin act one position at a time, or only at the exchan
 5. **Move the market.** Sliders for BTC, implied vol and time reprice every position. Over budget, Sentinel proposes
    **reduce-only** fixes: an optimiser that closes the fewest contracts, then the cheapest way, plus simple cuts for
    comparison. It flags positions whose cut would *raise* stress, such as hedges. **Apply (paper)** writes a receipt.
-   Each decision and the recommended fix show the exact Delta `POST /v2/orders` bodies (reduce-only for fixes), built
-   by the same validator the testnet client sends with.
+   Each decision and the recommended fix show the Delta `POST /v2/orders` bodies they would send (reduce-only for
+   fixes), built by the same validator the testnet client sends with; bodies above this demo's 50-contract cap are
+   marked preview-only.
 
 A strip under the header shows the real connection state (testnet login, last sync, quote age, environment). The
 **Order gate** tab sends testnet orders: place, resize, hedge, cancel. Other tabs hold the replay and the evidence.
