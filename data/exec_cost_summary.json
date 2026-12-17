@@ -1,0 +1,342 @@
+{
+ "generated_utc": "2026-12-15T19:38:26Z",
+ "n_snapshots": 3,
+ "first_t": 1797362704,
+ "last_t": 1797363304,
+ "span_hours": 0.2,
+ "assumed_cost_pct": 1.5,
+ "order_btc_per_leg": 1.0,
+ "fees": {
+  "taker_rate": 0.0001,
+  "premium_cap": 0.035,
+  "gst": 0.18,
+  "label": "Delta India taker 0.01% of notional",
+  "source": [
+   "https://www.delta.exchange/fees",
+   "https://api.india.delta.exchange/v2/products/P-BTC-45800-181226"
+  ],
+  "checked_utc": "2026-12-15T19:32:09Z",
+  "verified": true
+ },
+ "prediscount_taker_rate": 0.0003,
+ "headline": "Measured entry cost is below the 1.5% per-fill assumption at the median and 90th percentile (median 0.85% / 1.08%, p90 0.99% / 1.17%), for these snapshots only.",
+ "bots": {
+  "Straddle 3d": {
+   "entry_sell_all_in_pct": {
+    "n": 3,
+    "median": 0.855,
+    "p90": 0.987,
+    "mean": 0.874,
+    "min": 0.746,
+    "max": 1.02,
+    "share_above_assumed": 0.0
+   },
+   "verdict": "WITHIN: median and 90th percentile below 1.5%",
+   "entry_sell_spread_pct": {
+    "n": 3,
+    "median": 0.355,
+    "p90": 0.484,
+    "mean": 0.368,
+    "min": 0.232,
+    "max": 0.516,
+    "share_above_assumed": 0.0
+   },
+   "entry_sell_fee_pct": {
+    "n": 3,
+    "median": 0.504,
+    "p90": 0.512,
+    "mean": 0.506,
+    "min": 0.501,
+    "max": 0.514,
+    "share_above_assumed": 0.0
+   },
+   "entry_sell_all_in_prediscount_pct": {
+    "n": 3,
+    "median": 1.857,
+    "p90": 1.993,
+    "mean": 1.886,
+    "min": 1.775,
+    "max": 2.027,
+    "share_above_assumed": 1.0
+   },
+   "entry_hours_12_13_utc_all_in_pct": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "mean": null,
+    "min": null,
+    "max": null,
+    "share_above_assumed": null
+   },
+   "exit_proxy_buy_all_in_pct": {
+    "n": 3,
+    "median": 1.044,
+    "p90": 1.106,
+    "mean": 1.03,
+    "min": 0.924,
+    "max": 1.121,
+    "share_above_assumed": 0.0
+   },
+   "depth": {
+    "snapshots_priced": 3,
+    "best_bid_covers_1btc_both_legs": 3,
+    "share_covered": 1.0,
+    "min_fraction_seen": 1.0
+   },
+   "snapshots_no_entry": 0,
+   "snapshots_unpriced": 0,
+   "snapshots_fee_capped": 0
+  },
+  "Strangle 7d": {
+   "entry_sell_all_in_pct": {
+    "n": 3,
+    "median": 1.083,
+    "p90": 1.17,
+    "mean": 1.058,
+    "min": 0.9,
+    "max": 1.192,
+    "share_above_assumed": 0.0
+   },
+   "verdict": "WITHIN: median and 90th percentile below 1.5%",
+   "entry_sell_spread_pct": {
+    "n": 3,
+    "median": 0.543,
+    "p90": 0.632,
+    "mean": 0.52,
+    "min": 0.364,
+    "max": 0.654,
+    "share_above_assumed": 0.0
+   },
+   "entry_sell_fee_pct": {
+    "n": 3,
+    "median": 0.538,
+    "p90": 0.54,
+    "mean": 0.538,
+    "min": 0.536,
+    "max": 0.54,
+    "share_above_assumed": 0.0
+   },
+   "entry_sell_all_in_prediscount_pct": {
+    "n": 3,
+    "median": 2.163,
+    "p90": 2.248,
+    "mean": 2.135,
+    "min": 1.972,
+    "max": 2.269,
+    "share_above_assumed": 1.0
+   },
+   "entry_hours_12_13_utc_all_in_pct": {
+    "n": 0,
+    "median": null,
+    "p90": null,
+    "mean": null,
+    "min": null,
+    "max": null,
+    "share_above_assumed": null
+   },
+   "exit_proxy_buy_all_in_pct": {
+    "n": 3,
+    "median": 1.134,
+    "p90": 1.359,
+    "mean": 1.216,
+    "min": 1.098,
+    "max": 1.415,
+    "share_above_assumed": 0.0
+   },
+   "depth": {
+    "snapshots_priced": 3,
+    "best_bid_covers_1btc_both_legs": 3,
+    "share_covered": 1.0,
+    "min_fraction_seen": 1.0
+   },
+   "snapshots_no_entry": 0,
+   "snapshots_unpriced": 0,
+   "snapshots_fee_capped": 0
+  }
+ },
+ "latest": {
+  "t": 1797363304,
+  "spot": 45599.0,
+  "entries": [
+   {
+    "t": 1797363304,
+    "spot": 45599.0,
+    "legs": [
+     {
+      "symbol": "C-BTC-45600-181226",
+      "side": "sell",
+      "qty_btc": 1.0,
+      "contracts": 1000,
+      "strike": 45600.0,
+      "mark": 1072.262469,
+      "best_bid": 1066.0,
+      "best_ask": 1076.0,
+      "bid_size": 10847.0,
+      "ask_size": 7158.0,
+      "exec_price": 1066.0,
+      "depth_contracts": 10847.0,
+      "depth_fraction": 1.0,
+      "depth_ok": true,
+      "premium_at_mark_usd": 1072.26,
+      "premium_at_exec_usd": 1066.0,
+      "spread_cost_usd": 6.2625,
+      "fee_usd": 5.3807,
+      "fee_capped": false,
+      "all_in_usd": 11.6432,
+      "net_cash_usd": 1060.62,
+      "spread_pct": 0.584,
+      "fee_pct": 0.5018,
+      "all_in_pct": 1.0858,
+      "flags": []
+     },
+     {
+      "symbol": "P-BTC-45600-181226",
+      "side": "sell",
+      "qty_btc": 1.0,
+      "contracts": 1000,
+      "strike": 45600.0,
+      "mark": 1063.75429534,
+      "best_bid": 1059.0,
+      "best_ask": 1069.0,
+      "bid_size": 9769.0,
+      "ask_size": 7332.0,
+      "exec_price": 1059.0,
+      "depth_contracts": 9769.0,
+      "depth_fraction": 1.0,
+      "depth_ok": true,
+      "premium_at_mark_usd": 1063.75,
+      "premium_at_exec_usd": 1059.0,
+      "spread_cost_usd": 4.7543,
+      "fee_usd": 5.3812,
+      "fee_capped": false,
+      "all_in_usd": 10.1355,
+      "net_cash_usd": 1053.62,
+      "spread_pct": 0.4469,
+      "fee_pct": 0.5059,
+      "all_in_pct": 0.9528,
+      "flags": []
+     }
+    ],
+    "priced": true,
+    "assumed_cost_pct": 1.5,
+    "fee_schedule": "Delta India taker 0.01% of notional",
+    "premium_at_mark_usd": 2136.01,
+    "spread_cost_usd": 11.02,
+    "fee_usd": 10.76,
+    "total_cost_usd": 21.78,
+    "spread_pct": 0.516,
+    "fee_pct": 0.504,
+    "total_pct": 1.02,
+    "assumed_cost_usd": 32.04,
+    "vs_assumed_usd": -10.26,
+    "depth_ok": true,
+    "min_depth_fraction": 1.0,
+    "cost_is_lower_bound": false,
+    "edge_usd": null,
+    "edge_destroyed": null,
+    "edge_after_costs_usd": null,
+    "flags": [],
+    "bot": "Straddle 3d",
+    "entry": {
+     "settle": 1797595200,
+     "hours_to_settle": 64.4,
+     "call": "C-BTC-45600-181226",
+     "put": "P-BTC-45600-181226"
+    }
+   },
+   {
+    "t": 1797363304,
+    "spot": 45599.0,
+    "legs": [
+     {
+      "symbol": "C-BTC-48000-251226",
+      "side": "sell",
+      "qty_btc": 1.0,
+      "contracts": 1000,
+      "strike": 48000.0,
+      "mark": 931.95966471,
+      "best_bid": 925.0,
+      "best_ask": 938.0,
+      "bid_size": 8753.0,
+      "ask_size": 7749.0,
+      "exec_price": 925.0,
+      "depth_contracts": 8753.0,
+      "depth_fraction": 1.0,
+      "depth_ok": true,
+      "premium_at_mark_usd": 931.96,
+      "premium_at_exec_usd": 925.0,
+      "spread_cost_usd": 6.9597,
+      "fee_usd": 5.3807,
+      "fee_capped": false,
+      "all_in_usd": 12.3403,
+      "net_cash_usd": 919.62,
+      "spread_pct": 0.7468,
+      "fee_pct": 0.5774,
+      "all_in_pct": 1.3241,
+      "flags": []
+     },
+     {
+      "symbol": "P-BTC-43000-251226",
+      "side": "sell",
+      "qty_btc": 1.0,
+      "contracts": 1000,
+      "strike": 43000.0,
+      "mark": 1068.12778018,
+      "best_bid": 1062.0,
+      "best_ask": 1074.0,
+      "bid_size": 11555.0,
+      "ask_size": 4405.0,
+      "exec_price": 1062.0,
+      "depth_contracts": 11555.0,
+      "depth_fraction": 1.0,
+      "depth_ok": true,
+      "premium_at_mark_usd": 1068.13,
+      "premium_at_exec_usd": 1062.0,
+      "spread_cost_usd": 6.1278,
+      "fee_usd": 5.3812,
+      "fee_capped": false,
+      "all_in_usd": 11.509,
+      "net_cash_usd": 1056.62,
+      "spread_pct": 0.5737,
+      "fee_pct": 0.5038,
+      "all_in_pct": 1.0775,
+      "flags": []
+     }
+    ],
+    "priced": true,
+    "assumed_cost_pct": 1.5,
+    "fee_schedule": "Delta India taker 0.01% of notional",
+    "premium_at_mark_usd": 2000.09,
+    "spread_cost_usd": 13.09,
+    "fee_usd": 10.76,
+    "total_cost_usd": 23.85,
+    "spread_pct": 0.654,
+    "fee_pct": 0.538,
+    "total_pct": 1.192,
+    "assumed_cost_usd": 30.0,
+    "vs_assumed_usd": -6.15,
+    "depth_ok": true,
+    "min_depth_fraction": 1.0,
+    "cost_is_lower_bound": false,
+    "edge_usd": null,
+    "edge_destroyed": null,
+    "edge_after_costs_usd": null,
+    "flags": [],
+    "bot": "Strangle 7d",
+    "entry": {
+     "settle": 1798200000,
+     "hours_to_settle": 232.4,
+     "call": "C-BTC-48000-251226",
+     "put": "P-BTC-43000-251226"
+    }
+   }
+  ]
+ },
+ "caveats": [
+  "Top of book only: if the best bid is smaller than 1 BTC the rest fills lower, so cost is a lower bound.",
+  "Snapshots every 5 minutes at all hours; the backtests trade at 12:00-13:00 UTC (reported separately).",
+  "Exit proxy = buying the same legs back at the best ask in the same snapshot, not at a real stop time.",
+  "Fees: taker rate on notional, capped at 3.5% of premium, plus 18% GST. Settlement fees are not included.",
+  "Paper only: no orders were placed; nothing here is a real fill."
+ ]
+}

@@ -1,0 +1,2225 @@
+{
+ "aggregate": {
+  "A_unmanaged": {
+   "mean_pnl": -0.02925277083333334,
+   "median_pnl": 0.011170374999999955,
+   "sum_pnl": -0.3510332500000001,
+   "worst_window": -0.28182624999999994,
+   "best_window": 0.08872225,
+   "mean_mdd": -0.1490791394326447,
+   "worst_mdd": -0.40316998020264216,
+   "worst_24h": -0.3069729751299657,
+   "es10_daily": -0.14424280549090573,
+   "n_daily": 84,
+   "interventions": 0,
+   "locks": 0,
+   "harmful": 0,
+   "helpful": 0,
+   "neutral": 0,
+   "loss_avoided": 0.0,
+   "opportunity_cost": 0.0,
+   "locked_hours": 0,
+   "stale_marks": 0,
+   "vs_B_mean": -0.002190437499999994,
+   "vs_B_ci90": [
+    -0.0313274375,
+    0.027756124999999993
+   ],
+   "vs_B_wins": 3,
+   "vs_B_losses": 3,
+   "vs_B_mdd_mean": -0.0631947677154017
+  },
+  "B_stops": {
+   "mean_pnl": -0.027062333333333344,
+   "median_pnl": -0.008678999999999992,
+   "sum_pnl": -0.32474800000000015,
+   "worst_window": -0.16805874999999992,
+   "best_window": 0.08872225,
+   "mean_mdd": -0.08588437171724302,
+   "worst_mdd": -0.18403573822763375,
+   "worst_24h": -0.18403573822763375,
+   "es10_daily": -0.08926726888203784,
+   "n_daily": 84,
+   "interventions": 0,
+   "locks": 0,
+   "harmful": 0,
+   "helpful": 0,
+   "neutral": 0,
+   "loss_avoided": 0.0,
+   "opportunity_cost": 0.0,
+   "locked_hours": 0,
+   "stale_marks": 0
+  },
+  "C_sentinel": {
+   "mean_pnl": -0.008375916666666641,
+   "median_pnl": 0.0,
+   "sum_pnl": -0.10051099999999968,
+   "worst_window": -0.1280715,
+   "best_window": 0.06255224999999998,
+   "mean_mdd": -0.037219041986690245,
+   "worst_mdd": -0.13366725000000002,
+   "worst_24h": -0.09186221361138436,
+   "es10_daily": -0.04603310325539356,
+   "n_daily": 84,
+   "interventions": 71,
+   "locks": 9,
+   "harmful": 35,
+   "helpful": 36,
+   "neutral": 0,
+   "loss_avoided": 44422.109999999986,
+   "opportunity_cost": 23792.51999999999,
+   "locked_hours": 1198,
+   "stale_marks": 0,
+   "vs_B_mean": 0.018686416666666705,
+   "vs_B_ci90": [
+    -0.008315958333333281,
+    0.04838079166666672
+   ],
+   "vs_B_wins": 5,
+   "vs_B_losses": 7,
+   "vs_B_mdd_mean": 0.04866532973055277
+  },
+  "C_gate_only": {
+   "mean_pnl": -0.03592218749999999,
+   "median_pnl": -0.021870749999999994,
+   "sum_pnl": -0.4310662499999999,
+   "worst_window": -0.1669932500000001,
+   "best_window": 0.06551225000000005,
+   "mean_mdd": -0.07703656269824007,
+   "worst_mdd": -0.1817725347397955,
+   "worst_24h": -0.1817725347397955,
+   "es10_daily": -0.08171010028308177,
+   "n_daily": 84,
+   "interventions": 24,
+   "locks": 0,
+   "harmful": 12,
+   "helpful": 12,
+   "neutral": 0,
+   "loss_avoided": 6214.009999999995,
+   "opportunity_cost": 4931.970000000016,
+   "locked_hours": 0,
+   "stale_marks": 0,
+   "vs_B_mean": -0.008859854166666644,
+   "vs_B_ci90": [
+    -0.01853047916666665,
+    0.0015261875000000442
+   ],
+   "vs_B_wins": 2,
+   "vs_B_losses": 9,
+   "vs_B_mdd_mean": 0.008847809019002959
+  },
+  "C_health_only": {
+   "mean_pnl": -0.009771520833333333,
+   "median_pnl": 0.0,
+   "sum_pnl": -0.11725825000000001,
+   "worst_window": -0.16805874999999992,
+   "best_window": 0.08610800000000007,
+   "mean_mdd": -0.0514296851465321,
+   "worst_mdd": -0.18403573822763375,
+   "worst_24h": -0.18403573822763375,
+   "es10_daily": -0.06284396669101759,
+   "n_daily": 84,
+   "interventions": 49,
+   "locks": 9,
+   "harmful": 26,
+   "helpful": 23,
+   "neutral": 0,
+   "loss_avoided": 29132.64999999998,
+   "opportunity_cost": 18514.81999999997,
+   "locked_hours": 1198,
+   "stale_marks": 0,
+   "vs_B_mean": 0.017290812500000013,
+   "vs_B_ci90": [
+    -0.004616083333333317,
+    0.043399625
+   ],
+   "vs_B_wins": 3,
+   "vs_B_losses": 3,
+   "vs_B_mdd_mean": 0.034454686570710914
+  },
+  "H_vol_ratio": {
+   "mean_pnl": -0.021550541666666673,
+   "median_pnl": 0.003144625000000012,
+   "sum_pnl": -0.2586065000000001,
+   "worst_window": -0.16805874999999992,
+   "best_window": 0.08610800000000007,
+   "mean_mdd": -0.0688034684304325,
+   "worst_mdd": -0.18403573822763375,
+   "worst_24h": -0.18403573822763375,
+   "es10_daily": -0.07465968061231139,
+   "n_daily": 84,
+   "interventions": 24,
+   "locks": 7,
+   "harmful": 0,
+   "helpful": 0,
+   "neutral": 0,
+   "loss_avoided": 0.0,
+   "opportunity_cost": 0.0,
+   "locked_hours": 975,
+   "stale_marks": 0,
+   "vs_B_mean": 0.005511791666666673,
+   "vs_B_ci90": [
+    -0.009606062500000012,
+    0.026944583333333345
+   ],
+   "vs_B_wins": 1,
+   "vs_B_losses": 2,
+   "vs_B_mdd_mean": 0.017080903286810518
+  },
+  "H_shock": {
+   "mean_pnl": -0.023835458333333337,
+   "median_pnl": 0.0,
+   "sum_pnl": -0.28602550000000004,
+   "worst_window": -0.16805874999999992,
+   "best_window": 0.08610800000000007,
+   "mean_mdd": -0.06079548126244012,
+   "worst_mdd": -0.18403573822763375,
+   "worst_24h": -0.18403573822763375,
+   "es10_daily": -0.07470645596292609,
+   "n_daily": 84,
+   "interventions": 50,
+   "locks": 11,
+   "harmful": 0,
+   "helpful": 0,
+   "neutral": 0,
+   "loss_avoided": 0.0,
+   "opportunity_cost": 0.0,
+   "locked_hours": 1366,
+   "stale_marks": 0,
+   "vs_B_mean": 0.003226875000000009,
+   "vs_B_ci90": [
+    -0.015688249999999987,
+    0.02575777083333335
+   ],
+   "vs_B_wins": 3,
+   "vs_B_losses": 3,
+   "vs_B_mdd_mean": 0.025088890454802903
+  },
+  "H_changepoint": {
+   "mean_pnl": -0.023077604166666682,
+   "median_pnl": -0.0010016249999999505,
+   "sum_pnl": -0.2769312500000002,
+   "worst_window": -0.16805874999999992,
+   "best_window": 0.0838907499999999,
+   "mean_mdd": -0.07443759533939098,
+   "worst_mdd": -0.18403573822763375,
+   "worst_24h": -0.18403573822763375,
+   "es10_daily": -0.08025857050729797,
+   "n_daily": 84,
+   "interventions": 19,
+   "locks": 7,
+   "harmful": 0,
+   "helpful": 0,
+   "neutral": 0,
+   "loss_avoided": 0.0,
+   "opportunity_cost": 0.0,
+   "locked_hours": 604,
+   "stale_marks": 0,
+   "vs_B_mean": 0.003984729166666663,
+   "vs_B_ci90": [
+    -0.011177708333333342,
+    0.025563999999999993
+   ],
+   "vs_B_wins": 1,
+   "vs_B_losses": 3,
+   "vs_B_mdd_mean": 0.011446776377852038
+  },
+  "T_vol_level": {
+   "mean_pnl": -0.018348520833333336,
+   "median_pnl": 0.003144625000000012,
+   "sum_pnl": -0.22018225000000002,
+   "worst_window": -0.16805874999999992,
+   "best_window": 0.08872225,
+   "mean_mdd": -0.06955909329398069,
+   "worst_mdd": -0.18403573822763375,
+   "worst_24h": -0.18403573822763375,
+   "es10_daily": -0.07465968061231139,
+   "n_daily": 84,
+   "interventions": 19,
+   "locks": 5,
+   "harmful": 10,
+   "helpful": 9,
+   "neutral": 0,
+   "loss_avoided": 12355.289999999994,
+   "opportunity_cost": 5875.339999999989,
+   "locked_hours": 665,
+   "stale_marks": 0,
+   "vs_B_mean": 0.00871381250000001,
+   "vs_B_ci90": [
+    -0.0040051666666666525,
+    0.030146604166666684
+   ],
+   "vs_B_wins": 1,
+   "vs_B_losses": 1,
+   "vs_B_mdd_mean": 0.01632527842326233
+  },
+  "T_drawdown": {
+   "mean_pnl": -0.024710166666666672,
+   "median_pnl": -0.004848625000000051,
+   "sum_pnl": -0.29652200000000006,
+   "worst_window": -0.16805874999999992,
+   "best_window": 0.08872225,
+   "mean_mdd": -0.08588437171724302,
+   "worst_mdd": -0.18403573822763375,
+   "worst_24h": -0.18403573822763375,
+   "es10_daily": -0.0879112508349485,
+   "n_daily": 84,
+   "interventions": 5,
+   "locks": 7,
+   "harmful": 2,
+   "helpful": 3,
+   "neutral": 0,
+   "loss_avoided": 2291.1800000000076,
+   "opportunity_cost": 698.939999999995,
+   "locked_hours": 980,
+   "stale_marks": 0,
+   "vs_B_mean": 0.002352166666666674,
+   "vs_B_ci90": [
+    0.0,
+    0.007056500000000021
+   ],
+   "vs_B_wins": 1,
+   "vs_B_losses": 0,
+   "vs_B_mdd_mean": 0.0
+  },
+  "B_matched_size": {
+   "size": 0.22209302325581398,
+   "mean_pnl": -0.007539208333333343,
+   "worst_window": -0.07524500000000012,
+   "mean_mdd": -0.03332988622940843,
+   "worst_mdd": -0.09004635282362394,
+   "worst_24h": -0.0696220349584703,
+   "es10_daily": -0.030505481806337692,
+   "C_minus_matched_mean": -0.000836708333333297,
+   "C_minus_matched_ci90": [
+    -0.017823312499999976,
+    0.015335812500000037
+   ],
+   "C_better": 6,
+   "C_worse": 6,
+   "C_minus_matched_mdd_mean": -0.0038891557572818167
+  }
+ },
+ "sensitivity": {
+  "cost_x2": {
+   "C_minus_B_mean": 0.02072252083333334,
+   "C_wins": 5,
+   "C_mean": -0.009785520833333358,
+   "B_mean": -0.030508041666666697,
+   "C_worst_mdd": -0.13608449999999994,
+   "B_worst_mdd": -0.18850608536184865
+  },
+  "cost_x3": {
+   "C_minus_B_mean": 0.022758624999999966,
+   "C_wins": 5,
+   "C_mean": -0.011195083333333336,
+   "B_mean": -0.033953708333333305,
+   "C_worst_mdd": -0.13850174999999998,
+   "B_worst_mdd": -0.1929921820943089
+  },
+  "fill_delay_2h": {
+   "C_minus_B_mean": 0.021956124999999993,
+   "C_wins": 5,
+   "C_mean": -0.010888458333333332,
+   "B_mean": -0.03284458333333332,
+   "C_worst_mdd": -0.1462340537193354,
+   "B_worst_mdd": -0.22125300299073358
+  },
+  "signal_lag_1h": {
+   "C_minus_B_mean": 0.018686416666666705,
+   "C_wins": 5,
+   "C_mean": -0.008375916666666641,
+   "B_mean": -0.027062333333333344,
+   "C_worst_mdd": -0.13366725000000002,
+   "B_worst_mdd": -0.18403573822763375
+  },
+  "auto_rearm_24h": {
+   "C_minus_B_mean": 0.010071187500000032,
+   "C_wins": 5,
+   "C_mean": -0.016991145833333315,
+   "B_mean": -0.027062333333333344,
+   "C_worst_mdd": -0.15332476430637176,
+   "B_worst_mdd": -0.18403573822763375
+  }
+ },
+ "regimes": {
+  "rally": {
+   "n": 1,
+   "C_minus_B_mean": 0.08513124999999999
+  },
+  "sideways": {
+   "n": 3,
+   "C_minus_B_mean": -0.032286833333333265
+  },
+  "unlabelled": {
+   "n": 2,
+   "C_minus_B_mean": -0.02309112499999988
+  },
+  "moderate decline": {
+   "n": 2,
+   "C_minus_B_mean": 0.006563874999999997
+  },
+  "drop then recovery": {
+   "n": 3,
+   "C_minus_B_mean": 0.09274583333333335
+  },
+  "severe decline": {
+   "n": 3,
+   "C_minus_B_mean": 0.08179116666666668
+  },
+  "rally then reversal": {
+   "n": 2,
+   "C_minus_B_mean": 0.127295125
+  }
+ },
+ "mutation_test": {
+  "B_stops": {
+   "cases": 27,
+   "past_identical": 27,
+   "future_changed": 21
+  },
+  "C_sentinel": {
+   "cases": 27,
+   "past_identical": 27,
+   "future_changed": 21
+  },
+  "T_vol_level": {
+   "cases": 27,
+   "past_identical": 27,
+   "future_changed": 21
+  },
+  "T_drawdown": {
+   "cases": 27,
+   "past_identical": 27,
+   "future_changed": 21
+  },
+  "LEAK_control": {
+   "cases": 27,
+   "past_identical": 21,
+   "future_changed": 21
+  }
+ },
+ "parity": {
+  "pairs": 116,
+  "observations": 3094,
+  "median_abs_err_pct_of_spot": 0.119,
+  "p95_abs_err_pct_of_spot": 0.297
+ },
+ "n_windows": 12,
+ "windows": [
+  {
+   "t0": 1789603200,
+   "labels": [
+    "rally"
+   ],
+   "btc_ret": 0.1074,
+   "A_unmanaged": {
+    "pnl": -0.28182624999999994,
+    "mdd": -0.40316998020264216
+   },
+   "B_stops": {
+    "pnl": -0.16805874999999992,
+    "mdd": -0.18403573822763375
+   },
+   "C_sentinel": {
+    "pnl": -0.08292749999999993,
+    "mdd": -0.09186221361138436
+   },
+   "C_gate_only": {
+    "pnl": -0.1382875,
+    "mdd": -0.1466828606752466
+   },
+   "C_health_only": {
+    "pnl": -0.16805874999999992,
+    "mdd": -0.18403573822763375
+   },
+   "H_vol_ratio": {
+    "pnl": -0.16805874999999992,
+    "mdd": -0.18403573822763375
+   },
+   "H_shock": {
+    "pnl": -0.16805874999999992,
+    "mdd": -0.18403573822763375
+   },
+   "H_changepoint": {
+    "pnl": -0.16805874999999992,
+    "mdd": -0.18403573822763375
+   },
+   "T_vol_level": {
+    "pnl": -0.16805874999999992,
+    "mdd": -0.18403573822763375
+   },
+   "T_drawdown": {
+    "pnl": -0.16805874999999992,
+    "mdd": -0.18403573822763375
+   },
+   "B_matched_size": {
+    "pnl": -0.07524500000000012,
+    "mdd": -0.09004635282362394
+   }
+  },
+  {
+   "t0": 1790208000,
+   "labels": [
+    "sideways"
+   ],
+   "btc_ret": -0.0093,
+   "A_unmanaged": {
+    "pnl": 0.0838907499999999,
+    "mdd": -0.0281697699535175
+   },
+   "B_stops": {
+    "pnl": 0.0838907499999999,
+    "mdd": -0.0281697699535175
+   },
+   "C_sentinel": {
+    "pnl": 0.0603307500000001,
+    "mdd": -0.01964112782308214
+   },
+   "C_gate_only": {
+    "pnl": 0.0603307500000001,
+    "mdd": -0.01964112782308214
+   },
+   "C_health_only": {
+    "pnl": 0.0838907499999999,
+    "mdd": -0.0281697699535175
+   },
+   "H_vol_ratio": {
+    "pnl": 0.0838907499999999,
+    "mdd": -0.0281697699535175
+   },
+   "H_shock": {
+    "pnl": 0.0838907499999999,
+    "mdd": -0.0281697699535175
+   },
+   "H_changepoint": {
+    "pnl": 0.0838907499999999,
+    "mdd": -0.0281697699535175
+   },
+   "T_vol_level": {
+    "pnl": 0.0838907499999999,
+    "mdd": -0.0281697699535175
+   },
+   "T_drawdown": {
+    "pnl": 0.0838907499999999,
+    "mdd": -0.0281697699535175
+   },
+   "B_matched_size": {
+    "pnl": 0.018456000000000028,
+    "mdd": -0.006427680859695917
+   }
+  },
+  {
+   "t0": 1790812800,
+   "labels": [
+    "sideways"
+   ],
+   "btc_ret": -0.0036,
+   "A_unmanaged": {
+    "pnl": 0.006289250000000024,
+    "mdd": -0.05454757748338701
+   },
+   "B_stops": {
+    "pnl": 0.006289250000000024,
+    "mdd": -0.05454757748338701
+   },
+   "C_sentinel": {
+    "pnl": -0.01129099999999994,
+    "mdd": -0.042915229087915896
+   },
+   "C_gate_only": {
+    "pnl": -0.002998500000000015,
+    "mdd": -0.042915229087915896
+   },
+   "C_health_only": {
+    "pnl": -0.002003249999999901,
+    "mdd": -0.05454757748338701
+   },
+   "H_vol_ratio": {
+    "pnl": 0.006289250000000024,
+    "mdd": -0.05454757748338701
+   },
+   "H_shock": {
+    "pnl": -0.002003249999999901,
+    "mdd": -0.05454757748338701
+   },
+   "H_changepoint": {
+    "pnl": -0.002003249999999901,
+    "mdd": -0.05454757748338701
+   },
+   "T_vol_level": {
+    "pnl": 0.006289250000000024,
+    "mdd": -0.05454757748338701
+   },
+   "T_drawdown": {
+    "pnl": 0.03451525000000011,
+    "mdd": -0.05454757748338701
+   },
+   "B_matched_size": {
+    "pnl": 0.001383750000000017,
+    "mdd": -0.012039670493228627
+   }
+  },
+  {
+   "t0": 1791417600,
+   "labels": [
+    "sideways"
+   ],
+   "btc_ret": -0.0197,
+   "A_unmanaged": {
+    "pnl": 0.08872225,
+    "mdd": -0.02675500653662022
+   },
+   "B_stops": {
+    "pnl": 0.08872225,
+    "mdd": -0.02675500653662022
+   },
+   "C_sentinel": {
+    "pnl": 0.033001999999999976,
+    "mdd": -0.01577961968653907
+   },
+   "C_gate_only": {
+    "pnl": 0.06551225000000005,
+    "mdd": -0.023387996757925134
+   },
+   "C_health_only": {
+    "pnl": 0.050297999999999954,
+    "mdd": -0.017687508174041966
+   },
+   "H_vol_ratio": {
+    "pnl": 0.050297999999999954,
+    "mdd": -0.017687508174041966
+   },
+   "H_shock": {
+    "pnl": 0.050297999999999954,
+    "mdd": -0.017687508174041966
+   },
+   "H_changepoint": {
+    "pnl": 0.050297999999999954,
+    "mdd": -0.017687508174041966
+   },
+   "T_vol_level": {
+    "pnl": 0.08872225,
+    "mdd": -0.02675500653662022
+   },
+   "T_drawdown": {
+    "pnl": 0.08872225,
+    "mdd": -0.02675500653662022
+   },
+   "B_matched_size": {
+    "pnl": 0.019519000000000064,
+    "mdd": -0.0061979461669170455
+   }
+  },
+  {
+   "t0": 1792022400,
+   "labels": [],
+   "btc_ret": 0.0296,
+   "A_unmanaged": {
+    "pnl": 0.06840449999999998,
+    "mdd": -0.030035071120102508
+   },
+   "B_stops": {
+    "pnl": 0.06840449999999998,
+    "mdd": -0.030035071120102508
+   },
+   "C_sentinel": {
+    "pnl": 0.03213025000000003,
+    "mdd": -0.013001382784029847
+   },
+   "C_gate_only": {
+    "pnl": 0.05246525000000002,
+    "mdd": -0.02035832477999222
+   },
+   "C_health_only": {
+    "pnl": 0.044373500000000066,
+    "mdd": -0.01590426478075002
+   },
+   "H_vol_ratio": {
+    "pnl": 0.044373500000000066,
+    "mdd": -0.01590426478075002
+   },
+   "H_shock": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "H_changepoint": {
+    "pnl": 0.06840449999999998,
+    "mdd": -0.030035071120102508
+   },
+   "T_vol_level": {
+    "pnl": 0.044373500000000066,
+    "mdd": -0.01590426478075002
+   },
+   "T_drawdown": {
+    "pnl": 0.06840449999999998,
+    "mdd": -0.030035071120102508
+   },
+   "B_matched_size": {
+    "pnl": 0.015048999999999868,
+    "mdd": -0.007013806266141898
+   }
+  },
+  {
+   "t0": 1792627200,
+   "labels": [
+    "moderate decline"
+   ],
+   "btc_ret": -0.0327,
+   "A_unmanaged": {
+    "pnl": 0.08610800000000007,
+    "mdd": -0.04444031790654768
+   },
+   "B_stops": {
+    "pnl": 0.08610800000000007,
+    "mdd": -0.04444031790654768
+   },
+   "C_sentinel": {
+    "pnl": 0.06255224999999998,
+    "mdd": -0.029440506187657145
+   },
+   "C_gate_only": {
+    "pnl": 0.06255224999999998,
+    "mdd": -0.029440506187657145
+   },
+   "C_health_only": {
+    "pnl": 0.08610800000000007,
+    "mdd": -0.04444031790654768
+   },
+   "H_vol_ratio": {
+    "pnl": 0.08610800000000007,
+    "mdd": -0.04444031790654768
+   },
+   "H_shock": {
+    "pnl": 0.08610800000000007,
+    "mdd": -0.04444031790654768
+   },
+   "H_changepoint": {
+    "pnl": 0.05464800000000003,
+    "mdd": -0.04444031790654768
+   },
+   "T_vol_level": {
+    "pnl": 0.08610800000000007,
+    "mdd": -0.04444031790654768
+   },
+   "T_drawdown": {
+    "pnl": 0.08610800000000007,
+    "mdd": -0.04444031790654768
+   },
+   "B_matched_size": {
+    "pnl": 0.018943750000000037,
+    "mdd": -0.010043988342543386
+   }
+  },
+  {
+   "t0": 1793232000,
+   "labels": [
+    "drop then recovery"
+   ],
+   "btc_ret": -0.0103,
+   "A_unmanaged": {
+    "pnl": 0.02558125000000011,
+    "mdd": -0.08019158123515857
+   },
+   "B_stops": {
+    "pnl": -0.02364725000000001,
+    "mdd": -0.08019158123515857
+   },
+   "C_sentinel": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "C_gate_only": {
+    "pnl": -0.040742999999999974,
+    "mdd": -0.05853150130279117
+   },
+   "C_health_only": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "H_vol_ratio": {
+    "pnl": -0.02364725000000001,
+    "mdd": -0.08019158123515857
+   },
+   "H_shock": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "H_changepoint": {
+    "pnl": -0.02364725000000001,
+    "mdd": -0.08019158123515857
+   },
+   "T_vol_level": {
+    "pnl": -0.02364725000000001,
+    "mdd": -0.08019158123515857
+   },
+   "T_drawdown": {
+    "pnl": -0.02364725000000001,
+    "mdd": -0.08019158123515857
+   },
+   "B_matched_size": {
+    "pnl": 0.005627749999999931,
+    "mdd": -0.017642823571764277
+   }
+  },
+  {
+   "t0": 1793836800,
+   "labels": [
+    "moderate decline"
+   ],
+   "btc_ret": -0.0806,
+   "A_unmanaged": {
+    "pnl": -0.07435200000000008,
+    "mdd": -0.1509099919630339
+   },
+   "B_stops": {
+    "pnl": -0.10696175000000008,
+    "mdd": -0.11601799243368494
+   },
+   "C_sentinel": {
+    "pnl": -0.07027824999999999,
+    "mdd": -0.0780588417401813
+   },
+   "C_gate_only": {
+    "pnl": -0.07027824999999999,
+    "mdd": -0.0780588417401813
+   },
+   "C_health_only": {
+    "pnl": -0.10696175000000008,
+    "mdd": -0.11601799243368494
+   },
+   "H_vol_ratio": {
+    "pnl": -0.10696175000000008,
+    "mdd": -0.11601799243368494
+   },
+   "H_shock": {
+    "pnl": -0.10696175000000008,
+    "mdd": -0.11601799243368494
+   },
+   "H_changepoint": {
+    "pnl": -0.10696175000000008,
+    "mdd": -0.11601799243368494
+   },
+   "T_vol_level": {
+    "pnl": -0.10696175000000008,
+    "mdd": -0.11601799243368494
+   },
+   "T_drawdown": {
+    "pnl": -0.10696175000000008,
+    "mdd": -0.11601799243368494
+   },
+   "B_matched_size": {
+    "pnl": -0.016357500000000025,
+    "mdd": -0.03327427057240406
+   }
+  },
+  {
+   "t0": 1794441600,
+   "labels": [
+    "severe decline"
+   ],
+   "btc_ret": -0.1479,
+   "A_unmanaged": {
+    "pnl": -0.22423525,
+    "mdd": -0.3308332500000001
+   },
+   "B_stops": {
+    "pnl": -0.11885475000000001,
+    "mdd": -0.125347
+   },
+   "C_sentinel": {
+    "pnl": -0.1280715,
+    "mdd": -0.13366725000000002
+   },
+   "C_gate_only": {
+    "pnl": -0.1280715,
+    "mdd": -0.13366725000000002
+   },
+   "C_health_only": {
+    "pnl": -0.11885475000000001,
+    "mdd": -0.125347
+   },
+   "H_vol_ratio": {
+    "pnl": -0.11885475000000001,
+    "mdd": -0.125347
+   },
+   "H_shock": {
+    "pnl": -0.11885475000000001,
+    "mdd": -0.125347
+   },
+   "H_changepoint": {
+    "pnl": -0.11885475000000001,
+    "mdd": -0.125347
+   },
+   "T_vol_level": {
+    "pnl": -0.11885475000000001,
+    "mdd": -0.125347
+   },
+   "T_drawdown": {
+    "pnl": -0.11885475000000001,
+    "mdd": -0.125347
+   },
+   "B_matched_size": {
+    "pnl": -0.049331749999999897,
+    "mdd": -0.07278325000000008
+   }
+  },
+  {
+   "t0": 1795046400,
+   "labels": [
+    "severe decline",
+    "drop then recovery",
+    "rally then reversal"
+   ],
+   "btc_ret": -0.0413,
+   "A_unmanaged": {
+    "pnl": -0.15195650000000005,
+    "mdd": -0.2856480639702048
+   },
+   "B_stops": {
+    "pnl": -0.12599349999999998,
+    "mdd": -0.1282938181716462
+   },
+   "C_sentinel": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "C_gate_only": {
+    "pnl": -0.1669932500000001,
+    "mdd": -0.16772024636480043
+   },
+   "C_health_only": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "H_vol_ratio": {
+    "pnl": -0.12599349999999998,
+    "mdd": -0.1282938181716462
+   },
+   "H_shock": {
+    "pnl": -0.12599349999999998,
+    "mdd": -0.1282938181716462
+   },
+   "H_changepoint": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "T_vol_level": {
+    "pnl": -0.12599349999999998,
+    "mdd": -0.1282938181716462
+   },
+   "T_drawdown": {
+    "pnl": -0.12599349999999998,
+    "mdd": -0.1282938181716462
+   },
+   "B_matched_size": {
+    "pnl": -0.03343050000000003,
+    "mdd": -0.06288988589924638
+   }
+  },
+  {
+   "t0": 1795651200,
+   "labels": [],
+   "btc_ret": -0.0253,
+   "A_unmanaged": {
+    "pnl": 0.013949999999999907,
+    "mdd": -0.031006052798822403
+   },
+   "B_stops": {
+    "pnl": 0.013949999999999907,
+    "mdd": -0.031006052798822403
+   },
+   "C_sentinel": {
+    "pnl": 0.004042000000000101,
+    "mdd": -0.0222623329194932
+   },
+   "C_gate_only": {
+    "pnl": 0.004042000000000101,
+    "mdd": -0.0222623329194932
+   },
+   "C_health_only": {
+    "pnl": 0.013949999999999907,
+    "mdd": -0.031006052798822403
+   },
+   "H_vol_ratio": {
+    "pnl": 0.013949999999999907,
+    "mdd": -0.031006052798822403
+   },
+   "H_shock": {
+    "pnl": 0.015549749999999918,
+    "mdd": -0.031006052798822403
+   },
+   "H_changepoint": {
+    "pnl": 0.013949999999999907,
+    "mdd": -0.031006052798822403
+   },
+   "T_vol_level": {
+    "pnl": 0.013949999999999907,
+    "mdd": -0.031006052798822403
+   },
+   "T_drawdown": {
+    "pnl": 0.013949999999999907,
+    "mdd": -0.031006052798822403
+   },
+   "B_matched_size": {
+    "pnl": 0.0030689999999999884,
+    "mdd": -0.006931517512826391
+   }
+  },
+  {
+   "t0": 1796256000,
+   "labels": [
+    "severe decline",
+    "drop then recovery",
+    "rally then reversal"
+   ],
+   "btc_ret": -0.1443,
+   "A_unmanaged": {
+    "pnl": 0.008390750000000002,
+    "mdd": -0.32324301002169975
+   },
+   "B_stops": {
+    "pnl": -0.12859675000000004,
+    "mdd": -0.1817725347397955
+   },
+   "C_sentinel": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "C_gate_only": {
+    "pnl": -0.12859675000000004,
+    "mdd": -0.1817725347397955
+   },
+   "C_health_only": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "H_vol_ratio": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "H_shock": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "H_changepoint": {
+    "pnl": -0.12859675000000004,
+    "mdd": -0.1817725347397955
+   },
+   "T_vol_level": {
+    "pnl": 0.0,
+    "mdd": 0.0
+   },
+   "T_drawdown": {
+    "pnl": -0.12859675000000004,
+    "mdd": -0.1817725347397955
+   },
+   "B_matched_size": {
+    "pnl": 0.0018460000000000143,
+    "mdd": -0.07466744224450916
+   }
+  }
+ ],
+ "interventions": [
+  {
+   "t": 1789646400,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $5,751 > budget $3,000",
+   "health": 97.1,
+   "driver": "changepoint",
+   "projected_stress": 5751.483552976371,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 36682.9,
+   "cf_final": 33277.65,
+   "net_benefit": 3405.25,
+   "window": 1789603200
+  },
+  {
+   "t": 1789732800,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $7,370 > budget $3,000",
+   "health": 84.1,
+   "driver": "shock",
+   "projected_stress": 7369.732283915371,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 36682.9,
+   "cf_final": 34128.88,
+   "net_benefit": 2554.020000000004,
+   "window": 1789603200
+  },
+  {
+   "t": 1789740000,
+   "kind": "lock",
+   "bot": null,
+   "text": "health 31: new risk locked until trader re-arms",
+   "health": 30.6,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": null,
+   "allowed": null,
+   "actual_final": null,
+   "cf_final": null,
+   "net_benefit": null,
+   "window": 1789603200
+  },
+  {
+   "t": 1789819200,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 91.8,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 36682.9,
+   "cf_final": 34468.5,
+   "net_benefit": 2214.4000000000015,
+   "window": 1789603200
+  },
+  {
+   "t": 1789905600,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 92.9,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 36682.9,
+   "cf_final": 34200.21,
+   "net_benefit": 2482.6900000000023,
+   "window": 1789603200
+  },
+  {
+   "t": 1789992000,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 70.0,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 36682.9,
+   "cf_final": 37889.62,
+   "net_benefit": -1206.7200000000012,
+   "window": 1789603200
+  },
+  {
+   "t": 1790078400,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 86.5,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 36682.9,
+   "cf_final": 37113.58,
+   "net_benefit": -430.6800000000003,
+   "window": 1789603200
+  },
+  {
+   "t": 1790164800,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 86.5,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 36682.9,
+   "cf_final": 36791.39,
+   "net_benefit": -108.48999999999796,
+   "window": 1789603200
+  },
+  {
+   "t": 1790251200,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $4,838 > budget $3,000",
+   "health": 85.6,
+   "driver": "vol_ratio",
+   "projected_stress": 4838.110605669943,
+   "requested": 1.0,
+   "allowed": 0.1,
+   "actual_final": 42413.23,
+   "cf_final": 42400.65,
+   "net_benefit": 12.580000000001746,
+   "window": 1790208000
+  },
+  {
+   "t": 1790424000,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "joint stress with 1.0 BTC $3,645 > budget $3,000",
+   "health": 74.1,
+   "driver": "changepoint",
+   "projected_stress": 3644.920966828303,
+   "requested": 1.0,
+   "allowed": 0.8,
+   "actual_final": 42413.23,
+   "cf_final": 42358.5,
+   "net_benefit": 54.7300000000032,
+   "window": 1790208000
+  },
+  {
+   "t": 1790856000,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $4,531 > budget $3,000",
+   "health": 87.9,
+   "driver": "vol_ratio",
+   "projected_stress": 4531.386223880354,
+   "requested": 1.0,
+   "allowed": 0.1,
+   "actual_final": 39548.36,
+   "cf_final": 41124.3,
+   "net_benefit": -1575.9400000000023,
+   "window": 1790812800
+  },
+  {
+   "t": 1791028800,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "joint stress with 1.0 BTC $3,561 > budget $3,000",
+   "health": 99.3,
+   "driver": "shock",
+   "projected_stress": 3561.152320847465,
+   "requested": 1.0,
+   "allowed": 0.8,
+   "actual_final": 39548.36,
+   "cf_final": 39438.13,
+   "net_benefit": 110.2300000000032,
+   "window": 1790812800
+  },
+  {
+   "t": 1791201600,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "joint stress with 1.0 BTC $3,068 > budget $3,000",
+   "health": 82.2,
+   "driver": "changepoint",
+   "projected_stress": 3068.031599344287,
+   "requested": 1.0,
+   "allowed": 0.9,
+   "actual_final": 39548.36,
+   "cf_final": 39457.4,
+   "net_benefit": 90.95999999999913,
+   "window": 1790812800
+  },
+  {
+   "t": 1791324000,
+   "kind": "lock",
+   "bot": null,
+   "text": "health 19: new risk locked until trader re-arms",
+   "health": 19.4,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": null,
+   "allowed": null,
+   "actual_final": null,
+   "cf_final": null,
+   "net_benefit": null,
+   "window": 1790812800
+  },
+  {
+   "t": 1791374400,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 80.1,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 39548.36,
+   "cf_final": 39880.06,
+   "net_benefit": -331.6999999999971,
+   "window": 1790812800
+  },
+  {
+   "t": 1791460800,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $4,391 > budget $3,000",
+   "health": 80.3,
+   "driver": "changepoint",
+   "projected_stress": 4390.593263674513,
+   "requested": 1.0,
+   "allowed": 0.1,
+   "actual_final": 41320.08,
+   "cf_final": 42011.92,
+   "net_benefit": -691.8399999999965,
+   "window": 1791417600
+  },
+  {
+   "t": 1791475200,
+   "kind": "lock",
+   "bot": null,
+   "text": "health 11: new risk locked until trader re-arms",
+   "health": 11.1,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": null,
+   "allowed": null,
+   "actual_final": null,
+   "cf_final": null,
+   "net_benefit": null,
+   "window": 1791417600
+  },
+  {
+   "t": 1791633600,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 62.2,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 41320.08,
+   "cf_final": 41772.33,
+   "net_benefit": -452.25,
+   "window": 1791417600
+  },
+  {
+   "t": 1791720000,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 81.6,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 41320.08,
+   "cf_final": 42464.13,
+   "net_benefit": -1144.0499999999956,
+   "window": 1791417600
+  },
+  {
+   "t": 1791806400,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 73.6,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 41320.08,
+   "cf_final": 42781.22,
+   "net_benefit": -1461.1399999999994,
+   "window": 1791417600
+  },
+  {
+   "t": 1791892800,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 72.8,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 41320.08,
+   "cf_final": 41133.92,
+   "net_benefit": 186.1600000000035,
+   "window": 1791417600
+  },
+  {
+   "t": 1791979200,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 80.5,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 41320.08,
+   "cf_final": 40943.66,
+   "net_benefit": 376.41999999999825,
+   "window": 1791417600
+  },
+  {
+   "t": 1792065600,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $4,132 > budget $3,000",
+   "health": 75.8,
+   "driver": "vol_ratio",
+   "projected_stress": 4132.102290608558,
+   "requested": 1.0,
+   "allowed": 0.2,
+   "actual_final": 41285.21,
+   "cf_final": 41774.94,
+   "net_benefit": -489.7300000000032,
+   "window": 1792022400
+  },
+  {
+   "t": 1792076400,
+   "kind": "lock",
+   "bot": null,
+   "text": "health 22: new risk locked until trader re-arms",
+   "health": 22.2,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": null,
+   "allowed": null,
+   "actual_final": null,
+   "cf_final": null,
+   "net_benefit": null,
+   "window": 1792022400
+  },
+  {
+   "t": 1792238400,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 98.5,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 41285.21,
+   "cf_final": 41579.55,
+   "net_benefit": -294.3400000000038,
+   "window": 1792022400
+  },
+  {
+   "t": 1792324800,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 98.1,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 41285.21,
+   "cf_final": 42183.86,
+   "net_benefit": -898.6500000000015,
+   "window": 1792022400
+  },
+  {
+   "t": 1792411200,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 97.9,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 41285.21,
+   "cf_final": 41729.26,
+   "net_benefit": -444.0500000000029,
+   "window": 1792022400
+  },
+  {
+   "t": 1792497600,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 90.5,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 41285.21,
+   "cf_final": 40396.12,
+   "net_benefit": 889.0899999999965,
+   "window": 1792022400
+  },
+  {
+   "t": 1792584000,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 96.7,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 41285.21,
+   "cf_final": 41508.07,
+   "net_benefit": -222.86000000000058,
+   "window": 1792022400
+  },
+  {
+   "t": 1792670400,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $4,929 > budget $3,000",
+   "health": 81.3,
+   "driver": "shock",
+   "projected_stress": 4928.74846075907,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 42502.09,
+   "cf_final": 41534.82,
+   "net_benefit": 967.2699999999968,
+   "window": 1792627200
+  },
+  {
+   "t": 1792756800,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $5,336 > budget $3,000",
+   "health": 79.8,
+   "driver": "changepoint",
+   "projected_stress": 5336.498997314219,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 42502.09,
+   "cf_final": 41185.67,
+   "net_benefit": 1316.4199999999983,
+   "window": 1792627200
+  },
+  {
+   "t": 1792843200,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $5,146 > budget $3,000",
+   "health": 94.1,
+   "driver": "changepoint",
+   "projected_stress": 5145.818888696836,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 42502.09,
+   "cf_final": 42223.16,
+   "net_benefit": 278.929999999993,
+   "window": 1792627200
+  },
+  {
+   "t": 1792929600,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $4,747 > budget $3,000",
+   "health": 78.5,
+   "driver": "shock",
+   "projected_stress": 4747.18076810246,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 42502.09,
+   "cf_final": 42167.45,
+   "net_benefit": 334.6399999999994,
+   "window": 1792627200
+  },
+  {
+   "t": 1793016000,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $4,302 > budget $3,000",
+   "health": 92.3,
+   "driver": "vol_ratio",
+   "projected_stress": 4302.3010495954395,
+   "requested": 1.0,
+   "allowed": 0.2,
+   "actual_final": 42502.09,
+   "cf_final": 42511.37,
+   "net_benefit": -9.280000000006112,
+   "window": 1792627200
+  },
+  {
+   "t": 1793239200,
+   "kind": "lock",
+   "bot": null,
+   "text": "health 31: new risk locked until trader re-arms",
+   "health": 30.6,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": null,
+   "allowed": null,
+   "actual_final": null,
+   "cf_final": null,
+   "net_benefit": null,
+   "window": 1793232000
+  },
+  {
+   "t": 1793275200,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 83.1,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 38294.3,
+   "net_benefit": 1705.699999999997,
+   "window": 1793232000
+  },
+  {
+   "t": 1793275200,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 83.1,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40759.81,
+   "net_benefit": -759.8099999999977,
+   "window": 1793232000
+  },
+  {
+   "t": 1793361600,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 74.0,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40813.53,
+   "net_benefit": -813.5299999999988,
+   "window": 1793232000
+  },
+  {
+   "t": 1793361600,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 74.0,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40527.4,
+   "net_benefit": -527.4000000000015,
+   "window": 1793232000
+  },
+  {
+   "t": 1793448000,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 92.3,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40857.97,
+   "net_benefit": -857.9700000000012,
+   "window": 1793232000
+  },
+  {
+   "t": 1793448000,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 92.3,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40427.95,
+   "net_benefit": -427.9499999999971,
+   "window": 1793232000
+  },
+  {
+   "t": 1793534400,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 98.7,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40564.67,
+   "net_benefit": -564.6699999999983,
+   "window": 1793232000
+  },
+  {
+   "t": 1793534400,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 98.7,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40325.89,
+   "net_benefit": -325.8899999999994,
+   "window": 1793232000
+  },
+  {
+   "t": 1793620800,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 98.5,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 41245.64,
+   "net_benefit": -1245.6399999999994,
+   "window": 1793232000
+  },
+  {
+   "t": 1793620800,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 98.5,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40156.06,
+   "net_benefit": -156.05999999999767,
+   "window": 1793232000
+  },
+  {
+   "t": 1793707200,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 95.9,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 38726.37,
+   "net_benefit": 1273.6299999999974,
+   "window": 1793232000
+  },
+  {
+   "t": 1793707200,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 95.9,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 39597.66,
+   "net_benefit": 402.3399999999965,
+   "window": 1793232000
+  },
+  {
+   "t": 1793793600,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 78.4,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 39454.23,
+   "net_benefit": 545.7699999999968,
+   "window": 1793232000
+  },
+  {
+   "t": 1793793600,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 78.4,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 39793.99,
+   "net_benefit": 206.01000000000204,
+   "window": 1793232000
+  },
+  {
+   "t": 1793880000,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $4,342 > budget $3,000",
+   "health": 96.1,
+   "driver": "shock",
+   "projected_stress": 4342.100679425477,
+   "requested": 1.0,
+   "allowed": 0.2,
+   "actual_final": 37188.87,
+   "cf_final": 35721.53,
+   "net_benefit": 1467.3400000000038,
+   "window": 1793836800
+  },
+  {
+   "t": 1793894400,
+   "kind": "lock",
+   "bot": null,
+   "text": "health 6: new risk locked until trader re-arms",
+   "health": 5.6,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": null,
+   "allowed": null,
+   "actual_final": null,
+   "cf_final": null,
+   "net_benefit": null,
+   "window": 1793836800
+  },
+  {
+   "t": 1794484800,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $3,685 > budget $3,000",
+   "health": 74.7,
+   "driver": "shock",
+   "projected_stress": 3684.994528128722,
+   "requested": 1.0,
+   "allowed": 0.5,
+   "actual_final": 34877.14,
+   "cf_final": 35245.81,
+   "net_benefit": -368.66999999999825,
+   "window": 1794441600
+  },
+  {
+   "t": 1794711600,
+   "kind": "lock",
+   "bot": null,
+   "text": "health 17: new risk locked until trader re-arms",
+   "health": 16.7,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": null,
+   "allowed": null,
+   "actual_final": null,
+   "cf_final": null,
+   "net_benefit": null,
+   "window": 1794441600
+  },
+  {
+   "t": 1795078800,
+   "kind": "lock",
+   "bot": null,
+   "text": "health 22: new risk locked until trader re-arms",
+   "health": 22.2,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": null,
+   "allowed": null,
+   "actual_final": null,
+   "cf_final": null,
+   "net_benefit": null,
+   "window": 1795046400
+  },
+  {
+   "t": 1795089600,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 75.7,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 37080.88,
+   "net_benefit": 2919.1200000000026,
+   "window": 1795046400
+  },
+  {
+   "t": 1795089600,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 75.7,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 37879.37,
+   "net_benefit": 2120.6299999999974,
+   "window": 1795046400
+  },
+  {
+   "t": 1795176000,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 88.8,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 38146.97,
+   "net_benefit": 1853.0299999999988,
+   "window": 1795046400
+  },
+  {
+   "t": 1795176000,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 88.8,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 36679.46,
+   "net_benefit": 3320.540000000001,
+   "window": 1795046400
+  },
+  {
+   "t": 1795262400,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 72.0,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 39093.11,
+   "net_benefit": 906.8899999999994,
+   "window": 1795046400
+  },
+  {
+   "t": 1795262400,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 72.0,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 41053.84,
+   "net_benefit": -1053.8399999999965,
+   "window": 1795046400
+  },
+  {
+   "t": 1795348800,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 84.1,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 41537.24,
+   "net_benefit": -1537.239999999998,
+   "window": 1795046400
+  },
+  {
+   "t": 1795435200,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 70.5,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 39204.39,
+   "net_benefit": 795.6100000000006,
+   "window": 1795046400
+  },
+  {
+   "t": 1795521600,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 78.5,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40980.34,
+   "net_benefit": -980.3399999999965,
+   "window": 1795046400
+  },
+  {
+   "t": 1795608000,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 91.7,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 39834.49,
+   "net_benefit": 165.51000000000204,
+   "window": 1795046400
+  },
+  {
+   "t": 1795780800,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "joint stress with 1.0 BTC $3,953 > budget $3,000",
+   "health": 73.1,
+   "driver": "changepoint",
+   "projected_stress": 3952.8825335733313,
+   "requested": 1.0,
+   "allowed": 0.2,
+   "actual_final": 40161.68,
+   "cf_final": 40558.0,
+   "net_benefit": -396.3199999999997,
+   "window": 1795651200
+  },
+  {
+   "t": 1796292000,
+   "kind": "lock",
+   "bot": null,
+   "text": "health 6: new risk locked until trader re-arms",
+   "health": 5.6,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": null,
+   "allowed": null,
+   "actual_final": null,
+   "cf_final": null,
+   "net_benefit": null,
+   "window": 1796256000
+  },
+  {
+   "t": 1796299200,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 16.7,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 37275.66,
+   "net_benefit": 2724.3399999999965,
+   "window": 1796256000
+  },
+  {
+   "t": 1796299200,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 16.7,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 37580.48,
+   "net_benefit": 2419.519999999997,
+   "window": 1796256000
+  },
+  {
+   "t": 1796385600,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 79.0,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 37066.61,
+   "net_benefit": 2933.3899999999994,
+   "window": 1796256000
+  },
+  {
+   "t": 1796385600,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 79.0,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 38110.19,
+   "net_benefit": 1889.8099999999977,
+   "window": 1796256000
+  },
+  {
+   "t": 1796472000,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 79.0,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40236.44,
+   "net_benefit": -236.44000000000233,
+   "window": 1796256000
+  },
+  {
+   "t": 1796472000,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 79.0,
+   "driver": "vol_ratio",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 39532.13,
+   "net_benefit": 467.8700000000026,
+   "window": 1796256000
+  },
+  {
+   "t": 1796558400,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 76.4,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40689.16,
+   "net_benefit": -689.1600000000035,
+   "window": 1796256000
+  },
+  {
+   "t": 1796558400,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 76.4,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 39229.8,
+   "net_benefit": 770.1999999999971,
+   "window": 1796256000
+  },
+  {
+   "t": 1796644800,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 71.4,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 41971.88,
+   "net_benefit": -1971.8799999999974,
+   "window": 1796256000
+  },
+  {
+   "t": 1796644800,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 71.4,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40888.55,
+   "net_benefit": -888.5500000000029,
+   "window": 1796256000
+  },
+  {
+   "t": 1796731200,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 91.8,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 39861.02,
+   "net_benefit": 138.9800000000032,
+   "window": 1796256000
+  },
+  {
+   "t": 1796731200,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 91.8,
+   "driver": "shock",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 39877.91,
+   "net_benefit": 122.08999999999651,
+   "window": 1796256000
+  },
+  {
+   "t": 1796817600,
+   "kind": "entry",
+   "bot": "Straddle 3d",
+   "text": "risk locked",
+   "health": 94.6,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40117.74,
+   "net_benefit": -117.73999999999796,
+   "window": 1796256000
+  },
+  {
+   "t": 1796817600,
+   "kind": "entry",
+   "bot": "Strangle 7d",
+   "text": "risk locked",
+   "health": 94.6,
+   "driver": "changepoint",
+   "projected_stress": null,
+   "requested": 1.0,
+   "allowed": 0.0,
+   "actual_final": 40000.0,
+   "cf_final": 40111.7,
+   "net_benefit": -111.69999999999709,
+   "window": 1796256000
+  }
+ ]
+}

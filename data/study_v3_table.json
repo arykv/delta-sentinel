@@ -1,0 +1,1168 @@
+{
+ "generated_utc": "2026-12-15T19:58:54Z",
+ "doc": "The final comparison table for v3 and the playbook's baselines (evaluation only: no v1/v2/v3 policy, parameter or\nhistorical outcome changes). Same 12 weeks, capital, bots, signals, marks, fills (+1 h) and 1.5% cost for every row.\n\nPolicies: the five study_v3 policies (A, B, C = v2 rules only, D = fixed 0.22 BTC, E = v3 full) plus baselines added\n16 Dec after v3's result was known (labelled so):\n  T_drawdown      stops + lock new entries after a 5% account drawdown (the v1 study's simple rule)\n  G_drawdown_only the same 5% drawdown lock without stops\n  F_vol_target    scaled stops; size = reference vol / trailing 7-day realised vol, 0.1 to 1.0 in 0.1 steps. The\n                  reference (median 7-day realised vol, 8 Apr - 16 Sep 2026) is set on pre-study data only.\n  H_matched_v3    scaled stops at a constant size equal to v3's average accepted size per request (HINDSIGHT, like 0.22)\nPer policy: net return, max drawdown, worst week/day/24 h, requested vs accepted volume, average BTC held, time in\nthe market, time locked, over-budget admissions (book stress rebuilt from positions at the decision bar), hours over\nbudget after admission and what started each breach (a fill or market movement), longest time under water.\nFor v3: every Trade Quality Engine decision with the trade's realised standalone P&L at 1 BTC (the same fill, stop and\nsettlement rules, ignoring the rest of the book): gains missed on skipped trades next to losses avoided.\nWeekly P&L of A-E must equal data/study_v3.json exactly (checked).\n    .venv/bin/python study_v3_table.py      # writes data/study_v3_table.json\n",
+ "budget": 3000.0,
+ "vol_target_reference": 0.3381,
+ "matches_study_v3": true,
+ "policies": {
+  "A_unmanaged": {
+   "mean_week_pct": -2.93,
+   "sum_of_weeks_pct": -35.1,
+   "worst_week_pct": -28.18,
+   "best_week_pct": 8.87,
+   "weeks_up_flat_down": [
+    8,
+    0,
+    4
+   ],
+   "worst_mdd_pct": -40.32,
+   "worst_day_pct": -23.81,
+   "worst_24h_pct": -30.7,
+   "requests": 58,
+   "accepted_btc": 58.0,
+   "avg_size_per_request": 1.0,
+   "full": 58,
+   "reduced": 0,
+   "held": 0,
+   "hours": 2016,
+   "avg_btc_held": 1.781,
+   "pct_hours_in_market": 92.3,
+   "pct_hours_locked": 0.0,
+   "hours_over_budget": 1589,
+   "breach_starts": {
+    "fill": 33,
+    "market": 13
+   },
+   "peak_stress": 8600.2,
+   "longest_under_water_h": 155,
+   "admissions": 58,
+   "over_budget_admissions": 51,
+   "max_admitted_stress": 6937.58,
+   "definition": {
+    "stops": false
+   }
+  },
+  "B_stops": {
+   "mean_week_pct": -2.71,
+   "sum_of_weeks_pct": -32.47,
+   "worst_week_pct": -16.81,
+   "best_week_pct": 8.87,
+   "weeks_up_flat_down": [
+    6,
+    0,
+    6
+   ],
+   "worst_mdd_pct": -18.4,
+   "worst_day_pct": -18.36,
+   "worst_24h_pct": -18.4,
+   "requests": 40,
+   "accepted_btc": 40.0,
+   "avg_size_per_request": 1.0,
+   "full": 40,
+   "reduced": 0,
+   "held": 0,
+   "hours": 2016,
+   "avg_btc_held": 1.111,
+   "pct_hours_in_market": 64.4,
+   "pct_hours_locked": 0.0,
+   "hours_over_budget": 964,
+   "breach_starts": {
+    "fill": 26,
+    "market": 7
+   },
+   "peak_stress": 7768.4,
+   "longest_under_water_h": 155,
+   "admissions": 40,
+   "over_budget_admissions": 36,
+   "max_admitted_stress": 5751.48,
+   "definition": {
+    "stops": true
+   }
+  },
+  "C_v2": {
+   "mean_week_pct": -0.66,
+   "sum_of_weeks_pct": -7.91,
+   "worst_week_pct": -9.51,
+   "best_week_pct": 5.12,
+   "weeks_up_flat_down": [
+    6,
+    3,
+    3
+   ],
+   "worst_mdd_pct": -10.03,
+   "worst_day_pct": -9.27,
+   "worst_24h_pct": -9.29,
+   "requests": 76,
+   "accepted_btc": 16.4,
+   "avg_size_per_request": 0.216,
+   "full": 2,
+   "reduced": 25,
+   "held": 49,
+   "hours": 2016,
+   "avg_btc_held": 0.5,
+   "pct_hours_in_market": 53.5,
+   "pct_hours_locked": 59.0,
+   "hours_over_budget": 417,
+   "breach_starts": {
+    "fill": 3,
+    "market": 43
+   },
+   "peak_stress": 4720.1,
+   "longest_under_water_h": 155,
+   "admissions": 27,
+   "over_budget_admissions": 0,
+   "max_admitted_stress": 2995.79,
+   "definition": {
+    "stops": true,
+    "gate": true,
+    "health": [
+     "vol_ratio",
+     "shock",
+     "changepoint"
+    ],
+    "fair": true,
+    "stop_scaled": true
+   }
+  },
+  "D_fixed_0.22": {
+   "mean_week_pct": -0.75,
+   "sum_of_weeks_pct": -9.05,
+   "worst_week_pct": -7.52,
+   "best_week_pct": 1.95,
+   "weeks_up_flat_down": [
+    8,
+    0,
+    4
+   ],
+   "worst_mdd_pct": -9.0,
+   "worst_day_pct": -4.71,
+   "worst_24h_pct": -6.96,
+   "requests": 58,
+   "accepted_btc": 12.76,
+   "avg_size_per_request": 0.22,
+   "full": 0,
+   "reduced": 58,
+   "held": 0,
+   "hours": 2016,
+   "avg_btc_held": 0.386,
+   "pct_hours_in_market": 92.2,
+   "pct_hours_locked": 0.0,
+   "hours_over_budget": 0,
+   "breach_starts": {
+    "fill": 0,
+    "market": 0
+   },
+   "peak_stress": 1837.5,
+   "longest_under_water_h": 155,
+   "admissions": 58,
+   "over_budget_admissions": 0,
+   "max_admitted_stress": 1526.27,
+   "definition": {
+    "stops": true,
+    "size": 0.22
+   }
+  },
+  "E_v3_tqe": {
+   "mean_week_pct": 0.76,
+   "sum_of_weeks_pct": 9.06,
+   "worst_week_pct": 0.0,
+   "best_week_pct": 3.02,
+   "weeks_up_flat_down": [
+    5,
+    7,
+    0
+   ],
+   "worst_mdd_pct": -1.06,
+   "worst_day_pct": -0.33,
+   "worst_24h_pct": -0.74,
+   "requests": 137,
+   "accepted_btc": 6.9,
+   "avg_size_per_request": 0.05,
+   "full": 3,
+   "reduced": 6,
+   "held": 128,
+   "hours": 2016,
+   "avg_btc_held": 0.248,
+   "pct_hours_in_market": 24.2,
+   "pct_hours_locked": 59.0,
+   "hours_over_budget": 95,
+   "breach_starts": {
+    "fill": 1,
+    "market": 10
+   },
+   "peak_stress": 4413.1,
+   "longest_under_water_h": 25,
+   "admissions": 9,
+   "over_budget_admissions": 0,
+   "max_admitted_stress": 2937.31,
+   "definition": {
+    "stops": true,
+    "gate": true,
+    "health": [
+     "vol_ratio",
+     "shock",
+     "changepoint"
+    ],
+    "fair": true,
+    "stop_scaled": true,
+    "tqe": true
+   }
+  },
+  "T_drawdown": {
+   "mean_week_pct": -2.47,
+   "sum_of_weeks_pct": -29.65,
+   "worst_week_pct": -16.81,
+   "best_week_pct": 8.87,
+   "weeks_up_flat_down": [
+    6,
+    0,
+    6
+   ],
+   "worst_mdd_pct": -18.4,
+   "worst_day_pct": -18.36,
+   "worst_24h_pct": -18.4,
+   "requests": 42,
+   "accepted_btc": 37.0,
+   "avg_size_per_request": 0.881,
+   "full": 37,
+   "reduced": 0,
+   "held": 5,
+   "hours": 2016,
+   "avg_btc_held": 1.059,
+   "pct_hours_in_market": 64.4,
+   "pct_hours_locked": 48.3,
+   "hours_over_budget": 859,
+   "breach_starts": {
+    "fill": 23,
+    "market": 7
+   },
+   "peak_stress": 7768.4,
+   "longest_under_water_h": 155,
+   "admissions": 37,
+   "over_budget_admissions": 33,
+   "max_admitted_stress": 5751.48,
+   "definition": {
+    "stops": true,
+    "ddthr": 0.05
+   }
+  },
+  "G_drawdown_only": {
+   "mean_week_pct": -3.31,
+   "sum_of_weeks_pct": -39.77,
+   "worst_week_pct": -25.25,
+   "best_week_pct": 8.87,
+   "weeks_up_flat_down": [
+    6,
+    0,
+    6
+   ],
+   "worst_mdd_pct": -33.49,
+   "worst_day_pct": -18.81,
+   "worst_24h_pct": -30.53,
+   "requests": 72,
+   "accepted_btc": 37.0,
+   "avg_size_per_request": 0.514,
+   "full": 37,
+   "reduced": 0,
+   "held": 35,
+   "hours": 2016,
+   "avg_btc_held": 1.416,
+   "pct_hours_in_market": 92.3,
+   "pct_hours_locked": 48.3,
+   "hours_over_budget": 1286,
+   "breach_starts": {
+    "fill": 23,
+    "market": 5
+   },
+   "peak_stress": 8019.3,
+   "longest_under_water_h": 155,
+   "admissions": 37,
+   "over_budget_admissions": 33,
+   "max_admitted_stress": 5751.48,
+   "definition": {
+    "stops": false,
+    "ddthr": 0.05
+   }
+  },
+  "F_vol_target": {
+   "mean_week_pct": -1.33,
+   "sum_of_weeks_pct": -15.98,
+   "worst_week_pct": -16.81,
+   "best_week_pct": 8.87,
+   "weeks_up_flat_down": [
+    6,
+    0,
+    6
+   ],
+   "worst_mdd_pct": -18.4,
+   "worst_day_pct": -18.36,
+   "worst_24h_pct": -18.4,
+   "requests": 40,
+   "accepted_btc": 34.8,
+   "avg_size_per_request": 0.87,
+   "full": 25,
+   "reduced": 15,
+   "held": 0,
+   "hours": 2016,
+   "avg_btc_held": 0.977,
+   "pct_hours_in_market": 64.4,
+   "pct_hours_locked": 0.0,
+   "hours_over_budget": 818,
+   "breach_starts": {
+    "fill": 23,
+    "market": 1
+   },
+   "peak_stress": 7768.4,
+   "longest_under_water_h": 155,
+   "admissions": 40,
+   "over_budget_admissions": 31,
+   "max_admitted_stress": 5751.48,
+   "definition": {
+    "stops": true,
+    "stop_scaled": true,
+    "voltarget": 0.3381
+   }
+  },
+  "H_matched_v3": {
+   "mean_week_pct": -0.14,
+   "sum_of_weeks_pct": -1.62,
+   "worst_week_pct": -0.84,
+   "best_week_pct": 0.44,
+   "weeks_up_flat_down": [
+    6,
+    0,
+    6
+   ],
+   "worst_mdd_pct": -0.96,
+   "worst_day_pct": -0.93,
+   "worst_24h_pct": -0.96,
+   "requests": 40,
+   "accepted_btc": 2.0,
+   "avg_size_per_request": 0.05,
+   "full": 0,
+   "reduced": 40,
+   "held": 0,
+   "hours": 2016,
+   "avg_btc_held": 0.056,
+   "pct_hours_in_market": 64.4,
+   "pct_hours_locked": 0.0,
+   "hours_over_budget": 0,
+   "breach_starts": {
+    "fill": 0,
+    "market": 0
+   },
+   "peak_stress": 388.4,
+   "longest_under_water_h": 155,
+   "admissions": 40,
+   "over_budget_admissions": 0,
+   "max_admitted_stress": 287.57,
+   "definition": {
+    "stops": true,
+    "stop_scaled": true,
+    "size": 0.05
+   }
+  }
+ },
+ "weekly_pct": {
+  "A_unmanaged": [
+   -28.1826,
+   8.3891,
+   0.6289,
+   8.8722,
+   6.8404,
+   8.6108,
+   2.5581,
+   -7.4352,
+   -22.4235,
+   -15.1957,
+   1.395,
+   0.8391
+  ],
+  "B_stops": [
+   -16.8059,
+   8.3891,
+   0.6289,
+   8.8722,
+   6.8404,
+   8.6108,
+   -2.3647,
+   -10.6962,
+   -11.8855,
+   -12.5993,
+   1.395,
+   -12.8597
+  ],
+  "C_v2": [
+   -8.4029,
+   5.117,
+   0.245,
+   3.0179,
+   3.1062,
+   4.5278,
+   0.0,
+   -6.4177,
+   -9.5084,
+   0.0,
+   0.4042,
+   0.0
+  ],
+  "D_fixed_0.22": [
+   -7.5245,
+   1.8456,
+   0.1384,
+   1.9519,
+   1.5049,
+   1.8944,
+   0.5628,
+   -1.6358,
+   -4.9332,
+   -3.3431,
+   0.3069,
+   0.1846
+  ],
+  "E_v3_tqe": [
+   0.0,
+   1.252,
+   0.5437,
+   3.0179,
+   0.0,
+   1.9742,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   2.2736,
+   0.0
+  ],
+  "T_drawdown": [
+   -16.8059,
+   8.3891,
+   3.4515,
+   8.8722,
+   6.8404,
+   8.6108,
+   -2.3647,
+   -10.6962,
+   -11.8855,
+   -12.5993,
+   1.395,
+   -12.8597
+  ],
+  "G_drawdown_only": [
+   -25.2493,
+   8.3891,
+   3.4515,
+   8.8722,
+   6.8404,
+   8.6108,
+   -1.3365,
+   -11.0101,
+   -23.3031,
+   -10.5256,
+   1.395,
+   -5.9027
+  ],
+  "F_vol_target": [
+   -16.8059,
+   7.4275,
+   0.6289,
+   8.8722,
+   6.7294,
+   8.6108,
+   -2.3647,
+   -8.5569,
+   -8.3198,
+   -6.2997,
+   0.526,
+   -6.4298
+  ],
+  "H_matched_v3": [
+   -0.8403,
+   0.4194,
+   0.0314,
+   0.4436,
+   0.342,
+   0.4306,
+   -0.1182,
+   -0.5348,
+   -0.5943,
+   -0.63,
+   0.0698,
+   -0.643
+  ]
+ },
+ "v3_decisions": [
+  {
+   "t": 1789646400,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -236.41,
+   "implied_vol": 0.2766,
+   "forecast_vol": 0.3563,
+   "p_loss": 0.469,
+   "reason": "expected P&L $-236 after costs: premium $1,250 at IV 28% vs forecast vol 36%",
+   "realised_pnl_1btc": -3317.1
+  },
+  {
+   "t": 1789646400,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -324.28,
+   "implied_vol": 0.3175,
+   "forecast_vol": 0.3819,
+   "p_loss": 0.604,
+   "reason": "expected P&L $-324 after costs: premium $3,251 at IV 32% vs forecast vol 38%",
+   "realised_pnl_1btc": -3405.25
+  },
+  {
+   "t": 1789732800,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -584.39,
+   "implied_vol": 0.218,
+   "forecast_vol": 0.3769,
+   "p_loss": 0.594,
+   "reason": "expected P&L $-584 after costs: premium $1,005 at IV 22% vs forecast vol 38%",
+   "realised_pnl_1btc": -1875.16
+  },
+  {
+   "t": 1789732800,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -205.63,
+   "implied_vol": 0.3245,
+   "forecast_vol": 0.3855,
+   "p_loss": 0.614,
+   "reason": "expected P&L $-206 after costs: premium $4,077 at IV 32% vs forecast vol 39%",
+   "realised_pnl_1btc": -2554.02
+  },
+  {
+   "t": 1790251200,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -352.42,
+   "implied_vol": 0.3414,
+   "forecast_vol": 0.4355,
+   "p_loss": 0.499,
+   "reason": "expected P&L $-352 after costs: premium $1,683 at IV 34% vs forecast vol 44%",
+   "realised_pnl_1btc": 952.12
+  },
+  {
+   "t": 1790251200,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -657.0,
+   "implied_vol": 0.3409,
+   "forecast_vol": 0.4382,
+   "p_loss": 0.587,
+   "reason": "expected P&L $-657 after costs: premium $1,264 at IV 34% vs forecast vol 44%",
+   "realised_pnl_1btc": 1248.64
+  },
+  {
+   "t": 1790337600,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -726.13,
+   "implied_vol": 0.2355,
+   "forecast_vol": 0.4092,
+   "p_loss": 0.616,
+   "reason": "expected P&L $-726 after costs: premium $1,178 at IV 24% vs forecast vol 41%",
+   "realised_pnl_1btc": 871.29
+  },
+  {
+   "t": 1790337600,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -562.99,
+   "implied_vol": 0.3274,
+   "forecast_vol": 0.4231,
+   "p_loss": 0.466,
+   "reason": "expected P&L $-563 after costs: premium $696 at IV 33% vs forecast vol 42%",
+   "realised_pnl_1btc": 685.64
+  },
+  {
+   "t": 1790424000,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -847.41,
+   "implied_vol": 0.1676,
+   "forecast_vol": 0.3674,
+   "p_loss": 0.678,
+   "reason": "expected P&L $-847 after costs: premium $835 at IV 17% vs forecast vol 37%",
+   "realised_pnl_1btc": -273.66
+  },
+  {
+   "t": 1790424000,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -444.82,
+   "implied_vol": 0.2967,
+   "forecast_vol": 0.3839,
+   "p_loss": 0.404,
+   "reason": "expected P&L $-445 after costs: premium $491 at IV 30% vs forecast vol 38%",
+   "realised_pnl_1btc": 518.36
+  },
+  {
+   "t": 1790510400,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -229.09,
+   "implied_vol": 0.2953,
+   "forecast_vol": 0.361,
+   "p_loss": 0.464,
+   "reason": "expected P&L $-229 after costs: premium $1,480 at IV 30% vs forecast vol 36%",
+   "realised_pnl_1btc": 941.82
+  },
+  {
+   "t": 1790510400,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -113.25,
+   "implied_vol": 0.3344,
+   "forecast_vol": 0.361,
+   "p_loss": 0.257,
+   "reason": "expected P&L $-113 after costs: premium $436 at IV 33% vs forecast vol 36%",
+   "realised_pnl_1btc": 436.33
+  },
+  {
+   "t": 1790596800,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -38.74,
+   "implied_vol": 0.3285,
+   "forecast_vol": 0.3493,
+   "p_loss": 0.406,
+   "reason": "expected P&L $-39 after costs: premium $1,611 at IV 33% vs forecast vol 35%",
+   "realised_pnl_1btc": 754.3
+  },
+  {
+   "t": 1790596800,
+   "bot": "Strangle 7d",
+   "decision": "APPROVE",
+   "expected_pnl": 10.08,
+   "implied_vol": 0.358,
+   "forecast_vol": 0.3493,
+   "p_loss": 0.296,
+   "reason": "expected P&L +$10 after costs: IV 36% vs forecast vol 35%; loss probability 30%",
+   "realised_pnl_1btc": 641.5
+  },
+  {
+   "t": 1790683200,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -158.61,
+   "implied_vol": 0.3318,
+   "forecast_vol": 0.3668,
+   "p_loss": 0.467,
+   "reason": "expected P&L $-159 after costs: premium $2,031 at IV 33% vs forecast vol 37%",
+   "realised_pnl_1btc": 98.16
+  },
+  {
+   "t": 1790769600,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -42.29,
+   "implied_vol": 0.3404,
+   "forecast_vol": 0.3698,
+   "p_loss": 0.412,
+   "reason": "expected P&L $-42 after costs: premium $1,687 at IV 34% vs forecast vol 37%",
+   "realised_pnl_1btc": -459.85
+  },
+  {
+   "t": 1790856000,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -107.31,
+   "implied_vol": 0.331,
+   "forecast_vol": 0.3777,
+   "p_loss": 0.435,
+   "reason": "expected P&L $-107 after costs: premium $1,640 at IV 33% vs forecast vol 38%",
+   "realised_pnl_1btc": 744.28
+  },
+  {
+   "t": 1790856000,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -307.47,
+   "implied_vol": 0.3427,
+   "forecast_vol": 0.4,
+   "p_loss": 0.381,
+   "reason": "expected P&L $-307 after costs: premium $711 at IV 34% vs forecast vol 40%",
+   "realised_pnl_1btc": 696.06
+  },
+  {
+   "t": 1790942400,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -289.5,
+   "implied_vol": 0.2692,
+   "forecast_vol": 0.3445,
+   "p_loss": 0.482,
+   "reason": "expected P&L $-289 after costs: premium $1,374 at IV 27% vs forecast vol 34%",
+   "realised_pnl_1btc": 134.95
+  },
+  {
+   "t": 1790942400,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -160.2,
+   "implied_vol": 0.3483,
+   "forecast_vol": 0.383,
+   "p_loss": 0.301,
+   "reason": "expected P&L $-160 after costs: premium $596 at IV 35% vs forecast vol 38%",
+   "realised_pnl_1btc": 591.85
+  },
+  {
+   "t": 1791028800,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -587.56,
+   "implied_vol": 0.182,
+   "forecast_vol": 0.3256,
+   "p_loss": 0.599,
+   "reason": "expected P&L $-588 after costs: premium $910 at IV 18% vs forecast vol 33%",
+   "realised_pnl_1btc": -551.15
+  },
+  {
+   "t": 1791028800,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -254.55,
+   "implied_vol": 0.3063,
+   "forecast_vol": 0.372,
+   "p_loss": 0.271,
+   "reason": "expected P&L $-255 after costs: premium $317 at IV 31% vs forecast vol 37%",
+   "realised_pnl_1btc": 328.63
+  },
+  {
+   "t": 1791115200,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -211.74,
+   "implied_vol": 0.2659,
+   "forecast_vol": 0.3293,
+   "p_loss": 0.462,
+   "reason": "expected P&L $-212 after costs: premium $1,339 at IV 27% vs forecast vol 33%",
+   "realised_pnl_1btc": 367.24
+  },
+  {
+   "t": 1791115200,
+   "bot": "Strangle 7d",
+   "decision": "APPROVE",
+   "expected_pnl": 49.43,
+   "implied_vol": 0.3479,
+   "forecast_vol": 0.3293,
+   "p_loss": 0.142,
+   "reason": "expected P&L +$49 after costs: IV 35% vs forecast vol 33%; loss probability 14%",
+   "realised_pnl_1btc": 320.45
+  },
+  {
+   "t": 1791201600,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -175.99,
+   "implied_vol": 0.3138,
+   "forecast_vol": 0.3669,
+   "p_loss": 0.458,
+   "reason": "expected P&L $-176 after costs: premium $1,597 at IV 31% vs forecast vol 37%",
+   "realised_pnl_1btc": -909.59
+  },
+  {
+   "t": 1791288000,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -172.33,
+   "implied_vol": 0.3173,
+   "forecast_vol": 0.3649,
+   "p_loss": 0.46,
+   "reason": "expected P&L $-172 after costs: premium $1,983 at IV 32% vs forecast vol 36%",
+   "realised_pnl_1btc": -1430.16
+  },
+  {
+   "t": 1791460800,
+   "bot": "Straddle 3d",
+   "decision": "APPROVE",
+   "expected_pnl": 76.12,
+   "implied_vol": 0.3477,
+   "forecast_vol": 0.3506,
+   "p_loss": 0.376,
+   "reason": "expected P&L +$76 after costs: IV 35% vs forecast vol 35%; loss probability 38%",
+   "realised_pnl_1btc": 1243.21
+  },
+  {
+   "t": 1791460800,
+   "bot": "Strangle 7d",
+   "decision": "APPROVE",
+   "expected_pnl": 95.03,
+   "implied_vol": 0.3829,
+   "forecast_vol": 0.3696,
+   "p_loss": 0.293,
+   "reason": "expected P&L +$95 after costs: IV 38% vs forecast vol 37%; loss probability 29%",
+   "realised_pnl_1btc": 878.29
+  },
+  {
+   "t": 1792065600,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -53.42,
+   "implied_vol": 0.3501,
+   "forecast_vol": 0.3885,
+   "p_loss": 0.417,
+   "reason": "expected P&L $-53 after costs: premium $1,675 at IV 35% vs forecast vol 39%",
+   "realised_pnl_1btc": 1162.78
+  },
+  {
+   "t": 1792065600,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -207.92,
+   "implied_vol": 0.368,
+   "forecast_vol": 0.4077,
+   "p_loss": 0.383,
+   "reason": "expected P&L $-208 after costs: premium $874 at IV 37% vs forecast vol 41%",
+   "realised_pnl_1btc": 866.78
+  },
+  {
+   "t": 1792670400,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -198.51,
+   "implied_vol": 0.2979,
+   "forecast_vol": 0.3697,
+   "p_loss": 0.462,
+   "reason": "expected P&L $-199 after costs: premium $1,441 at IV 30% vs forecast vol 37%",
+   "realised_pnl_1btc": 247.51
+  },
+  {
+   "t": 1792670400,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -360.98,
+   "implied_vol": 0.3291,
+   "forecast_vol": 0.3909,
+   "p_loss": 0.481,
+   "reason": "expected P&L $-361 after costs: premium $1,086 at IV 33% vs forecast vol 39%",
+   "realised_pnl_1btc": -1625.98
+  },
+  {
+   "t": 1792756800,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -400.81,
+   "implied_vol": 0.2189,
+   "forecast_vol": 0.3303,
+   "p_loss": 0.535,
+   "reason": "expected P&L $-401 after costs: premium $1,059 at IV 22% vs forecast vol 33%",
+   "realised_pnl_1btc": -32.53
+  },
+  {
+   "t": 1792756800,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -283.29,
+   "implied_vol": 0.3063,
+   "forecast_vol": 0.359,
+   "p_loss": 0.411,
+   "reason": "expected P&L $-283 after costs: premium $789 at IV 31% vs forecast vol 36%",
+   "realised_pnl_1btc": -1975.13
+  },
+  {
+   "t": 1792843200,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -182.73,
+   "implied_vol": 0.2393,
+   "forecast_vol": 0.3018,
+   "p_loss": 0.457,
+   "reason": "expected P&L $-183 after costs: premium $1,139 at IV 24% vs forecast vol 30%",
+   "realised_pnl_1btc": 924.72
+  },
+  {
+   "t": 1792843200,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -161.04,
+   "implied_vol": 0.3044,
+   "forecast_vol": 0.3487,
+   "p_loss": 0.343,
+   "reason": "expected P&L $-161 after costs: premium $656 at IV 30% vs forecast vol 35%",
+   "realised_pnl_1btc": -522.19
+  },
+  {
+   "t": 1792929600,
+   "bot": "Straddle 3d",
+   "decision": "APPROVE",
+   "expected_pnl": 7.45,
+   "implied_vol": 0.3242,
+   "forecast_vol": 0.3402,
+   "p_loss": 0.4,
+   "reason": "expected P&L +$7 after costs: IV 32% vs forecast vol 34%; loss probability 40%",
+   "realised_pnl_1btc": 774.79
+  },
+  {
+   "t": 1792929600,
+   "bot": "Strangle 7d",
+   "decision": "APPROVE",
+   "expected_pnl": 43.45,
+   "implied_vol": 0.3478,
+   "forecast_vol": 0.3402,
+   "p_loss": 0.216,
+   "reason": "expected P&L +$43 after costs: IV 35% vs forecast vol 34%; loss probability 22%",
+   "realised_pnl_1btc": 336.64
+  },
+  {
+   "t": 1793102400,
+   "bot": "Straddle 3d",
+   "decision": "APPROVE",
+   "expected_pnl": 200.2,
+   "implied_vol": 0.3526,
+   "forecast_vol": 0.3405,
+   "p_loss": 0.366,
+   "reason": "expected P&L +$200 after costs: IV 35% vs forecast vol 34%; loss probability 37%",
+   "realised_pnl_1btc": -48.64
+  },
+  {
+   "t": 1793880000,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -100.69,
+   "implied_vol": 0.3342,
+   "forecast_vol": 0.3918,
+   "p_loss": 0.424,
+   "reason": "expected P&L $-101 after costs: premium $1,587 at IV 33% vs forecast vol 39%",
+   "realised_pnl_1btc": -2479.08
+  },
+  {
+   "t": 1793880000,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -317.09,
+   "implied_vol": 0.3527,
+   "forecast_vol": 0.4152,
+   "p_loss": 0.414,
+   "reason": "expected P&L $-317 after costs: premium $853 at IV 35% vs forecast vol 42%",
+   "realised_pnl_1btc": -1799.39
+  },
+  {
+   "t": 1794484800,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -65.08,
+   "implied_vol": 0.3785,
+   "forecast_vol": 0.42,
+   "p_loss": 0.416,
+   "reason": "expected P&L $-65 after costs: premium $1,632 at IV 38% vs forecast vol 42%",
+   "realised_pnl_1btc": -2943.18
+  },
+  {
+   "t": 1794484800,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -160.38,
+   "implied_vol": 0.3906,
+   "forecast_vol": 0.4246,
+   "p_loss": 0.363,
+   "reason": "expected P&L $-160 after costs: premium $858 at IV 39% vs forecast vol 42%",
+   "realised_pnl_1btc": -1811.01
+  },
+  {
+   "t": 1794571200,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -293.32,
+   "implied_vol": 0.3441,
+   "forecast_vol": 0.4464,
+   "p_loss": 0.486,
+   "reason": "expected P&L $-293 after costs: premium $1,409 at IV 34% vs forecast vol 45%",
+   "realised_pnl_1btc": -2156.8
+  },
+  {
+   "t": 1794571200,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -145.88,
+   "implied_vol": 0.4125,
+   "forecast_vol": 0.4498,
+   "p_loss": 0.357,
+   "reason": "expected P&L $-146 after costs: premium $825 at IV 41% vs forecast vol 45%",
+   "realised_pnl_1btc": -2461.28
+  },
+  {
+   "t": 1794657600,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -41.92,
+   "implied_vol": 0.3921,
+   "forecast_vol": 0.4291,
+   "p_loss": 0.408,
+   "reason": "expected P&L $-42 after costs: premium $1,557 at IV 39% vs forecast vol 43%",
+   "realised_pnl_1btc": -1897.08
+  },
+  {
+   "t": 1794657600,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -10.73,
+   "implied_vol": 0.4372,
+   "forecast_vol": 0.4408,
+   "p_loss": 0.31,
+   "reason": "expected P&L $-11 after costs: premium $811 at IV 44% vs forecast vol 44%",
+   "realised_pnl_1btc": -748.16
+  },
+  {
+   "t": 1795694400,
+   "bot": "Straddle 3d",
+   "decision": "SKIP",
+   "expected_pnl": -405.04,
+   "implied_vol": 0.4336,
+   "forecast_vol": 0.6032,
+   "p_loss": 0.512,
+   "reason": "expected P&L $-405 after costs: premium $1,555 at IV 43% vs forecast vol 60%",
+   "realised_pnl_1btc": 126.59
+  },
+  {
+   "t": 1795780800,
+   "bot": "Strangle 7d",
+   "decision": "SKIP",
+   "expected_pnl": -82.11,
+   "implied_vol": 0.4819,
+   "forecast_vol": 0.5064,
+   "p_loss": 0.392,
+   "reason": "expected P&L $-82 after costs: premium $1,113 at IV 48% vs forecast vol 51%",
+   "realised_pnl_1btc": -1704.65
+  },
+  {
+   "t": 1795867200,
+   "bot": "Strangle 7d",
+   "decision": "APPROVE",
+   "expected_pnl": 123.79,
+   "implied_vol": 0.5518,
+   "forecast_vol": 0.5385,
+   "p_loss": 0.331,
+   "reason": "expected P&L +$124 after costs: IV 55% vs forecast vol 54%; loss probability 33%",
+   "realised_pnl_1btc": -2370.67
+  },
+  {
+   "t": 1796126400,
+   "bot": "Straddle 3d",
+   "decision": "APPROVE",
+   "expected_pnl": 327.89,
+   "implied_vol": 0.5204,
+   "forecast_vol": 0.4883,
+   "p_loss": 0.348,
+   "reason": "expected P&L +$328 after costs: IV 52% vs forecast vol 49%; loss probability 35%",
+   "realised_pnl_1btc": -1870.65
+  }
+ ],
+ "v3_tradeoff": {
+  "assessed": 51,
+  "priced": 51,
+  "approved": {
+   "n": 9,
+   "won": 6,
+   "lost": 3,
+   "sum_usd": -95.08
+  },
+  "skipped": {
+   "n": 42,
+   "would_have_won": 20,
+   "would_have_lost": 22,
+   "gains_missed_usd": 12698.05,
+   "losses_avoided_usd": 36932.4,
+   "net_avoided_usd": 24234.35
+  },
+  "all_trades_sum_usd": -24329.43,
+  "sign_agreement": 0.549,
+  "corr_expected_vs_realised": -0.074
+ },
+ "E_vs_cash": {
+  "mean_pp": 0.76,
+  "ci90_pp": [
+   0.29,
+   1.28
+  ]
+ },
+ "paired_vs_E": {
+  "A_unmanaged": {
+   "mean_pp": 3.68,
+   "ci90_pp": [
+    -1.43,
+    9.34
+   ],
+   "E_better": 5,
+   "E_worse": 7,
+   "same": 0
+  },
+  "B_stops": {
+   "mean_pp": 3.46,
+   "ci90_pp": [
+    -0.64,
+    7.5
+   ],
+   "E_better": 7,
+   "E_worse": 5,
+   "same": 0
+  },
+  "C_v2": {
+   "mean_pp": 1.41,
+   "ci90_pp": [
+    -0.5,
+    3.5
+   ],
+   "E_better": 5,
+   "E_worse": 3,
+   "same": 4
+  },
+  "D_fixed_0.22": {
+   "mean_pp": 1.51,
+   "ci90_pp": [
+    0.4,
+    2.74
+   ],
+   "E_better": 8,
+   "E_worse": 4,
+   "same": 0
+  },
+  "T_drawdown": {
+   "mean_pp": 3.23,
+   "ci90_pp": [
+    -0.9,
+    7.35
+   ],
+   "E_better": 7,
+   "E_worse": 5,
+   "same": 0
+  },
+  "G_drawdown_only": {
+   "mean_pp": 4.07,
+   "ci90_pp": [
+    -0.89,
+    9.35
+   ],
+   "E_better": 7,
+   "E_worse": 5,
+   "same": 0
+  },
+  "F_vol_target": {
+   "mean_pp": 2.09,
+   "ci90_pp": [
+    -1.24,
+    5.53
+   ],
+   "E_better": 7,
+   "E_worse": 5,
+   "same": 0
+  },
+  "H_matched_v3": {
+   "mean_pp": 0.89,
+   "ci90_pp": [
+    0.53,
+    1.28
+   ],
+   "E_better": 11,
+   "E_worse": 1,
+   "same": 0
+  }
+ },
+ "seconds": 303
+}

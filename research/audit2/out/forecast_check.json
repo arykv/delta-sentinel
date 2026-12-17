@@ -1,0 +1,152 @@
+{
+ "doc": "Tasks 3 + 4: recompute the TQE forecast-loss numbers and the training/holdout dates, read-only.\n* Holdout QLIKE (0.3962 / 0.6819 at 72 h; 0.3251 / 0.7160 at 168 h): the selection arithmetic of tqe.fit_models(),\n  re-executed here with tqe.py's own functions on data/btc_1h.json. tqe.fit_models() itself is NOT called (it writes\n  data/tqe_model.json). The full-sample refit is also recomputed and compared with the frozen data/tqe_model.json.\n* In-study QLIKE (0.235 vs 0.291): study_v3.forecast_check() arithmetic re-executed on the tqe_log records saved in\n  data/study_v3.json (crash window excluded, as study_v3.main did), against the cached MARK:BTCUSD series.\n* Dates of every training / holdout sample, target overlap, and the U1/U2 relation (PREREG_UNSEEN.md).\n    .venv/bin/python research/audit2/forecast_check.py      # writes research/audit2/out/forecast_check.json\n",
+ "cutoff_utc": "2026-09-17 00:00",
+ "holdout": {
+  "btc_1h": {
+   "bars": 10000,
+   "first_bar_open_utc": "2025-10-23 17:00",
+   "last_bar_open_utc": "2026-12-14 08:00"
+  },
+  "72": {
+   "horizon_h": 72,
+   "stride_h": 6,
+   "n_total": 1181,
+   "n_train": 944,
+   "n_holdout": 237,
+   "frozen_selection": {
+    "holdout_qlike": {
+     "ridge": 0.3962,
+     "ewma_72h": 0.6819
+    },
+    "n_train": 944,
+    "n_holdout": 237,
+    "picked": "ridge"
+   },
+   "recomputed_qlike_ridge": 0.3962468906893973,
+   "recomputed_qlike_ewma_72h": 0.6819139163796237,
+   "relative_reduction_pct": 41.89194835718746,
+   "relative_reduction_from_rounded_pct": 41.89763894999267,
+   "train_feature_time_utc": [
+    "2025-11-22 19:00",
+    "2026-07-16 13:00"
+   ],
+   "train_target_window_utc": [
+    "2025-11-22 19:00",
+    "2026-07-19 13:00"
+   ],
+   "holdout_feature_time_utc": [
+    "2026-07-16 19:00",
+    "2026-09-13 19:00"
+   ],
+   "holdout_target_window_utc": [
+    "2026-07-16 19:00",
+    "2026-09-16 19:00"
+   ],
+   "earliest_return_used_utc": "2025-10-23 19:00",
+   "train_targets_overlapping_holdout_targets": 11,
+   "gap_between_last_train_target_end_and_first_holdout_feature_h": -66.0,
+   "each_target_overlaps_next_n_samples": 11,
+   "holdout_calendar_weeks": 9,
+   "holdout_loss_diff_ewma_minus_ridge_mean": 0.2856670256902263,
+   "holdout_loss_diff_weekblock_bootstrap_95ci": [
+    -0.09817215831279108,
+    0.9711666485129657
+   ],
+   "refit_all_vs_frozen_tqe_model_max_abs_diff": 0.0
+  },
+  "168": {
+   "horizon_h": 168,
+   "stride_h": 6,
+   "n_total": 1165,
+   "n_train": 932,
+   "n_holdout": 233,
+   "frozen_selection": {
+    "holdout_qlike": {
+     "ridge": 0.3251,
+     "ewma_72h": 0.716
+    },
+    "n_train": 932,
+    "n_holdout": 233,
+    "picked": "ridge"
+   },
+   "recomputed_qlike_ridge": 0.32507385414434325,
+   "recomputed_qlike_ewma_72h": 0.7159678248242499,
+   "relative_reduction_pct": 54.59658341153253,
+   "relative_reduction_from_rounded_pct": 54.5949720670391,
+   "train_feature_time_utc": [
+    "2025-11-22 19:00",
+    "2026-07-13 13:00"
+   ],
+   "train_target_window_utc": [
+    "2025-11-22 19:00",
+    "2026-07-20 13:00"
+   ],
+   "holdout_feature_time_utc": [
+    "2026-07-13 19:00",
+    "2026-09-09 19:00"
+   ],
+   "holdout_target_window_utc": [
+    "2026-07-13 19:00",
+    "2026-09-16 19:00"
+   ],
+   "earliest_return_used_utc": "2025-10-23 19:00",
+   "train_targets_overlapping_holdout_targets": 27,
+   "gap_between_last_train_target_end_and_first_holdout_feature_h": -162.0,
+   "each_target_overlaps_next_n_samples": 27,
+   "holdout_calendar_weeks": 9,
+   "holdout_loss_diff_ewma_minus_ridge_mean": 0.3908939706799067,
+   "holdout_loss_diff_weekblock_bootstrap_95ci": [
+    -0.14047666948978324,
+    1.06891233949349
+   ],
+   "refit_all_vs_frozen_tqe_model_max_abs_diff": 0.0
+  }
+ },
+ "in_study": {
+  "n": 53,
+  "frozen_forecast_check": {
+   "n": 53,
+   "mean_forecast_vol": 0.402,
+   "mean_implied_vol": 0.346,
+   "mean_realised_vol": 0.424,
+   "qlike_forecast": 0.235,
+   "qlike_implied": 0.2909,
+   "share_iv_above_realised": 0.264
+  },
+  "assessed_logs_excl_crash": 54,
+  "with_forecast": 54,
+  "qlike_forecast": 0.23500286303966358,
+  "qlike_implied": 0.29093764775346426,
+  "relative_reduction_pct": 19.225694971315257,
+  "decision_times_utc": [
+   "2026-09-17 12:00",
+   "2026-12-12 12:00"
+  ],
+  "distinct_decision_days": 32,
+  "horizons_h": [
+   48,
+   72,
+   96,
+   120,
+   144,
+   168,
+   192
+  ],
+  "models_used": [
+   "ridge"
+  ],
+  "forecast_horizon_buckets": [
+   72,
+   168
+  ],
+  "pairs_with_overlapping_realised_windows": 163,
+  "pairs_total": 1378,
+  "calendar_weeks": 10,
+  "loss_diff_implied_minus_forecast_mean": 0.055934784713800645,
+  "loss_diff_weekblock_bootstrap_95ci": [
+   -0.06908812040572102,
+   0.2518042996603569
+  ],
+  "share_obs_forecast_better": 0.4528301886792453
+ }
+}

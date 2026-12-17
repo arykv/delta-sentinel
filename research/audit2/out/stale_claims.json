@@ -1,0 +1,345 @@
+[
+ {
+  "file": "README.md",
+  "line": 61,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.1",
+  "context": "- **The +9.1% we showed earlier is retracted.** It came from scoring each week on its own, w"
+ },
+ {
+  "file": "FINALS_PREP.md",
+  "line": 99,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "| Net, sum of 12 one-week runs | \u221235.10% | \u221232.47% | \u22129.05% | \u22127.91% | **+9.06%** |"
+ },
+ {
+  "file": "FINALS_PREP.md",
+  "line": 99,
+  "pattern": "weekly_sum_label",
+  "match": "sum of 12 one-week runs",
+  "context": "| Net, sum of 12 one-week runs | \u221235.10% | \u221232.47% | \u22129.05% | \u22127.91% | **+9.06%** |"
+ },
+ {
+  "file": "FINALS_PREP.md",
+  "line": 112,
+  "pattern": "weekly_sum_label",
+  "match": "no losing week",
+  "context": "**Never say:** \"no losing week\" without \"in one-week runs\", \"it predicts winners\", \"proven\", or \"guaranteed\"."
+ },
+ {
+  "file": "WHERE_WE_ARE.md",
+  "line": 22,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.1",
+  "context": "| 12-week result | \u221235.1% | \u22129.1% | \u22127.9% | **+9.1%** |"
+ },
+ {
+  "file": "WHERE_WE_ARE.md",
+  "line": 31,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.1",
+  "context": "- **The +9.1% needs a caveat.** The weekly test cuts trades off at each week's end, and two "
+ },
+ {
+  "file": "RESULTS.md",
+  "line": 22,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "| Net, sum of 12 one-week runs | \u221235.10% | \u221232.47% | \u22129.05% | \u22127.91% | +9.06% |"
+ },
+ {
+  "file": "RESULTS.md",
+  "line": 22,
+  "pattern": "weekly_sum_label",
+  "match": "sum of 12 one-week runs",
+  "context": "| Net, sum of 12 one-week runs | \u221235.10% | \u221232.47% | \u22129.05% | \u22127.91% | +9.06% |"
+ },
+ {
+  "file": "STUDY_V3.md",
+  "line": 10,
+  "pattern": "weekly_sum_label",
+  "match": "no losing week",
+  "context": "he crash) were cut off this way. See \"Trades run to settlement\" before quoting \"no losing week\"."
+ },
+ {
+  "file": "STUDY_V3.md",
+  "line": 17,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "1. The bots lost **-35.10%** over 12 weeks with no controls. v3 made **+9.06%**, with no losing week (worst 0.00%) and a worst drawdown of -1.06%, measured "
+ },
+ {
+  "file": "STUDY_V3.md",
+  "line": 17,
+  "pattern": "weekly_sum_label",
+  "match": "no losing week",
+  "context": " bots lost **-35.10%** over 12 weeks with no controls. v3 made **+9.06%**, with no losing week (worst 0.00%) and a worst drawdown of -1.06%, measured the study's way (one-wee"
+ },
+ {
+  "file": "STUDY_V3.md",
+  "line": 34,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "| **E \u00b7 Sentinel v3: rules + Trade Quality Engine** | +9.06% | +0.76% | 0.00% | -1.06% | -0.33% | -0.74% | 5/7/0 |"
+ },
+ {
+  "file": "STUDY_V3.md",
+  "line": 81,
+  "pattern": "v3_weekly_usd",
+  "match": "+$3,625",
+  "context": "| **E \u00b7 Sentinel v3: rules + Trade Quality Engine** | 9 | 6 | \u2212$635 | +$3,625 | \u2212$2,371 |"
+ },
+ {
+  "file": "STUDY_V3.md",
+  "line": 93,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "| 1.5% per fill (base) | -0.66% | +0.76% | 0.00% | +9.06% |"
+ },
+ {
+  "file": "STUDY_V3.md",
+  "line": 138,
+  "pattern": "H_called_exposure",
+  "match": "v3's exposure",
+  "context": " stops, T stops + drawdown lock, G drawdown lock only, D fixed 0.22, H fixed at v3's exposure, F volatility target, C v2, E v3."
+ },
+ {
+  "file": "STUDY_V3.md",
+  "line": 173,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": " 16 Dec ~01:00 | 91fea8b | v3 frozen, run once | 12 weeks + crash + fresh | net +9.06%; vs v2 +1.41 pp (-0.50 pp to +3.50 pp) |"
+ },
+ {
+  "file": "STUDY_V3.md",
+  "line": 175,
+  "pattern": "H_called_exposure",
+  "match": "v3's exposure",
+  "context": "elines added after v3's result: drawdown only, volatility target, fixed size at v3's exposure | 12 weeks | Tables 1\u20133: v3 ahead only of the fixed-size rows (both hindsight s"
+ },
+ {
+  "file": "web/index.html",
+  "line": 468,
+  "pattern": "weekly_sum_label",
+  "match": "sum_of_weeks_pct",
+  "context": "s (17 Sep \u2013 10 Dec 2026) the two option-selling bots lost <b class=\"neg\">${p2(A.sum_of_weeks_pct)}</b> with no controls (12 one-week runs on $40,000). Sentinel v3 made <b class"
+ },
+ {
+  "file": "web/index.html",
+  "line": 468,
+  "pattern": "weekly_sum_label",
+  "match": "12 one-week runs",
+  "context": "elling bots lost <b class=\"neg\">${p2(A.sum_of_weeks_pct)}</b> with no controls (12 one-week runs on $40,000). Sentinel v3 made <b class=\"pos\">${p2(E.sum_of_weeks_pct)}</b> the "
+ },
+ {
+  "file": "web/index.html",
+  "line": 468,
+  "pattern": "weekly_sum_label",
+  "match": "sum_of_weeks_pct",
+  "context": " controls (12 one-week runs on $40,000). Sentinel v3 made <b class=\"pos\">${p2(E.sum_of_weeks_pct)}</b> the same way, mostly by staying out: it approved ${appr} entries.`"
+ },
+ {
+  "file": "web/index.html",
+  "line": 475,
+  "pattern": "weekly_sum_label",
+  "match": "sum_of_weeks_pct",
+  "context": "qe\"?' style=\"background:#17212f\"':\"\"}><td>${QL[k]||esc(k)}</td><td class=\"n ${x.sum_of_weeks_pct>=0?\"pos\":\"neg\"}\">${p2(x.sum_of_weeks_pct)}</td><td class=\"n\">${p2(x.mean_week_p"
+ },
+ {
+  "file": "web/index.html",
+  "line": 475,
+  "pattern": "weekly_sum_label",
+  "match": "sum_of_weeks_pct",
+  "context": ">${QL[k]||esc(k)}</td><td class=\"n ${x.sum_of_weeks_pct>=0?\"pos\":\"neg\"}\">${p2(x.sum_of_weeks_pct)}</td><td class=\"n\">${p2(x.mean_week_pct)}</td><td class=\"n\">${p2(x.worst_week_"
+ },
+ {
+  "file": "CONTEXT_FOR_GPT.md",
+  "line": 145,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "| Net, sum of 12 one-week runs | \u221235.10% | \u221232.47% | \u22129.05% | \u22127.91% | +9.06% |"
+ },
+ {
+  "file": "CONTEXT_FOR_GPT.md",
+  "line": 145,
+  "pattern": "weekly_sum_label",
+  "match": "sum of 12 one-week runs",
+  "context": "| Net, sum of 12 one-week runs | \u221235.10% | \u221232.47% | \u22129.05% | \u22127.91% | +9.06% |"
+ },
+ {
+  "file": "briefing/DELTA_SENTINEL_MASTER_BRIEFING.md",
+  "line": 86,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "> | Net, sum of 12 one-week runs | \u221235.10% | \u221232.47% | \u22129.05% | \u22127.91% | +9.06% |"
+ },
+ {
+  "file": "briefing/DELTA_SENTINEL_MASTER_BRIEFING.md",
+  "line": 86,
+  "pattern": "weekly_sum_label",
+  "match": "sum of 12 one-week runs",
+  "context": "> | Net, sum of 12 one-week runs | \u221235.10% | \u221232.47% | \u22129.05% | \u22127.91% | +9.06% |"
+ },
+ {
+  "file": "briefing/DELTA_SENTINEL_MASTER_BRIEFING.html",
+  "line": 7,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "week runs</td><td>\u221235.10%</td><td>\u221232.47%</td><td>\u22129.05%</td><td>\u22127.91%</td><td>+9.06%</td></tr><tr><td>Worst week</td><td>\u221228.18%</td><td>\u221216.81%</td><td>\u22127.52%</td"
+ },
+ {
+  "file": "briefing/DELTA_SENTINEL_MASTER_BRIEFING.html",
+  "line": 7,
+  "pattern": "weekly_sum_label",
+  "match": "sum of 12 one-week runs",
+  "context": "22 BTC + stops</th><th>v2 rules</th><th>v3</th></tr></thead><tbody><tr><td>Net, sum of 12 one-week runs</td><td>\u221235.10%</td><td>\u221232.47%</td><td>\u22129.05%</td><td>\u22127.91%</td><td>+9.06%</t"
+ },
+ {
+  "file": "briefing/src/BRIEFING.template.md",
+  "line": 86,
+  "pattern": "weekly_sum_label",
+  "match": "sum of 12 one-week runs",
+  "context": "> | Net, sum of 12 one-week runs | {{V3_A_NET}} | {{V3_B_NET}} | {{V3_D_NET}} | {{V3_C_NET}} | {{V3_E_NET}} |"
+ },
+ {
+  "file": "briefing/fill.py",
+  "line": 208,
+  "pattern": "weekly_sum_label",
+  "match": "sum_of_weeks_pct",
+  "context": "        T[f\"V3_{tag}_NET\"] = p2(x[\"sum_of_weeks_pct\"]); T[f\"V3_{tag}_WORST\"] = p2(x[\"worst_week_pct\"])"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 80,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.1",
+  "context": "| Earlier headline \"+9.1%\" | **Retracted.** It came from a weekly cut-off that marked two open trades an"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 127,
+  "pattern": "H_called_exposure",
+  "match": "v3's average exposure",
+  "context": "| H | Fixed 0.05 BTC | 0.05 BTC + scaled stop. 0.05 = v3's average exposure (**hindsight**) | Baseline |"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 164,
+  "pattern": "v3_weekly_usd",
+  "match": "+$3,625",
+  "context": ".260 / 1.106 | 76.7% | 119 | $5,664 | 5.7% | 6.5% | $191 | $97.23 | $38,026 | **+$3,625** |"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 166,
+  "pattern": "H_called_exposure",
+  "match": "v3's average exposure",
+  "context": "| H_matched_v3 | Fixed 0.05 BTC (v3's average exposure) + scaled stops | $39,686.80 | \u2212$313.20 | \u22120.78% | \u22121.63% | \u22121.11 | \u22121.23 | \u22120."
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 209,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "| E v3 | **+3,624.51 (+9.06) \u2014 retracted basis** | **\u2212635.13 (9/6)** | 0 of 9 | 2,937.31 | \u22128.733 (**identi"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 209,
+  "pattern": "v3_weekly_usd",
+  "match": "+3,624",
+  "context": "| E v3 | **+3,624.51 (+9.06) \u2014 retracted basis** | **\u2212635.13 (9/6)** | 0 of 9 | 2,937.31 | \u22128.733"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 242,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.1",
+  "context": "### 3.1 Was +9.1% legitimate?"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 247,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "separate weeks, open positions marked at week end and dropped) | **+$3,624.51 = +9.06%**, \"no losing week\" | `study_v3_trades.json`; `study_v3_table.json` `weekly_pc"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 247,
+  "pattern": "v3_weekly_usd",
+  "match": "+$3,624",
+  "context": "y method: 12 separate weeks, open positions marked at week end and dropped) | **+$3,624.51 = +9.06%**, \"no losing week\" | `study_v3_trades.json`; `study_v3_table.json`"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 247,
+  "pattern": "weekly_sum_label",
+  "match": "no losing week",
+  "context": "eks, open positions marked at week end and dropped) | **+$3,624.51 = +9.06%**, \"no losing week\" | `study_v3_trades.json`; `study_v3_table.json` `weekly_pct` sum 9.0614 |"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 267,
+  "pattern": "v3_weekly_usd",
+  "match": "+3,624",
+  "context": "| **Total** | **+3,624.51** | **\u2212635.13** | **\u22124,259.64** |"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 330,
+  "pattern": "v3_weekly_usd",
+  "match": "+$3,625",
+  "context": "| 1 | Weekly cut drops open positions | High | Turned \u2212$635 / \u2212$1,784 into +$3,625 (\u00a73.2) |"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 349,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.1",
+  "context": "| \"v3 returned +9.1% / +9.06%\" | STUDY_V3.md l.17, 34; WHERE_WE_ARE.md l.22; FINALS_PREP.md l.99; R"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 349,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "| \"v3 returned +9.1% / +9.06%\" | STUDY_V3.md l.17, 34; WHERE_WE_ARE.md l.22; FINALS_PREP.md l.99; RESULTS.md"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 787,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "Dec ~01:00 | **v3 frozen, run once** | `study_v3.py` \u2192 `study_v3.json` | Weekly +9.06%; vs v2 +1.41 pp/wk (\u22120.50, +3.50) | Run R; headline **X** |"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 791,
+  "pattern": "v3_weekly_usd",
+  "match": "+$3,624",
+  "context": "ery admitted trade to settlement | `study_v3_trades.py` | v3 \u2212$635.13 vs weekly +$3,624.51 | R |"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 865,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "| Sensitivity (weekly) | v3 net +9.06 / +8.75 / +8.45 / +8.78% at base / cost \u00d72 / cost \u00d73 / fills 2 h late (weekly b"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 1052,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.1",
+  "context": "| 4 | Stale +9.1% claim in six documents and the briefing PDF | 8 | \u00a73.6 | Yes | 45\u201360 min | Put"
+ },
+ {
+  "file": "SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md",
+  "line": 1184,
+  "pattern": "v3_weekly_pct",
+  "match": "+9.06",
+  "context": "- The same frozen v3 run is +9.06% or \u22124.46% depending only on whether open trades are cut at week end."
+ }
+]

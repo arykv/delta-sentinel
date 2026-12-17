@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+data/ledger.sqlite*
+data/live_cache.json
+.DS_Store
+data/*.log
+.vercel
+briefing.zip
+.impeccable/

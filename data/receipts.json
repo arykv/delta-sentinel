@@ -1,0 +1,1012 @@
+{
+ "crash": {
+  "pnl": -0.14794925000000003,
+  "receipts": [
+   {
+    "t": 1796126400,
+    "bot": "Straddle 3d",
+    "requested": 1.0,
+    "allowed": 0.6,
+    "budget": 3000.0,
+    "health": 97.9,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 1917.8339897401747,
+     "pnl_by_scenario": [
+      -106.00573929997609,
+      -1917.8339897401747
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 3545.0265087682274,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -1394.7918693838155,
+      -3545.0265087682274
+     ],
+     "excess": 545.0265087682274
+    },
+    "unit_pnl_by_scenario": [
+     -1288.7861300838395,
+     -1627.1925190280526
+    ],
+    "approved": {
+     "size": 0.6,
+     "loss": 2894.1495011570064,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -879.2774173502797,
+      -2894.1495011570064
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.7,
+     "loss": 3056.8687530598118,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -1008.1560303586637,
+      -3056.8687530598118
+     ],
+     "fits": false,
+     "excess": 56.86875305981175
+    },
+    "reproduces_engine": true
+   }
+  ]
+ },
+ "2026-09-17": {
+  "pnl": -0.08292749999999993,
+  "receipts": [
+   {
+    "t": 1789646400,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.0,
+    "budget": 3000.0,
+    "health": 97.1,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2695.442432435363,
+     "pnl_by_scenario": [
+      -2575.4679591762288,
+      -2695.442432435363
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 5751.483552976371,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3254.251647043322,
+      -5751.483552976371
+     ],
+     "excess": 2751.4835529763714
+    },
+    "unit_pnl_by_scenario": [
+     -678.7836878670932,
+     -3056.0411205410082
+    ],
+    "next_step": {
+     "size": 0.1,
+     "loss": 3001.046544489464,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2643.346327962938,
+      -3001.046544489464
+     ],
+     "fits": false,
+     "excess": 1.0465444894639404
+    },
+    "reproduces_engine": true
+   },
+   {
+    "t": 1789732800,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.0,
+    "budget": 3000.0,
+    "health": 84.1,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 3800.8602047002896,
+     "pnl_by_scenario": [
+      -633.3170220078882,
+      -3800.8602047002896
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 7369.732283915371,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -53.76104693976413,
+      -7369.732283915371
+     ],
+     "excess": 4369.732283915371
+    },
+    "unit_pnl_by_scenario": [
+     579.5559750681241,
+     -3568.872079215082
+    ],
+    "next_step": {
+     "size": 0.1,
+     "loss": 4157.747412621798,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -575.3614245010758,
+      -4157.747412621798
+     ],
+     "fits": false,
+     "excess": 1157.7474126217976
+    },
+    "reproduces_engine": true
+   }
+  ]
+ },
+ "2026-09-24": {
+  "pnl": 0.0603307500000001,
+  "receipts": [
+   {
+    "t": 1790251200,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.1,
+    "budget": 3000.0,
+    "health": 85.6,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2710.7372749915303,
+     "pnl_by_scenario": [
+      -2568.5130012985464,
+      -2710.7372749915303
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 4838.110605669943,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -4838.110605669943,
+      -4167.519592527064
+     ],
+     "excess": 1838.1106056699427
+    },
+    "unit_pnl_by_scenario": [
+     -2269.5976043713963,
+     -1456.7823175355334
+    ],
+    "approved": {
+     "size": 0.1,
+     "loss": 2856.415506745084,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2795.472761735686,
+      -2856.415506745084
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.2,
+     "loss": 3022.432522172826,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3022.432522172826,
+      -3002.093738498637
+     ],
+     "fits": false,
+     "excess": 22.432522172825884
+    },
+    "reproduces_engine": true
+   },
+   {
+    "t": 1790424000,
+    "bot": "Straddle 3d",
+    "requested": 1.0,
+    "allowed": 0.8,
+    "budget": 3000.0,
+    "health": 74.1,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 199.665836145571,
+     "pnl_by_scenario": [
+      -199.665836145571,
+      -173.04964198949375
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 3644.920966828303,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3644.920966828303,
+      -3484.2866134378114
+     ],
+     "excess": 644.9209668283029
+    },
+    "unit_pnl_by_scenario": [
+     -3445.2551306827318,
+     -3311.2369714483175
+    ],
+    "approved": {
+     "size": 0.8,
+     "loss": 2955.8699406917567,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2955.8699406917567,
+      -2822.0392191481483
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.9,
+     "loss": 3300.39545376003,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3300.39545376003,
+      -3153.16291629298
+     ],
+     "fits": false,
+     "excess": 300.3954537600298
+    },
+    "reproduces_engine": true
+   }
+  ]
+ },
+ "2026-10-01": {
+  "pnl": -0.01129099999999994,
+  "receipts": [
+   {
+    "t": 1790856000,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.1,
+    "budget": 3000.0,
+    "health": 87.9,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2773.2835272991433,
+     "pnl_by_scenario": [
+      -2603.4445267134533,
+      -2773.2835272991433
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 4531.386223880354,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -4044.6323435752965,
+      -4531.386223880354
+     ],
+     "excess": 1531.386223880354
+    },
+    "unit_pnl_by_scenario": [
+     -1441.1878168618432,
+     -1758.1026965812107
+    ],
+    "approved": {
+     "size": 0.1,
+     "loss": 2949.093796957264,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2747.5633083996377,
+      -2949.093796957264
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.2,
+     "loss": 3124.9040666153855,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2891.682090085822,
+      -3124.9040666153855
+     ],
+     "fits": false,
+     "excess": 124.90406661538555
+    },
+    "reproduces_engine": true
+   },
+   {
+    "t": 1791028800,
+    "bot": "Straddle 3d",
+    "requested": 1.0,
+    "allowed": 0.8,
+    "budget": 3000.0,
+    "health": 99.3,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 193.40434890472505,
+     "pnl_by_scenario": [
+      -103.23498858478501,
+      -193.40434890472505
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 3561.152320847465,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3399.5254264474534,
+      -3561.152320847465
+     ],
+     "excess": 561.152320847465
+    },
+    "unit_pnl_by_scenario": [
+     -3296.290437862668,
+     -3367.74797194274
+    ],
+    "approved": {
+     "size": 0.8,
+     "loss": 2887.602726458917,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2740.26733887492,
+      -2887.602726458917
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.9,
+     "loss": 3224.377523653191,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3069.896382661186,
+      -3224.377523653191
+     ],
+     "fits": false,
+     "excess": 224.37752365319102
+    },
+    "reproduces_engine": true
+   },
+   {
+    "t": 1791201600,
+    "bot": "Straddle 3d",
+    "requested": 1.0,
+    "allowed": 0.9,
+    "budget": 3000.0,
+    "health": 82.2,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 259.79884331759996,
+     "pnl_by_scenario": [
+      -32.274263118424,
+      -259.79884331759996
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 3068.031599344287,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2876.50506686782,
+      -3068.031599344287
+     ],
+     "excess": 68.03159934428686
+    },
+    "unit_pnl_by_scenario": [
+     -2844.230803749396,
+     -2808.2327560266867
+    ],
+    "approved": {
+     "size": 0.9,
+     "loss": 2787.208323741618,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2592.0819864928803,
+      -2787.208323741618
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 1.0,
+     "loss": 3068.031599344287,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2876.50506686782,
+      -3068.031599344287
+     ],
+     "fits": false,
+     "excess": 68.03159934428686
+    },
+    "reproduces_engine": true
+   }
+  ]
+ },
+ "2026-10-08": {
+  "pnl": 0.033001999999999976,
+  "receipts": [
+   {
+    "t": 1791460800,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.1,
+    "budget": 3000.0,
+    "health": 80.3,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2664.3975927696456,
+     "pnl_by_scenario": [
+      -2509.808570891887,
+      -2664.3975927696456
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 4390.593263674513,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3924.342448864728,
+      -4390.593263674513
+     ],
+     "excess": 1390.5932636745129
+    },
+    "unit_pnl_by_scenario": [
+     -1414.5338779728409,
+     -1726.1956709048673
+    ],
+    "approved": {
+     "size": 0.1,
+     "loss": 2837.0171598601323,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2651.261958689171,
+      -2837.0171598601323
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.2,
+     "loss": 3009.636726950619,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2792.715346486455,
+      -3009.636726950619
+     ],
+     "fits": false,
+     "excess": 9.63672695061905
+    },
+    "reproduces_engine": true
+   }
+  ]
+ },
+ "2026-10-15": {
+  "pnl": 0.03213025000000003,
+  "receipts": [
+   {
+    "t": 1792065600,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.2,
+    "budget": 3000.0,
+    "health": 75.8,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2568.2656289134375,
+     "pnl_by_scenario": [
+      -2568.2656289134375,
+      -2495.7279410857764
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 4132.102290608558,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -4132.102290608558,
+      -4081.17112754148
+     ],
+     "excess": 1132.1022906085582
+    },
+    "unit_pnl_by_scenario": [
+     -1563.8366616951207,
+     -1585.4431864557037
+    ],
+    "approved": {
+     "size": 0.2,
+     "loss": 2881.0329612524615,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2881.0329612524615,
+      -2812.8165783769173
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.3,
+     "loss": 3037.4166274219738,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3037.4166274219738,
+      -2971.3608970224873
+     ],
+     "fits": false,
+     "excess": 37.41662742197377
+    },
+    "reproduces_engine": true
+   }
+  ]
+ },
+ "2026-10-22": {
+  "pnl": 0.06255224999999998,
+  "receipts": [
+   {
+    "t": 1792670400,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.0,
+    "budget": 3000.0,
+    "health": 81.3,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2813.5774158679646,
+     "pnl_by_scenario": [
+      -2813.5774158679646,
+      -2657.7994145772564
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 4928.74846075907,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -4928.74846075907,
+      -4198.289900122339
+     ],
+     "excess": 1928.7484607590704
+    },
+    "unit_pnl_by_scenario": [
+     -2115.1710448911053,
+     -1540.4904855450823
+    ],
+    "next_step": {
+     "size": 0.1,
+     "loss": 3025.094520357075,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3025.094520357075,
+      -2811.8484631317647
+     ],
+     "fits": false,
+     "excess": 25.094520357074998
+    },
+    "reproduces_engine": true
+   },
+   {
+    "t": 1792756800,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.0,
+    "budget": 3000.0,
+    "health": 79.8,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 3195.5722449710606,
+     "pnl_by_scenario": [
+      -3195.5722449710606,
+      -2997.096118996486
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 5336.498997314219,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -5336.498997314219,
+      -4478.550267322858
+     ],
+     "excess": 2336.498997314219
+    },
+    "unit_pnl_by_scenario": [
+     -2140.9267523431586,
+     -1481.454148326372
+    ],
+    "next_step": {
+     "size": 0.1,
+     "loss": 3409.6649202053763,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3409.6649202053763,
+      -3145.241533829123
+     ],
+     "fits": false,
+     "excess": 409.66492020537635
+    },
+    "reproduces_engine": true
+   },
+   {
+    "t": 1792843200,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.0,
+    "budget": 3000.0,
+    "health": 94.1,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2955.1795819399294,
+     "pnl_by_scenario": [
+      -2955.1795819399294,
+      -2895.6666915567503
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 5145.818888696836,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -5145.818888696836,
+      -4148.8514446400795
+     ],
+     "excess": 2145.8188886968364
+    },
+    "unit_pnl_by_scenario": [
+     -2190.6393067569074,
+     -1253.1847530833293
+    ],
+    "next_step": {
+     "size": 0.1,
+     "loss": 3174.24351261562,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3174.24351261562,
+      -3020.985166865083
+     ],
+     "fits": false,
+     "excess": 174.24351261562015
+    },
+    "reproduces_engine": true
+   },
+   {
+    "t": 1792929600,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.0,
+    "budget": 3000.0,
+    "health": 78.5,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 3014.2334249794585,
+     "pnl_by_scenario": [
+      -3014.2334249794585,
+      -2909.2258756260767
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 4747.18076810246,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -4747.18076810246,
+      -4259.398501638159
+     ],
+     "excess": 1747.1807681024602
+    },
+    "unit_pnl_by_scenario": [
+     -1732.9473431230015,
+     -1350.1726260120822
+    ],
+    "next_step": {
+     "size": 0.1,
+     "loss": 3187.5281592917586,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3187.5281592917586,
+      -3044.243138227285
+     ],
+     "fits": false,
+     "excess": 187.52815929175858
+    },
+    "reproduces_engine": true
+   },
+   {
+    "t": 1793016000,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.2,
+    "budget": 3000.0,
+    "health": 92.3,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2553.4862485431886,
+     "pnl_by_scenario": [
+      -2553.4862485431886,
+      -2553.3840157266395
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 4302.3010495954395,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -4302.3010495954395,
+      -3778.414239144268
+     ],
+     "excess": 1302.3010495954395
+    },
+    "unit_pnl_by_scenario": [
+     -1748.8148010522511,
+     -1225.0302234176283
+    ],
+    "approved": {
+     "size": 0.2,
+     "loss": 2903.249208753639,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2903.249208753639,
+      -2798.390060410165
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.3,
+     "loss": 3078.130688858864,
+     "binding": "BTC -5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3078.130688858864,
+      -2920.893082751928
+     ],
+     "fits": false,
+     "excess": 78.13068885886378
+    },
+    "reproduces_engine": true
+   }
+  ]
+ },
+ "2026-10-29": {
+  "pnl": 0.0,
+  "receipts": []
+ },
+ "2026-11-05": {
+  "pnl": -0.07027824999999999,
+  "receipts": [
+   {
+    "t": 1793880000,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.2,
+    "budget": 3000.0,
+    "health": 96.1,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2574.1562034071467,
+     "pnl_by_scenario": [
+      -2559.0635223139943,
+      -2574.1562034071467
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 4342.100679425477,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -4011.9084684477602,
+      -4342.100679425477
+     ],
+     "excess": 1342.1006794254772
+    },
+    "unit_pnl_by_scenario": [
+     -1452.844946133766,
+     -1767.9444760183305
+    ],
+    "approved": {
+     "size": 0.2,
+     "loss": 2927.745098610813,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2849.6325115407476,
+      -2927.745098610813
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.3,
+     "loss": 3104.5395462126457,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2994.917006154124,
+      -3104.5395462126457
+     ],
+     "fits": false,
+     "excess": 104.53954621264575
+    },
+    "reproduces_engine": true
+   }
+  ]
+ },
+ "2026-11-12": {
+  "pnl": -0.1280715,
+  "receipts": [
+   {
+    "t": 1794484800,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.5,
+    "budget": 3000.0,
+    "health": 74.7,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2238.361016731901,
+     "pnl_by_scenario": [
+      -2238.361016731901,
+      -2164.275064984453
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 3684.994528128722,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -3501.593851306424,
+      -3684.994528128722
+     ],
+     "excess": 684.9945281287219
+    },
+    "unit_pnl_by_scenario": [
+     -1263.2328345745227,
+     -1520.719463144269
+    ],
+    "approved": {
+     "size": 0.5,
+     "loss": 2924.6347965565874,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2869.9774340191625,
+      -2924.6347965565874
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.6,
+     "loss": 3076.7067428710143,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -2996.300717476615,
+      -3076.7067428710143
+     ],
+     "fits": false,
+     "excess": 76.70674287101428
+    },
+    "reproduces_engine": true
+   }
+  ]
+ },
+ "2026-11-19": {
+  "pnl": 0.0,
+  "receipts": []
+ },
+ "2026-11-26": {
+  "pnl": 0.004042000000000101,
+  "receipts": [
+   {
+    "t": 1795780800,
+    "bot": "Strangle 7d",
+    "requested": 1.0,
+    "allowed": 0.2,
+    "budget": 3000.0,
+    "health": 73.1,
+    "reserved_legs": 2,
+    "scenarios": [
+     "BTC -5%, IV +10 pts",
+     "BTC +5%, IV +10 pts"
+    ],
+    "current": {
+     "loss": 2664.595753619505,
+     "pnl_by_scenario": [
+      -799.9561393764561,
+      -2664.595753619505
+     ]
+    },
+    "full": {
+     "size": 1.0,
+     "loss": 3952.8825335733313,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -1847.007860255023,
+      -3952.8825335733313
+     ],
+     "excess": 952.8825335733313
+    },
+    "unit_pnl_by_scenario": [
+     -1047.0517208785668,
+     -1288.2867799538262
+    ],
+    "approved": {
+     "size": 0.2,
+     "loss": 2922.2531096102703,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -1009.3664835521695,
+      -2922.2531096102703
+     ],
+     "fits": true
+    },
+    "next_step": {
+     "size": 0.3,
+     "loss": 3051.081787605653,
+     "binding": "BTC +5%, IV +10 pts",
+     "pnl_by_scenario": [
+      -1114.0716556400262,
+      -3051.081787605653
+     ],
+     "fits": false,
+     "excess": 51.08178760565306
+    },
+    "reproduces_engine": true
+   }
+  ]
+ },
+ "2026-12-03": {
+  "pnl": 0.0,
+  "receipts": []
+ }
+}

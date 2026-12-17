@@ -1,0 +1,157 @@
+frozen v1 policies identical: True
+crash 28 Nov-9 Dec A -30.64% B -10.60% C -8.73% D -10.25% E -8.73% | TQE 2 approve 0 skip
+17 Sep A -28.18% B -16.81% C -8.40% D -7.52% E +0.00% | TQE 0 approve 4 skip
+24 Sep A +8.39% B +8.39% C +5.12% D +1.85% E +1.25% | TQE 1 approve 11 skip
+01 Oct A +0.63% B +0.63% C +0.25% D +0.14% E +0.54% | TQE 1 approve 9 skip
+08 Oct A +8.87% B +8.87% C +3.02% D +1.95% E +3.02% | TQE 2 approve 0 skip
+15 Oct A +6.84% B +6.84% C +3.11% D +1.50% E +0.00% | TQE 0 approve 2 skip
+22 Oct A +8.61% B +8.61% C +4.53% D +1.89% E +1.97% | TQE 3 approve 6 skip
+29 Oct A +2.56% B -2.36% C +0.00% D +0.56% E +0.00% | TQE 0 approve 0 skip
+05 Nov A -7.44% B -10.70% C -6.42% D -1.64% E +0.00% | TQE 0 approve 2 skip
+12 Nov A -22.42% B -11.89% C -9.51% D -4.93% E +0.00% | TQE 0 approve 6 skip
+19 Nov A -15.20% B -12.60% C +0.00% D -3.34% E +0.00% | TQE 0 approve 0 skip
+26 Nov A +1.39% B +1.39% C +0.40% D +0.31% E +2.27% | TQE 2 approve 2 skip
+03 Dec A +0.84% B -12.86% C +0.00% D +0.18% E +0.00% | TQE 0 approve 0 skip
+FRESH 10 Dec 12:00 - 13 Dec 20:00 A +8.24% B +8.24% C +8.24% D +1.81% E +7.33% | TQE 2 approve 1 skip
+mutation test running
+{
+ "twelve_weeks_retrospective": {
+  "A_unmanaged": {
+   "mean_week_pct": -2.93,
+   "sum_of_weeks_pct": -35.1,
+   "worst_week_pct": -28.18,
+   "best_week_pct": 8.87,
+   "weeks_positive": 8,
+   "worst_mdd_pct": -40.32,
+   "worst_24h_pct": -30.7,
+   "es10_daily_pct": -14.42
+  },
+  "B_stops": {
+   "mean_week_pct": -2.71,
+   "sum_of_weeks_pct": -32.47,
+   "worst_week_pct": -16.81,
+   "best_week_pct": 8.87,
+   "weeks_positive": 6,
+   "worst_mdd_pct": -18.4,
+   "worst_24h_pct": -18.4,
+   "es10_daily_pct": -8.93
+  },
+  "C_v2": {
+   "mean_week_pct": -0.66,
+   "sum_of_weeks_pct": -7.91,
+   "worst_week_pct": -9.51,
+   "best_week_pct": 5.12,
+   "weeks_positive": 6,
+   "worst_mdd_pct": -10.03,
+   "worst_24h_pct": -9.29,
+   "es10_daily_pct": -3.8
+  },
+  "D_fixed_0.22": {
+   "mean_week_pct": -0.75,
+   "sum_of_weeks_pct": -9.05,
+   "worst_week_pct": -7.52,
+   "best_week_pct": 1.95,
+   "weeks_positive": 8,
+   "worst_mdd_pct": -9.0,
+   "worst_24h_pct": -6.96,
+   "es10_daily_pct": -3.05
+  },
+  "E_v3_tqe": {
+   "mean_week_pct": 0.76,
+   "sum_of_weeks_pct": 9.06,
+   "worst_week_pct": 0.0,
+   "best_week_pct": 3.02,
+   "weeks_positive": 5,
+   "worst_mdd_pct": -1.06,
+   "worst_24h_pct": -0.74,
+   "es10_daily_pct": -0.05
+  }
+ },
+ "E_vs_C_v2": {
+  "mean_pp": 1.41,
+  "ci90_pp": [
+   -0.5,
+   3.5
+  ],
+  "better": 5,
+  "worse": 3,
+  "same": 4
+ },
+ "E_vs_D": {
+  "mean_pp": 1.51,
+  "ci90_pp": [
+   0.4,
+   2.74
+  ],
+  "better": 8,
+  "worse": 4,
+  "same": 0
+ },
+ "E_vs_B": {
+  "mean_pp": 3.46,
+  "ci90_pp": [
+   -0.64,
+   7.5
+  ],
+  "better": 7,
+  "worse": 5,
+  "same": 0
+ },
+ "crash": {
+  "A_unmanaged": {
+   "pnl": -0.3064095,
+   "mdd": -0.5992413240522809,
+   "worst24h": -0.4156956764403382,
+   "final": 27743.62,
+   "locked_hours": 0
+  },
+  "B_stops": {
+   "pnl": -0.10603300000000004,
+   "mdd": -0.1390819231347049,
+   "worst24h": -0.1390819231347049,
+   "final": 35758.68,
+   "locked_hours": 0
+  },
+  "C_v2": {
+   "pnl": -0.08732649999999997,
+   "mdd": -0.11639832065303413,
+   "worst24h": -0.11639832065303413,
+   "final": 36506.94,
+   "locked_hours": 135
+  },
+  "D_fixed_0.22": {
+   "pnl": -0.10247775000000003,
+   "mdd": -0.11487212617640852,
+   "worst24h": -0.0679387403530336,
+   "final": 35900.89,
+   "locked_hours": 0
+  },
+  "E_v3_tqe": {
+   "pnl": -0.08732649999999997,
+   "mdd": -0.11639832065303413,
+   "worst24h": -0.11639832065303413,
+   "final": 36506.94,
+   "locked_hours": 135
+  }
+ },
+ "tqe_decisions": {
+  "assessed": 54,
+  "approve": 11,
+  "skip_price": 43,
+  "skip_unreliable": 0
+ },
+ "forecast_check": {
+  "n": 53,
+  "mean_forecast_vol": 0.402,
+  "mean_implied_vol": 0.346,
+  "mean_realised_vol": 0.424,
+  "qlike_forecast": 0.235,
+  "qlike_implied": 0.2909,
+  "share_iv_above_realised": 0.264
+ },
+ "mutation_test_E": {
+  "cases": 18,
+  "past_identical": 18
+ }
+}
+fresh {"A_unmanaged": 8.24, "B_stops": 8.24, "C_v2": 8.24, "D_fixed_0.22": 1.81, "E_v3_tqe": 7.33}

@@ -1,0 +1,38 @@
+{
+ "E_minus_H_0.05 (method check)": {
+  "total_usd": -1470.5,
+  "daily_t": -0.32,
+  "ci95_usd": [
+   -11429,
+   4794
+  ],
+  "n_days": 84
+ },
+ "E_minus_fixed_0.225_btc_matched": {
+  "total_usd": -215.53,
+  "daily_t": -0.05,
+  "ci95_usd": [
+   -9668,
+   7432
+  ],
+  "n_days": 84
+ },
+ "E_minus_fixed_0.175_stress_matched": {
+  "total_usd": -564.01,
+  "daily_t": -0.13,
+  "ci95_usd": [
+   -9935,
+   6398
+  ],
+  "n_days": 84
+ },
+ "E_minus_fixed_0.219_notional_matched": {
+  "total_usd": -257.35,
+  "daily_t": -0.06,
+  "ci95_usd": [
+   -9666,
+   7301
+  ],
+  "n_days": 84
+ }
+}

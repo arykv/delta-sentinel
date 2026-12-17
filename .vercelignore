@@ -1,0 +1,13 @@
+.venv
+__pycache__
+*.log
+data/ledger.sqlite*
+data/live_cache.json
+research/cache
+research/unseen
+research/forecast
+research/stress
+research/v5
+research/audit/out/*.log
+briefing.zip
+tests

@@ -1,0 +1,82 @@
+# Delta Sentinel: one risk supervisor for all of a trader's bots
+
+Team Claudus (Masters' Union) · Techfest IIT Bombay 2026 × Delta Exchange, Algo Trading Innovation Challenge.
+
+**Live demo:** https://sentinel-flax-psi.vercel.app (paper mode) · **Local:** `.venv/bin/python server.py` →
+http://localhost:8800 (paper mode, plus Delta testnet orders with your own key, sent only after a click).
+
+## The problem
+A trader on AlgoHub often runs several bots. Each one may size itself sensibly, but nothing checks the bots against
+each other. Two option sellers can be exposed to the same BTC move, so together they break a loss limit that neither
+breaks alone. Stops and margin act one position at a time, or only at the exchange's limit.
+
+## The journey (Portfolio tab, the first screen)
+1. **Pick a book** (live Delta India quotes, or one of three real hours from our replay) and **set a risk budget**:
+   the most you accept losing in the stress test (default: BTC ±5% with implied vol +10 points).
+2. **A bot asks to trade.** Sentinel prices the order alone and on top of every other bot's positions, then answers
+   **APPROVE, REDUCE or BLOCK** in plain words. REDUCE gives the largest size that fits, in whole 0.001 BTC contracts.
+   *Example, live quotes at 07:55 IST on 17 Dec, $1,500 budget:* the book alone loses $875 and the order alone
+   $1,082, so each fits; together they lose $1,957, so the order is cut to about 0.58 BTC.
+3. **AI check, in the same decision:** the frozen volatility model asks whether the option premium pays for the
+   volatility it forecasts. If not, it turns the rules' answer into BLOCK. Move the implied-vol slider down and the
+   model flips to SKIP live; a switch shows the rules-only answer beside it.
+4. **Alternatives:** a smaller size, skipping, or making room by trimming other positions, each with stress after,
+   budget left and estimated cost.
+5. **Move the market.** Sliders for BTC, implied vol and time reprice every position. Over budget, Sentinel proposes
+   **reduce-only** fixes: an optimiser that closes the fewest contracts, then the cheapest way, plus simple cuts for
+   comparison. It flags positions whose cut would *raise* stress, such as hedges. **Apply (paper)** writes a receipt.
+
+A strip under the header shows the real connection state (testnet login, last sync, quote age, environment). The
+**Order gate** tab sends testnet orders: place, resize, hedge, cancel. Other tabs hold the replay and the evidence.
+
+## The AI (no language model; all of it runs in this repo)
+- **Volatility forecast** (`tqe.py`, frozen 16 Dec): ridge regression on 5 realised-vol features from Delta's hourly
+  BTC marks. It drives 10,000 block-bootstrap paths; enter only if expected P&L after costs and stops is above 0.
+- **Market health** (`health.py`): a Bayesian change-point detector plus anomaly scores, which can lock new entries.
+- **Supervisor** (`supervisor.py`): Black-Scholes repricing of every leg at its own implied vol, and a linear
+  programme for the reduce-only fixes.
+
+## What is real, simulated or hypothetical
+| Part | Status |
+|---|---|
+| Market data | **Live** from Delta India's public API: option quotes recorded every 5 min; read directly when the recording is over 15 min old (always, on the hosted copy). |
+| Delta testnet | **Login verified 17 Dec:** signed read-only requests (position, orders, demo wallet) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop. Place / resize / hedge / cancel are tested against a signature-checking mock; a real testnet order needs the trader's click. Production hosts are refused in code. |
+| Hosted copy | Paper only: Delta accepts a trading key only from whitelisted Indian IPs, and Vercel's IPs change. |
+| Portfolio supervisor | **New on 17 Dec, paper only.** Unit-tested; historical books reproduce the audit's logged stress to the cent; **no historical performance validation**. |
+| 12-week results | Historical simulation on Delta's recorded hourly option marks, 1.5% cost per fill. |
+| Retention and business figures | Hypothetical inputs in the calculator. |
+
+## Evidence (one $40,000 account, two option bots, 17 Sep – 10 Dec 2026, same end time for every policy)
+| Policy | Return | Worst drawdown | Delta fees |
+|---|---|---|---|
+| Original bots, no control | **−47.07%** | −62.7% | $702 |
+| Sentinel v2 (rules) | −24.02% | −28.7% | $328 |
+| **Sentinel v3 (rules + model)** | **−4.46%** | −11.2% | $97 |
+| Fixed 0.05 BTC + stops (chosen in hindsight) | −0.78% | −1.6% | $34 |
+
+- **v3 protected the account by trading less, not by picking trades:** exposure-matched fixed sizes did as well.
+- **Our earlier +9.1% is retracted:** it summed 12 one-week runs, which cut off two losing trades.
+- **v3 checked risk only at entry** and then spent 119 hours over its budget; the supervisor closes that gap.
+- **Forecast:** QLIKE 0.396 vs EWMA 0.682 on held-out data: smaller forecast errors, not trading gains.
+
+## The case for Delta
+With Sentinel the same trader keeps $17,043 more and has no margin call, but sends 85% less option volume and $605 less
+in fees. The calculator shows protected traders must stay active about 7.2× as long (v3) to pay that back. We have not
+measured retention, so we propose a 90-day opt-in pilot: shadow mode first, then recommendations to a random half,
+measuring retention, margin calls and net fees per trader against the control group.
+
+## Run and test
+```
+python3 -m venv .venv && .venv/bin/pip install numpy scipy requests
+.venv/bin/python server.py                      # http://localhost:8800
+.venv/bin/python -m unittest discover -s tests  # 119 tests
+```
+**Testnet key:** create it yourself on Delta India's Demo account (Read + Trading, your own IP whitelisted). Either
+export `DELTA_TESTNET_API_KEY` and `DELTA_TESTNET_API_SECRET` before starting the server, or put those two
+`NAME=value` lines in `~/.sentinel/testnet.env` with `chmod 600`. The key is never shown, logged or returned, and the
+hosted copy never reads that file.
+
+Files: `supervisor.py` (portfolio supervisor) · `gate.py`, `delta_testnet.py` (order gate, signed testnet client) ·
+`tqe.py`, `health.py` (model, market health) · `server.py`, `web/index.html` (API, dashboard) · `research/` (audits).
+Team-internal prep notes (scorecards, Q&A prep, briefings) are not in the public repository; a few audit files
+refer to them by name.

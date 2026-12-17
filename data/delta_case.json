@@ -1,0 +1,188 @@
+{
+ "generated_utc": 1797435139.541163,
+ "account_usd": 40000.0,
+ "window": "17 Sep - 10 Dec 2026 (12 weeks), BTC options",
+ "accounting": "continuous: one account, positions held across weeks to settlement, stop or margin call",
+ "fee_rates": {
+  "taker_commission_rate": 0.0001,
+  "premium_commission_rate": 0.035,
+  "source": "Delta India public API /v2/products/C-BTC-46400-171226",
+  "fetched_utc": 1797435139.5180779
+ },
+ "policies": [
+  {
+   "key": "A_unmanaged",
+   "label": "Original bots, no protection",
+   "trades": 46,
+   "exits": {
+    "settled": 45,
+    "margin_call": 1
+   },
+   "final_equity": 23095.88,
+   "pnl": -16904.12,
+   "return_pct": -42.26,
+   "max_drawdown_pct": -62.71,
+   "worst_day_pct": -27.91,
+   "longest_underwater_h": 975,
+   "option_contracts": 94000,
+   "option_notional_usd": 7034780,
+   "premium_usd": 75396.33,
+   "delta_fees_usd": 702.01,
+   "delta_fees_entry_usd": 691.89,
+   "delta_fees_exit_est_usd": 10.12,
+   "margin_calls": 1,
+   "stops": 0
+  },
+  {
+   "key": "B_stops",
+   "label": "Plain trailing stops",
+   "trades": 34,
+   "exits": {
+    "stop": 11,
+    "settled": 23
+   },
+   "final_equity": 33079.62,
+   "pnl": -6920.38,
+   "return_pct": -17.3,
+   "max_drawdown_pct": -30.35,
+   "worst_day_pct": -18.36,
+   "longest_underwater_h": 999,
+   "option_contracts": 90000,
+   "option_notional_usd": 6831594,
+   "premium_usd": 49826.09,
+   "delta_fees_usd": 681.69,
+   "delta_fees_entry_usd": 528.16,
+   "delta_fees_exit_est_usd": 153.52,
+   "margin_calls": 0,
+   "stops": 11
+  },
+  {
+   "key": "D_fixed_0.22",
+   "label": "Fixed small size (0.22 BTC)",
+   "trades": 43,
+   "exits": {
+    "settled": 38,
+    "stop": 5
+   },
+   "final_equity": 33296.16,
+   "pnl": -6703.84,
+   "return_pct": -16.76,
+   "max_drawdown_pct": -18.46,
+   "worst_day_pct": -5.64,
+   "longest_underwater_h": 1178,
+   "option_contracts": 21120,
+   "option_notional_usd": 1587734,
+   "premium_usd": 14585.97,
+   "delta_fees_usd": 158.45,
+   "delta_fees_entry_usd": 145.38,
+   "delta_fees_exit_est_usd": 13.07,
+   "margin_calls": 0,
+   "stops": 5
+  },
+  {
+   "key": "C_v2",
+   "label": "Sentinel v2 (health gate + sizing)",
+   "trades": 22,
+   "exits": {
+    "stop": 11,
+    "settled": 11
+   },
+   "final_equity": 30392.34,
+   "pnl": -9607.66,
+   "return_pct": -24.02,
+   "max_drawdown_pct": -28.7,
+   "worst_day_pct": -9.27,
+   "longest_underwater_h": 988,
+   "option_contracts": 43200,
+   "option_notional_usd": 3284555,
+   "premium_usd": 21915.19,
+   "delta_fees_usd": 328.15,
+   "delta_fees_entry_usd": 228.0,
+   "delta_fees_exit_est_usd": 100.15,
+   "margin_calls": 0,
+   "stops": 11
+  },
+  {
+   "key": "E_v3_tqe",
+   "label": "Sentinel v3 (v2 + trade-quality check)",
+   "trades": 8,
+   "exits": {
+    "settled": 6,
+    "stop": 2
+   },
+   "final_equity": 38216.3,
+   "pnl": -1783.7,
+   "return_pct": -4.46,
+   "max_drawdown_pct": -11.18,
+   "worst_day_pct": -10.6,
+   "longest_underwater_h": 800,
+   "option_contracts": 14800,
+   "option_notional_usd": 1057261,
+   "premium_usd": 6815.04,
+   "delta_fees_usd": 97.23,
+   "delta_fees_entry_usd": 79.82,
+   "delta_fees_exit_est_usd": 17.41,
+   "margin_calls": 0,
+   "stops": 2
+  },
+  {
+   "key": "F_vol_target",
+   "label": "Volatility targeting",
+   "trades": 34,
+   "exits": {
+    "stop": 11,
+    "settled": 23
+   },
+   "final_equity": 37535.97,
+   "pnl": -2464.03,
+   "return_pct": -6.16,
+   "max_drawdown_pct": -19.54,
+   "worst_day_pct": -18.36,
+   "longest_underwater_h": 999,
+   "option_contracts": 74800,
+   "option_notional_usd": 5821378,
+   "premium_usd": 42803.94,
+   "delta_fees_usd": 580.67,
+   "delta_fees_entry_usd": 461.5,
+   "delta_fees_exit_est_usd": 119.16,
+   "margin_calls": 0,
+   "stops": 11
+  },
+  {
+   "key": "H_matched_v3",
+   "label": "Tiny fixed size (0.05 BTC)",
+   "trades": 34,
+   "exits": {
+    "stop": 11,
+    "settled": 23
+   },
+   "final_equity": 39686.8,
+   "pnl": -313.2,
+   "return_pct": -0.78,
+   "max_drawdown_pct": -1.63,
+   "worst_day_pct": -0.93,
+   "longest_underwater_h": 999,
+   "option_contracts": 4500,
+   "option_notional_usd": 341608,
+   "premium_usd": 2491.3,
+   "delta_fees_usd": 34.09,
+   "delta_fees_entry_usd": 26.41,
+   "delta_fees_exit_est_usd": 7.68,
+   "margin_calls": 0,
+   "stops": 11
+  }
+ ],
+ "headline": {
+  "capital_kept_usd": 15120.42,
+  "drawdown_pp": 51.53,
+  "margin_calls_avoided": 1,
+  "fees_given_up_usd": 604.78,
+  "volume_given_up_pct": 85.0
+ },
+ "caveats": [
+  "One account, two stylised short-volatility bots, one 12-week window: an illustration, not a forecast for Delta's user base.",
+  "Sentinel v3 still lost money here (it beat the unprotected bots, v2 and fixed sizing, but not cash or a tiny 0.05 BTC position).",
+  "Fees: entry fees exact for recorded fills; early-exit fees estimated; settlement fees excluded.",
+  "Retention (traders staying because their account survived) is the argument; this prototype does not measure churn, and no churn figure is claimed."
+ ]
+}

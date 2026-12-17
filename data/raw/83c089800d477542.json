@@ -1,0 +1,1 @@
+{"query": ["/history/candles", {"resolution": "1h", "symbol": "MARK:C-BTC-61400-031226", "start": 1785542400, "end": 1792742400}], "fetched_utc": "2026-12-14T09:26:16Z", "sha256": "0132252dd00cf3709c47d7be1d18fe3bd8bdf8330ff1682dad24bf1fe573222a", "body": {"success": true, "result": []}}

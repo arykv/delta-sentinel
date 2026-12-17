@@ -1,0 +1,79 @@
+{
+ "doc": "Derived by report_v3.py from the v3 result files, for the dashboard.",
+ "trade_placebo": {
+  "n_opp": 51,
+  "n_appr": 9,
+  "v3_mean": -10.564444444444469,
+  "rand_mean": -476.0330452777778,
+  "p5": -1164.0740555555558,
+  "p95": 185.06005555555546,
+  "share_ge": 0.1294
+ },
+ "approved_mean_usd": -10.564444444444444,
+ "skipped_mean_usd": -577.0083333333334,
+ "to_settlement": {
+  "A_unmanaged": {
+   "trades": 58,
+   "won": 31,
+   "to_settlement_usd": -42821.02,
+   "weekly_marked_usd": -14041.33,
+   "worst_trade_usd": -7657.06
+  },
+  "B_stops": {
+   "trades": 40,
+   "won": 20,
+   "to_settlement_usd": -21664.92,
+   "weekly_marked_usd": -12989.92,
+   "worst_trade_usd": -3405.25
+  },
+  "T_drawdown": {
+   "trades": 37,
+   "won": 19,
+   "to_settlement_usd": -21251.43,
+   "weekly_marked_usd": -11860.88,
+   "worst_trade_usd": -3405.25
+  },
+  "G_drawdown_only": {
+   "trades": 37,
+   "won": 21,
+   "to_settlement_usd": -42171.37,
+   "weekly_marked_usd": -15907.31,
+   "worst_trade_usd": -7657.06
+  },
+  "D_fixed_0.22": {
+   "trades": 58,
+   "won": 31,
+   "to_settlement_usd": -9924.11,
+   "weekly_marked_usd": -3618.82,
+   "worst_trade_usd": -1965.05
+  },
+  "H_matched_v3": {
+   "trades": 40,
+   "won": 20,
+   "to_settlement_usd": -1067.42,
+   "weekly_marked_usd": -649.49,
+   "worst_trade_usd": -170.26
+  },
+  "F_vol_target": {
+   "trades": 40,
+   "won": 20,
+   "to_settlement_usd": -13053.25,
+   "weekly_marked_usd": -6392.82,
+   "worst_trade_usd": -3405.25
+  },
+  "C_v2": {
+   "trades": 27,
+   "won": 13,
+   "to_settlement_usd": -9225.75,
+   "weekly_marked_usd": -3164.39,
+   "worst_trade_usd": -2354.54
+  },
+  "E_v3_tqe": {
+   "trades": 9,
+   "won": 6,
+   "to_settlement_usd": -635.13,
+   "weekly_marked_usd": 3624.51,
+   "worst_trade_usd": -2370.67
+  }
+ }
+}

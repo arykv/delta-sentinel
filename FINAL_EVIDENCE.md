@@ -1,0 +1,140 @@
+# Delta Sentinel: final evidence (17 Dec 2026)
+
+This file replaces the headline numbers in older notes. The derivations are in `CORRECTED_EVIDENCE.md`, the
+machine-readable figures in `data/corrected_evidence.json`, and the scripts in `research/audit2/`.
+Every number here was recomputed from repository data on 17 Dec.
+
+## 1. Organiser requirements (Delta's "Prototype Guidelines", 14 Dec)
+| Requirement | Status | Evidence / gap |
+|---|---|---|
+| Web app a judge can open | **Local: yes. Hosted: stale.** | https://sentinel-flax-psi.vercel.app serves the 16 Dec build. The Portfolio tab is missing there (`/api/sup/presets` returns 404). Redeploying needs Aryan's OK. |
+| Real Delta APIs | **Public data: yes.** | Candles, tickers and the option chain come from `api.india.delta.exchange`. Option quotes have been recorded every 5 minutes since 16 Dec (`record_quotes.py`, still running). |
+| "With your own API key" | **Login verified 17 Dec (testnet).** | Aryan created a Delta India Demo-account key. Signed read-only requests (position, open orders, demo wallet: $100) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop, with no IP-whitelist error. Sentinel then approved a 5-contract buy and built the exact order payload, and blocked a 30-contract buy over budget; nothing was sent. Place / resize / cancel are tested only against the signature-checking mock until Aryan approves a real testnet order. Whether a Demo key satisfies "your own API key" is still to be confirmed by the organisers. |
+| Shows place / resize / hedge / block | **Block and resize: yes (paper). Place / hedge on testnet: code ready, unverified.** | Gate decisions and supervisor sizing are computed live. Testnet writes wait for the key and Aryan's confirmation. |
+| One complete journey | **Yes (local).** | Portfolio tab: order → cross-bot check → REDUCE → alternatives → apply → market shock → reduce-only proposal → apply → receipt. Browser-tested at 1440×900 and 1280×720. |
+| AI really works, nothing scripted | **Yes.** | Every number comes from a server call (`/api/sup/eval`, `/api/paper_order`, `/api/breakeven`). The historical books are rebuilt from the audit run, not typed in. |
+| Interactive inputs change the result | **Yes.** | Book, budget, BTC move, IV change, hours passed, stress set, quantities, reducible flags, hedge button, break-even inputs. |
+| Clear case for Delta from our own numbers | **Yes, with the trade-off shown.** | "Case for Delta" tab: same-end-time policy table, break-even calculator, pilot design, comparison with existing controls. |
+| Code repo + 2-page README | **README: yes. Repo: local only.** | `README.md` rewritten 17 Dec. The git repo has no remote; publishing it needs Aryan's OK. |
+| No exposed credentials | **Yes.** | No keys exist in the repo or the environment. Keys are read only from environment variables and are never logged or returned. `.gitignore` excludes ledgers, logs and caches. |
+| No dependency on local files | **Partly.** | The hosted copy bundles `data/*.json`, the replays, the recorded quotes and the forward test. Its quotes are the bundled recording, and their age is shown. |
+
+## 2. Feature status
+| Feature | Status |
+|---|---|
+| Portfolio supervisor: admission sizing of a bot order against the whole book | Implemented and tested · **experimental** |
+| Continuous stress check under BTC, IV and time moves | Implemented and tested · experimental |
+| Reduce-only proposals (LP; fewest contracts, then cheapest; contract increments) | Implemented and tested · experimental |
+| Hedge / offset detection ("closing this raises stress") | Implemented and tested |
+| Stress grid, BTC −20…+20% × IV −10…+40 pts | Implemented and tested · a finite tested set, not a bound |
+| Rules-only vs rules+model view | Implemented, browser-checked |
+| Break-even calculator for Delta | Implemented and tested · the retention inputs are **hypothetical** |
+| 90-day pilot design | **Hypothetical** (a proposal) |
+| Pre-order gate: duplicate, tampered, stale, reversing alerts; reduce-only split | Implemented and tested (91 earlier tests) |
+| Testnet place / resize / hedge / cancel | Implemented, **unverified against real testnet** (mock only) |
+| 12-week policy comparison | **Historical replay** |
+| Pre-registered forward test, 16–31 Dec | Running. The first decision was missed (laptop asleep) and is logged as missed. No decisions yet. |
+| Counterfactual "with vs without" | Partly built: each alternative shows stress before and after and its cost. Opportunity cost is not computed. |
+| Network-loss recovery | Partly built: historical books work offline, live quotes are marked stale after 30 minutes, and the UI shows an error panel when the server is unreachable. Not tested by pulling the network. |
+
+## 3. Account results, same end time for every policy
+The test: one continuous $40,000 account, two option bots (a 3-day straddle and a 7-day strangle, $20k each), from
+17 Sep to **10 Dec 2026 00:00 UTC**. Fills come one hour after the signal, with 1.5% cost per fill. Delta fees use
+Delta's published option fee fields.
+
+| Policy | End equity | Return | Max DD | Trades | Delta fees | Option notional |
+|---|---|---|---|---|---|---|
+| A · no control | $21,173.52 | **−47.07%** | −62.71% | 46 | $702.01 | $7.03M |
+| B · per-bot stops | $33,079.62 | −17.30% | −30.35% | 34 | $681.69 | $6.83M |
+| C · v2 (rules) | $30,392.34 | −24.02% | −28.70% | 22 | $328.15 | $3.28M |
+| D · fixed 0.22 BTC | $33,296.16 | −16.76% | −18.46% | 43 | $158.45 | $1.59M |
+| **E · v3 (rules + model)** | **$38,216.30** | **−4.46%** | **−11.18%** | 8 | $97.23 | $1.06M |
+| F · vol targeting | $37,535.97 | −6.16% | −19.54% | 34 | $580.67 | $5.82M |
+| H · fixed 0.05 BTC | $39,686.80 | −0.78% | −1.63% | 34 | $34.09 | $0.34M |
+
+- **The audit's correction:** A previously ran 36 hours longer than the others and showed −42.3%. At the common end it
+  is −47.07%, and it still holds one straddle there.
+- **v3 compared with A:** v3 ends **$17,042.78** ahead and pays **$604.78** less in fees to Delta (−86%). Its option
+  notional is 85% lower.
+- **The earlier +9.06% / +9.1% headline is retracted.** It was the sum of 12 separate one-week runs, and a week's
+  open trades were marked at the week's end and dropped. Two later v3 losses fell outside. On the dashboard and in
+  every doc it is now labelled as retracted.
+
+## 4. Is v3 better than just trading small? No evidence that it is.
+Earlier docs called H (0.05 BTC) "v3's exposure", which was wrong. 0.05 BTC is v3's average size per entry *request*
+(6.9 BTC over 137 requests, 128 of them sized at zero). Over all hours v3 held 4.51 times H's BTC, 3.50 times its
+stress and 4.38 times its notional. Fixed sizes matched to v3 on one measure each:
+
+| Matched on | Size | Return | Max DD | v3 minus this |
+|---|---|---|---|---|
+| BTC held | 0.225 | −3.92% | −7.51% | −$216 |
+| Stress | 0.175 | −3.05% | −5.89% | −$564 |
+| Notional | 0.219 | −3.82% | −7.32% | −$257 |
+
+None of these differences is statistically significant. Random skipping at v3's rate matched or beat v3 in 17% of 200
+trials, and in 33% when the skips were matched within each volatility regime. Random picks from the same 51
+opportunities did as well 13% of the time. **v3's protection came from trading less, not from picking trades.**
+
+## 5. The forecast (the "AI" in v3)
+| Test | Ridge forecast | Benchmark | Reduction | 95% CI of the loss difference |
+|---|---|---|---|---|
+| Validation slice, 72 h (n = 237) | QLIKE 0.396 | EWMA 0.682 | 41.9% | −0.098 to 0.971 (includes 0) |
+| Validation slice, 168 h | 0.325 | EWMA 0.716 | 54.6% | includes 0 |
+| 12-week decisions (n = 53) | 0.235 | implied vol 0.291 | 19.2% | −0.069 to 0.252 (includes 0) |
+
+- **The validation slice is not an untouched test.** It also picked ridge over EWMA, it had no gap to the training
+  targets (11 overlapping), and the frozen model was then refit on it.
+- **In the 12 weeks the forecast beat implied vol on only 45.3% of decisions.** Its lower average comes from a minority
+  of cases.
+- **A better forecast did not mean better trades.** Expected P&L had a −0.07 correlation with what trades made. We
+  claim no trading edge.
+- **QLIKE, plainly:** for each forecast, x = actual variance ÷ forecast variance, and the loss is x − ln x − 1. The loss
+  is 0 when the forecast is exact, and it punishes under-forecast risk more than over-forecast risk.
+
+## 6. What is genuinely out of sample
+- **Model parameters:** every training target ends before 17 Sep 2026, so the 12-week forecast scores use parameters
+  fitted earlier.
+- **Design:** v3's rules were designed *after* the 12 weeks were known. The 12-week result is therefore retrospective,
+  not blind.
+- **Earlier windows (U1 and U2) cannot be used as clean tests.** U1 would use parameters fitted on later data. U2
+  contains the model's whole training span. A point-in-time refit is written up as a proposal only and has not been
+  run.
+- **The only blind test is the pre-registered forward test** (frozen at commit 6c6995b, 16–31 Dec). It has no
+  decisions yet.
+
+## 7. Why the portfolio supervisor exists
+v3 checked risk only when it admitted a trade. In the continuous run it then sat **above its $3,000 budget for 119
+hours**, with a peak of **$5,664 (189%)** on 30 Oct 10:00 UTC. (Source: `research/audit2/hours_over_budget.py`, which reads the audit's hourly stress path; the 563 h shown on the Evidence tab is the older v1 gate in one-week runs.) The supervisor's "30 Oct" book reprices that hour:
+
+- **Stress:** $5,663.65 (the audit logged $5,663.6).
+- **Data flag:** one put's mark (1,813.94) sits below its intrinsic value (1,845.73), so its implied vol cannot be
+  solved. v3 silently priced that leg at 30% vol. The supervisor flags it as "degraded input".
+- **Fix at a $3,000 budget:** close 0.688 BTC of the straddle for about $24, which brings stress to $2,993. The
+  strangle alone cannot fix it, and the proportional cut needs twice as many contracts.
+
+The supervisor is new, paper-only and has **no historical performance validation**. It shows what a
+continuous check would have flagged and proposed. It does not show that the account would have made more money.
+
+## 7a. Known defects in frozen v3 (kept unchanged on purpose)
+The frozen v3 and its forward test must not change, so these defects stay. Each is listed with its evidence in
+`SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md` §4.4.
+- **T1:** the model is trained on one BTC price series and scored on another.
+- **T2:** its stop rule differs from the study's.
+- **T3:** it is always assessed at a size of 1 BTC.
+- **T4:** its 180-day sampling pool was clipped at the start.
+- **T5:** the cache key omits spot. This could only matter on the live dashboard, and only if the marks repeat within
+  an hour.
+- **T6:** it uses a fixed 1.5% cost.
+- **The silent 30% IV fallback:** the new supervisor does not inherit it. It flags the leg as "degraded input"
+  instead.
+
+## 8. Reproduce
+```
+.venv/bin/python -m unittest discover -s tests          # 119 tests, ~2 s
+.venv/bin/python research/audit2/build_evidence.py      # rebuilds data/corrected_evidence.json
+.venv/bin/python build_supervisor_presets.py            # rebuilds the 3 historical books; prints logged vs recomputed stress
+```
+Measured locally on 17 Dec:
+- A supervisor evaluation takes 14–30 ms of server compute.
+- The page (136 KB) and `/api/sup/presets` each return in under 10 ms.
+- The hosted copy took 0.5 s for the page from this laptop.

@@ -1,0 +1,225 @@
+[
+ {
+  "id": "admit_27oct",
+  "title": "27 Oct 2026 12:00 UTC: the straddle bot asks to sell while the strangle is open",
+  "kind": "historical replay",
+  "t0": 1793102400,
+  "S0": 79880.84398565,
+  "positions": [
+   {
+    "id": "C-BTC-84500-301026",
+    "bot": "Strangle 7d",
+    "type": "option",
+    "kind": "C",
+    "K": 84500.0,
+    "settle": 1793361600,
+    "qty": -0.6,
+    "mark": 65.51801116,
+    "bid": null,
+    "ask": null,
+    "sym": "C-BTC-84500-301026"
+   },
+   {
+    "id": "P-BTC-77500-301026",
+    "bot": "Strangle 7d",
+    "type": "option",
+    "kind": "P",
+    "K": 77500.0,
+    "settle": 1793361600,
+    "qty": -0.6,
+    "mark": 261.02166482,
+    "bid": null,
+    "ask": null,
+    "sym": "P-BTC-77500-301026"
+   }
+  ],
+  "order": {
+   "bot": "Straddle 3d",
+   "qty": 1.0,
+   "legs": [
+    {
+     "id": "C-BTC-79500-301026",
+     "bot": "Straddle 3d",
+     "type": "option",
+     "kind": "C",
+     "K": 79500.0,
+     "settle": 1793361600,
+     "qty": -1.0,
+     "mark": 1250.95068395,
+     "bid": null,
+     "ask": null,
+     "sym": "C-BTC-79500-301026",
+     "side": "sell"
+    },
+    {
+     "id": "P-BTC-79500-301026",
+     "bot": "Straddle 3d",
+     "type": "option",
+     "kind": "P",
+     "K": 79500.0,
+     "settle": 1793361600,
+     "qty": -1.0,
+     "mark": 803.97771918,
+     "bid": null,
+     "ask": null,
+     "sym": "P-BTC-79500-301026",
+     "side": "sell"
+    }
+   ]
+  },
+  "v3_did": "v3 admitted 0.9 BTC (stress gate in 0.1 BTC steps). It settled at 30 Oct 2026 12:00 UTC, P&L $-43.78.",
+  "tqe": {
+   "t": 1793102400,
+   "hours_to_expiry": 72,
+   "decision": "APPROVE",
+   "expected_pnl": 200.2,
+   "p_loss": 0.366,
+   "es5": -3068.87,
+   "stop_prob": 0.202,
+   "premium": 2054.93,
+   "entry_cost": 30.82,
+   "forecast_vol": 0.3405,
+   "implied_vol": 0.3526,
+   "model": "ridge",
+   "horizon": 72,
+   "reason": "expected P&L +$200 after costs: IV 35% vs forecast vol 34%; loss probability 37%",
+   "bot": "Straddle 3d"
+  },
+  "health": 94.8,
+  "logged_stress": 1166.3,
+  "source": "audited continuous v3 run + Delta MARK candles for each option (recorded history)",
+  "check_stress_study": 1166.31
+ },
+ {
+  "id": "worst_30oct",
+  "title": "30 Oct 2026 10:00 UTC: the same two bots, 70 hours later: v3's worst hour",
+  "kind": "historical replay",
+  "t0": 1793354400,
+  "S0": 77654.27167536,
+  "positions": [
+   {
+    "id": "C-BTC-79500-301026",
+    "bot": "Straddle 3d",
+    "type": "option",
+    "kind": "C",
+    "K": 79500.0,
+    "settle": 1793361600,
+    "qty": -0.9,
+    "mark": 0.54330344,
+    "bid": null,
+    "ask": null,
+    "sym": "C-BTC-79500-301026"
+   },
+   {
+    "id": "P-BTC-79500-301026",
+    "bot": "Straddle 3d",
+    "type": "option",
+    "kind": "P",
+    "K": 79500.0,
+    "settle": 1793361600,
+    "qty": -0.9,
+    "mark": 1813.94046838,
+    "bid": null,
+    "ask": null,
+    "sym": "P-BTC-79500-301026"
+   },
+   {
+    "id": "C-BTC-84500-301026",
+    "bot": "Strangle 7d",
+    "type": "option",
+    "kind": "C",
+    "K": 84500.0,
+    "settle": 1793361600,
+    "qty": -0.6,
+    "mark": 0.1,
+    "bid": null,
+    "ask": null,
+    "sym": "C-BTC-84500-301026"
+   },
+   {
+    "id": "P-BTC-77500-301026",
+    "bot": "Strangle 7d",
+    "type": "option",
+    "kind": "P",
+    "K": 77500.0,
+    "settle": 1793361600,
+    "qty": -0.6,
+    "mark": 112.18157812,
+    "bid": null,
+    "ask": null,
+    "sym": "P-BTC-77500-301026"
+   }
+  ],
+  "order": null,
+  "v3_did": "v3 checked stress only at entry, so nothing acted here. Both legs settled 2 hours later.",
+  "logged_stress": 5663.6,
+  "source": "audited continuous v3 run + Delta MARK candles for each option (recorded history)",
+  "check_stress_study": 5663.65
+ },
+ {
+  "id": "crash_1dec",
+  "title": "01 Dec 2026 15:00 UTC: crash week, both bots open",
+  "kind": "historical replay",
+  "t0": 1796137200,
+  "S0": 61058.21430391,
+  "positions": [
+   {
+    "id": "C-BTC-61000-041226",
+    "bot": "Straddle 3d",
+    "type": "option",
+    "kind": "C",
+    "K": 61000.0,
+    "settle": 1796385600,
+    "qty": -0.6,
+    "mark": 1187.4743776,
+    "bid": null,
+    "ask": null,
+    "sym": "C-BTC-61000-041226"
+   },
+   {
+    "id": "P-BTC-61000-041226",
+    "bot": "Straddle 3d",
+    "type": "option",
+    "kind": "P",
+    "K": 61000.0,
+    "settle": 1796385600,
+    "qty": -0.6,
+    "mark": 1072.13292135,
+    "bid": null,
+    "ask": null,
+    "sym": "P-BTC-61000-041226"
+   },
+   {
+    "id": "C-BTC-62000-041226",
+    "bot": "Strangle 7d",
+    "type": "option",
+    "kind": "C",
+    "K": 62000.0,
+    "settle": 1796385600,
+    "qty": -1.0,
+    "mark": 731.06416489,
+    "bid": null,
+    "ask": null,
+    "sym": "C-BTC-62000-041226"
+   },
+   {
+    "id": "P-BTC-56000-041226",
+    "bot": "Strangle 7d",
+    "type": "option",
+    "kind": "P",
+    "K": 56000.0,
+    "settle": 1796385600,
+    "qty": -1.0,
+    "mark": 146.27332851,
+    "bid": null,
+    "ask": null,
+    "sym": "P-BTC-56000-041226"
+   }
+  ],
+  "order": null,
+  "v3_did": "Both positions were later closed by their stops on 3 Dec: P&L -$1,122.39 and -$2,370.67.",
+  "logged_stress": 2796.3,
+  "source": "audited continuous v3 run + Delta MARK candles for each option (recorded history)",
+  "check_stress_study": 2796.3
+ }
+]

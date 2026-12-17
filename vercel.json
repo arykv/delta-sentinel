@@ -1,0 +1,18 @@
+{
+  "regions": [
+    "bom1"
+  ],
+  "outputDirectory": "web",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "includeFiles": "{*.py,data/*.json,data/replays/**,data/quotes/**,data/forward/**,data/raw/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/:rest*",
+      "destination": "/api/index?__p=:rest*"
+    }
+  ]
+}

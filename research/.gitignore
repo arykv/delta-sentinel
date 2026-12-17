@@ -1,0 +1,7 @@
+cache/
+unseen/raw/
+forecast/raw/
+v5/raw/
+__pycache__/
+*.log
+expired_btc_options_full.json

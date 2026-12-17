@@ -1,0 +1,34 @@
+{
+ "checked_utc": "2026-12-15T19:32:09Z",
+ "note": "Delta Exchange India option fees, from two public GET requests (no keys). Used by exec_cost.py FEES.",
+ "fee_page": {
+  "url": "https://www.delta.exchange/fees",
+  "sha256": "6442f763c6ce84d3ac632e48341d0f54a60c4aa4c0a8c7f4bb68d9d2a56c1920",
+  "options_schedule_pct": {
+   "productType": "options_chain",
+   "title": "Options",
+   "takerFees": 0.01,
+   "makerFees": 0.01,
+   "settlementFees": 0.01,
+   "liquidationFactor": 0.5,
+   "premiumCommissionRate": 3.5000000000000004,
+   "prediscountTakerFees": 0.03,
+   "prediscountMakerFees": 0.03
+  },
+  "faq_cap": "Yes, the option fee is capped at 3.5% of the option premium.",
+  "gst_note": "18% GST is applicable on trading fees.",
+  "notional_note": "Fees apply on Notional / Order Value (Example: An option trade on Rs 10,000 notional value = Rs 1 trading fee).",
+  "settlement_note": "Settlement fee applies to all open contracts at the time of settlement (Taker Fees will be charged).",
+  "caveat": "The page's visible cap line shows '3.5% 10%' side by side; its FAQ and the product API both give 3.5%."
+ },
+ "product_api": {
+  "url": "https://api.india.delta.exchange/v2/products/P-BTC-45800-181226",
+  "sha256": "99820106d0d31a4e7a723765947140818c01164de394f4a7f1887d20f4868a54",
+  "symbol": "P-BTC-45800-181226",
+  "taker_commission_rate": "0.0001",
+  "maker_commission_rate": "0.0001",
+  "premium_commission_rate": 0.035,
+  "contract_value": "0.001",
+  "settlement_time": "2026-12-18T12:00:00Z"
+ }
+}

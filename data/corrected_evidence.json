@@ -1,0 +1,442 @@
+{
+ "generated_by": "research/audit2/build_evidence.py (inputs: research/audit2/out/*.json)",
+ "common_end_ts": 1796860800,
+ "common_end_utc": "2026-12-10 00:00 UTC",
+ "start_utc": "2026-09-17 00:00 UTC",
+ "mark_convention": "engine hourly equity = cash + sum(qty x last option mark); no exit cost; same for all",
+ "fee_definition": "delta_case.py rule, rates from data/delta_case.json fee_rates; entry exact, early-exit estimated, settlement excluded; events at or before common_end only",
+ "policies": {
+  "A_unmanaged": {
+   "equity_end": 21173.52,
+   "return_pct": -47.07,
+   "mdd_pct": -62.71,
+   "trades": 46,
+   "delta_fees_usd": 702.01,
+   "option_notional_usd": 7034780
+  },
+  "B_stops": {
+   "equity_end": 33079.62,
+   "return_pct": -17.3,
+   "mdd_pct": -30.35,
+   "trades": 34,
+   "delta_fees_usd": 681.69,
+   "option_notional_usd": 6831594
+  },
+  "C_v2": {
+   "equity_end": 30392.34,
+   "return_pct": -24.02,
+   "mdd_pct": -28.7,
+   "trades": 22,
+   "delta_fees_usd": 328.15,
+   "option_notional_usd": 3284555
+  },
+  "D_fixed_0.22": {
+   "equity_end": 33296.16,
+   "return_pct": -16.76,
+   "mdd_pct": -18.46,
+   "trades": 43,
+   "delta_fees_usd": 158.45,
+   "option_notional_usd": 1587734
+  },
+  "E_v3_tqe": {
+   "equity_end": 38216.3,
+   "return_pct": -4.46,
+   "mdd_pct": -11.18,
+   "trades": 8,
+   "delta_fees_usd": 97.23,
+   "option_notional_usd": 1057261
+  },
+  "F_vol_target": {
+   "equity_end": 37535.97,
+   "return_pct": -6.16,
+   "mdd_pct": -19.54,
+   "trades": 34,
+   "delta_fees_usd": 580.67,
+   "option_notional_usd": 5821378
+  },
+  "G_drawdown_only": {
+   "equity_end": 12578.19,
+   "return_pct": -68.55,
+   "mdd_pct": -71.65,
+   "trades": 28,
+   "delta_fees_usd": 473.99,
+   "option_notional_usd": 4751552
+  },
+  "H_matched_v3": {
+   "equity_end": 39686.8,
+   "return_pct": -0.78,
+   "mdd_pct": -1.63,
+   "trades": 34,
+   "delta_fees_usd": 34.09,
+   "option_notional_usd": 341608
+  },
+  "K_fixed_fractional": {
+   "equity_end": 33197.61,
+   "return_pct": -17.01,
+   "mdd_pct": -18.41,
+   "trades": 44,
+   "delta_fees_usd": 153.99,
+   "option_notional_usd": 1543022
+  },
+  "T_drawdown": {
+   "equity_end": 27283.32,
+   "return_pct": -31.79,
+   "mdd_pct": -42.34,
+   "trades": 29,
+   "delta_fees_usd": 618.48,
+   "option_notional_usd": 6196429
+  }
+ },
+ "A_open_position_at_common_end": {
+  "trades_open_at_end": 1,
+  "open_liability_at_mark_usd": 2999.47,
+  "equity_end_if_bought_back_at_mark_plus_1.5pct": 21128.53
+ },
+ "own_end_for_reference": {
+  "A_unmanaged": {
+   "end_utc": "2026-12-11 12:00",
+   "equity": 23095.88,
+   "return_pct": -42.26
+  },
+  "B_stops": {
+   "end_utc": "2026-12-10 00:00",
+   "equity": 33079.62,
+   "return_pct": -17.3
+  },
+  "C_v2": {
+   "end_utc": "2026-12-10 00:00",
+   "equity": 30392.34,
+   "return_pct": -24.02
+  },
+  "D_fixed_0.22": {
+   "end_utc": "2026-12-10 00:00",
+   "equity": 33296.16,
+   "return_pct": -16.76
+  },
+  "E_v3_tqe": {
+   "end_utc": "2026-12-10 00:00",
+   "equity": 38216.3,
+   "return_pct": -4.46
+  },
+  "F_vol_target": {
+   "end_utc": "2026-12-10 00:00",
+   "equity": 37535.97,
+   "return_pct": -6.16
+  },
+  "G_drawdown_only": {
+   "end_utc": "2026-12-10 00:00",
+   "equity": 12578.19,
+   "return_pct": -68.55
+  },
+  "H_matched_v3": {
+   "end_utc": "2026-12-10 00:00",
+   "equity": 39686.8,
+   "return_pct": -0.78
+  },
+  "K_fixed_fractional": {
+   "end_utc": "2026-12-10 00:00",
+   "equity": 33197.61,
+   "return_pct": -17.01
+  },
+  "T_drawdown": {
+   "end_utc": "2026-12-10 00:00",
+   "equity": 27283.32,
+   "return_pct": -31.79
+  }
+ },
+ "fees_v3_vs_A_usd": 604.78,
+ "fees_vs_v3": {
+  "A_unmanaged": {
+   "fees_usd": 702.01,
+   "minus_v3_usd": 604.78,
+   "notional_usd": 7034780,
+   "notional_given_up_by_v3_pct": 85.0,
+   "own_end_minus_v3_usd": 604.78
+  },
+  "B_stops": {
+   "fees_usd": 681.69,
+   "minus_v3_usd": 584.46,
+   "notional_usd": 6831594,
+   "notional_given_up_by_v3_pct": 84.5,
+   "own_end_minus_v3_usd": 584.46
+  },
+  "C_v2": {
+   "fees_usd": 328.15,
+   "minus_v3_usd": 230.92,
+   "notional_usd": 3284555,
+   "notional_given_up_by_v3_pct": 67.8,
+   "own_end_minus_v3_usd": 230.92
+  },
+  "D_fixed_0.22": {
+   "fees_usd": 158.45,
+   "minus_v3_usd": 61.22,
+   "notional_usd": 1587734,
+   "notional_given_up_by_v3_pct": 33.4,
+   "own_end_minus_v3_usd": 61.22
+  },
+  "E_v3_tqe": {
+   "fees_usd": 97.23,
+   "minus_v3_usd": 0.0,
+   "notional_usd": 1057261,
+   "notional_given_up_by_v3_pct": 0.0,
+   "own_end_minus_v3_usd": 0.0
+  },
+  "F_vol_target": {
+   "fees_usd": 580.67,
+   "minus_v3_usd": 483.44,
+   "notional_usd": 5821378,
+   "notional_given_up_by_v3_pct": 81.8,
+   "own_end_minus_v3_usd": 483.44
+  },
+  "G_drawdown_only": {
+   "fees_usd": 473.99,
+   "minus_v3_usd": 376.76,
+   "notional_usd": 4751552,
+   "notional_given_up_by_v3_pct": 77.7,
+   "own_end_minus_v3_usd": 376.76
+  },
+  "H_matched_v3": {
+   "fees_usd": 34.09,
+   "minus_v3_usd": -63.14,
+   "notional_usd": 341608,
+   "notional_given_up_by_v3_pct": -209.5,
+   "own_end_minus_v3_usd": -63.14
+  },
+  "K_fixed_fractional": {
+   "fees_usd": 153.99,
+   "minus_v3_usd": 56.76,
+   "notional_usd": 1543022,
+   "notional_given_up_by_v3_pct": 31.5,
+   "own_end_minus_v3_usd": 56.76
+  },
+  "T_drawdown": {
+   "fees_usd": 618.48,
+   "minus_v3_usd": 521.25,
+   "notional_usd": 6196429,
+   "notional_given_up_by_v3_pct": 82.9,
+   "own_end_minus_v3_usd": 521.25
+  }
+ },
+ "exposure_matching": {
+  "H_size_source": "data/study_v3_table.json policies.E_v3_tqe.avg_size_per_request = accepted_btc/requests = 6.9/137 = 0.0504 -> round(.,2) = 0.05 (study_v3_table.py main(); weekly-mark runs; per bot per entry request, 128 of 137 requests held at size 0)",
+  "definitions": {
+   "btc": "mean over all 2,017 common-period hours of sum over both bots of per-leg size (BTC)",
+   "stress": "mean over all hours of -min SCEN BS P&L of open legs ($), 0 when flat",
+   "notional": "mean over all hours of sum |qty| x BTC mark over open legs ($)"
+  },
+  "v3": {
+   "btc": 0.260485870104115,
+   "stress": 541.7751611303917,
+   "notional": 39701.016874549015,
+   "n_hours": 2017,
+   "hours_in_market": 475
+  },
+  "H_0.05": {
+   "btc": 0.057783837382250874,
+   "stress": 154.87243430837879,
+   "notional": 9060.751813533034,
+   "n_hours": 2017,
+   "hours_in_market": 1430
+  },
+  "ratio_v3_over_H": {
+   "btc": 4.507936507936507,
+   "stress": 3.4982026565916837,
+   "notional": 4.381647096353753
+  },
+  "label_matched_accurate": false,
+  "exploratory_matched_runs": {
+   "btc": {
+    "size_btc_per_bot": 0.225,
+    "matching_metric": "btc",
+    "target_v3": 0.260485870104115,
+    "achieved": 0.26013882002974725,
+    "matching_error_pct": -0.13323182337262596,
+    "all_metrics": {
+     "btc": 0.26013882002974725,
+     "stress": 697.3210463686066,
+     "notional": 40789.20486926185,
+     "n_hours": 2017,
+     "hours_in_market": 1430
+    },
+    "error_on_other_metrics_pct": {
+     "btc": -0.13323182337262596,
+     "stress": 28.710412805503083,
+     "notional": 2.740957487692053
+    },
+    "outcome": {
+     "equity_end": 38431.83,
+     "return_pct": -3.92,
+     "mdd_pct": -7.51,
+     "trades": 34,
+     "delta_fees_usd": 153.36,
+     "option_notional_usd": 1536917
+    },
+    "paired_v3_minus_this": {
+     "total_usd": -215.53,
+     "daily_t": -0.05,
+     "ci95_usd": [
+      -9668,
+      7432
+     ],
+     "n_days": 84
+    }
+   },
+   "stress": {
+    "size_btc_per_bot": 0.175,
+    "matching_metric": "stress",
+    "target_v3": 541.7751611303917,
+    "achieved": 542.3608138422495,
+    "matching_error_pct": 0.10809884872460263,
+    "all_metrics": {
+     "btc": 0.20233019335646996,
+     "stress": 542.3608138422495,
+     "notional": 31724.937120536993,
+     "n_hours": 2017,
+     "hours_in_market": 1430
+    },
+    "error_on_other_metrics_pct": {
+     "btc": -22.325846973734308,
+     "stress": 0.10809884872460263,
+     "notional": -20.090366398461747
+    },
+    "outcome": {
+     "equity_end": 38780.31,
+     "return_pct": -3.05,
+     "mdd_pct": -5.89,
+     "trades": 34,
+     "delta_fees_usd": 119.28,
+     "option_notional_usd": 1195380
+    },
+    "paired_v3_minus_this": {
+     "total_usd": -564.01,
+     "daily_t": -0.13,
+     "ci95_usd": [
+      -9935,
+      6398
+     ],
+     "n_days": 84
+    }
+   },
+   "notional": {
+    "size_btc_per_bot": 0.219,
+    "matching_metric": "notional",
+    "target_v3": 39701.016874549015,
+    "achieved": 39701.492739414876,
+    "matching_error_pct": 0.001198621353615259,
+    "all_metrics": {
+     "btc": 0.2532017848289539,
+     "stress": 678.7258184654437,
+     "notional": 39701.492739414876,
+     "n_hours": 2017,
+     "hours_in_market": 1430
+    },
+    "error_on_other_metrics_pct": {
+     "btc": -2.7963456414160537,
+     "stress": 25.278135130689662,
+     "notional": 0.001198621353615259
+    },
+    "outcome": {
+     "equity_end": 38473.65,
+     "return_pct": -3.82,
+     "mdd_pct": -7.32,
+     "trades": 34,
+     "delta_fees_usd": 149.27,
+     "option_notional_usd": 1495933
+    },
+    "paired_v3_minus_this": {
+     "total_usd": -257.35,
+     "daily_t": -0.06,
+     "ci95_usd": [
+      -9666,
+      7301
+     ],
+     "n_days": 84
+    }
+   }
+  },
+  "note": "EXPLORATORY, in-sample, post hoc; each run matches ONE metric; none matches all three."
+ },
+ "forecast": {
+  "holdout_72h": {
+   "recomputed_qlike_ridge": 0.3962468906893973,
+   "recomputed_qlike_ewma_72h": 0.6819139163796237,
+   "relative_reduction_pct": 41.89194835718746,
+   "n_train": 944,
+   "n_holdout": 237,
+   "holdout_feature_time_utc": [
+    "2026-07-16 19:00",
+    "2026-09-13 19:00"
+   ],
+   "holdout_target_window_utc": [
+    "2026-07-16 19:00",
+    "2026-09-16 19:00"
+   ],
+   "train_feature_time_utc": [
+    "2025-11-22 19:00",
+    "2026-07-16 13:00"
+   ],
+   "train_targets_overlapping_holdout_targets": 11,
+   "holdout_loss_diff_weekblock_bootstrap_95ci": [
+    -0.09817215831279108,
+    0.9711666485129657
+   ]
+  },
+  "holdout_168h": {
+   "recomputed_qlike_ridge": 0.32507385414434325,
+   "recomputed_qlike_ewma_72h": 0.7159678248242499,
+   "relative_reduction_pct": 54.59658341153253,
+   "n_train": 932,
+   "n_holdout": 233,
+   "holdout_feature_time_utc": [
+    "2026-07-13 19:00",
+    "2026-09-09 19:00"
+   ],
+   "holdout_target_window_utc": [
+    "2026-07-13 19:00",
+    "2026-09-16 19:00"
+   ],
+   "train_feature_time_utc": [
+    "2025-11-22 19:00",
+    "2026-07-13 13:00"
+   ],
+   "train_targets_overlapping_holdout_targets": 27,
+   "holdout_loss_diff_weekblock_bootstrap_95ci": [
+    -0.14047666948978324,
+    1.06891233949349
+   ]
+  },
+  "holdout_used_for_model_selection": true,
+  "frozen_model_refit_on_train_plus_holdout": true,
+  "in_study": {
+   "n": 53,
+   "qlike_forecast": 0.23500286303966358,
+   "qlike_implied": 0.29093764775346426,
+   "relative_reduction_pct": 19.225694971315257,
+   "decision_times_utc": [
+    "2026-09-17 12:00",
+    "2026-12-12 12:00"
+   ],
+   "distinct_decision_days": 32,
+   "horizons_h": [
+    48,
+    72,
+    96,
+    120,
+    144,
+    168,
+    192
+   ],
+   "calendar_weeks": 10,
+   "share_obs_forecast_better": 0.4528301886792453,
+   "loss_diff_weekblock_bootstrap_95ci": [
+    -0.06908812040572102,
+    0.2518042996603569
+   ]
+  },
+  "note": "forecast-loss (QLIKE) comparisons only; they are not trading-return improvements"
+ },
+ "leakage": {
+  "U1": "NOT prospective. U1 windows end on or before 20 Nov 2025; the frozen ridge (data/tqe_model.json) was fitted on samples whose features start 22 Nov 2025 19:00 UTC and whose target windows end by 16 Sep 2026 19:00 UTC, and ridge-vs-EWMA was chosen on a Jul-Sep 2026 holdout. Every U1 decision would use parameters estimated on later data (look-ahead in the parameters).",
+  "U2": "NOT clean. U2 (20 Nov 2025 -> 17 Sep 2026) contains the ridge's entire training-target span (22 Nov 2025 -> 16 Sep 2026) and its model-selection holdout (Jul-Sep 2026): the forecast would be scored on volatility it was fitted to (in-sample). F_vol_target's reference vol (0.3381) is also estimated on 8 Apr-16 Sep 2026, inside U2."
+ }
+}

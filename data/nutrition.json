@@ -1,0 +1,93 @@
+{
+ "generated_utc": "2026-12-15T20:19:33Z",
+ "doc": "Strategy \"nutrition label\" for each bot, built only from evidence already in this folder (no new runs, no tuning).\n\n    .venv/bin/python nutrition.py      # writes data/nutrition.json\n\nSources: data/study_v3_trades.json (every entry of the 12 study weeks run alone to settlement at 1 BTC),\ndata/study_v3_table.json (v3's decisions), data/study_v3.json (forecast check), data/exec_cost_summary.json\n(measured Delta India entry cost). Retrospective and simulated: a description of what these bots did, not a forecast.\n",
+ "period": "17 Sep \u2013 10 Dec 2026 (12 weeks), Delta hourly marks, fills 1 h later at mark \u2213 1.5%",
+ "market": {
+  "share_iv_below_realised": 0.736,
+  "n": 53,
+  "mean_implied_vol": 0.346,
+  "mean_realised_vol": 0.424
+ },
+ "bots": {
+  "Straddle 3d": {
+   "what_it_does": "Sells 1 BTC of an at-the-money call and put, about 3 days to expiry, at 12:00 UTC whenever it is flat.",
+   "as_run_1btc_no_stops": {
+    "trades": 46,
+    "win_rate": 0.522,
+    "mean_usd": -484.1,
+    "median_usd": 187.05,
+    "avg_win_usd": 937.68,
+    "avg_loss_usd": -2035.13,
+    "best_usd": 1971.88,
+    "worst_usd": -7657.06,
+    "worst_10pct_mean_usd": -5312.8,
+    "total_usd": -22268.38,
+    "worst3_vs_all_gains": 0.76
+   },
+   "with_10pct_trailing_stop": {
+    "trades": 28,
+    "win_rate": 0.536,
+    "mean_usd": -403.28,
+    "median_usd": 187.05,
+    "avg_win_usd": 763.23,
+    "avg_loss_usd": -1749.24,
+    "best_usd": 1461.14,
+    "worst_usd": -3317.1,
+    "worst_10pct_mean_usd": -3130.14,
+    "total_usd": -11291.74,
+    "worst3_vs_all_gains": 0.8
+   },
+   "v3": {
+    "assessed": 28,
+    "approved": 4,
+    "approved_mean_usd": 24.68,
+    "skipped_mean_usd": -458.32
+   },
+   "entry_cost_measured": {
+    "median_pct": 0.855,
+    "n_snapshots": 3,
+    "assumed_pct": 1.5
+   }
+  },
+  "Strangle 7d": {
+   "what_it_does": "Sells 1 BTC of a call and a put about 5% out of the money, about 7 days to expiry, at 12:00 UTC whenever it is flat.",
+   "as_run_1btc_no_stops": {
+    "trades": 12,
+    "win_rate": 0.583,
+    "mean_usd": -1712.72,
+    "median_usd": 647.56,
+    "avg_win_usd": 882.28,
+    "avg_loss_usd": -5345.72,
+    "best_usd": 1248.64,
+    "worst_usd": -6643.54,
+    "worst_10pct_mean_usd": -6643.54,
+    "total_usd": -20552.64,
+    "worst3_vs_all_gains": 3.14
+   },
+   "with_10pct_trailing_stop": {
+    "trades": 12,
+    "win_rate": 0.417,
+    "mean_usd": -864.43,
+    "median_usd": -1665.32,
+    "avg_win_usd": 902.65,
+    "avg_loss_usd": -2126.63,
+    "best_usd": 1248.64,
+    "worst_usd": -3405.25,
+    "worst_10pct_mean_usd": -3405.25,
+    "total_usd": -10373.18,
+    "worst3_vs_all_gains": 1.76
+   },
+   "v3": {
+    "assessed": 23,
+    "approved": 5,
+    "approved_mean_usd": -38.76,
+    "skipped_mean_usd": -735.26
+   },
+   "entry_cost_measured": {
+    "median_pct": 1.083,
+    "n_snapshots": 3,
+    "assumed_pct": 1.5
+   }
+  }
+ }
+}

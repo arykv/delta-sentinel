@@ -1,0 +1,1193 @@
+{
+ "summary": {
+  "weeks": 12,
+  "funnel_12_weeks": {
+   "slots": 168,
+   "not_eligible": 74,
+   "no_listing": 8,
+   "held_lock": 54,
+   "held_watch": 0,
+   "rejected_stress": 6,
+   "resized": 11,
+   "full": 15,
+   "filled": 26,
+   "fill_skipped": 0,
+   "requested_btc": 86.0,
+   "approved_btc": 19.1,
+   "filled_btc": 19.1
+  },
+  "approvals_checked": 26,
+  "approvals_over_budget_at_admission": 0,
+  "max_loss_at_admission": 2956.039104230603,
+  "approvals_with_fill_skipped": 0,
+  "excursions_over_budget": [
+   {
+    "window": "crash",
+    "start": "03 Dec 06:00",
+    "end": "03 Dec 09:00",
+    "peak": 3730,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-09-17",
+    "start": "17 Sep 17:00",
+    "end": "17 Sep 17:00",
+    "peak": 3028,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-09-17",
+    "start": "17 Sep 20:00",
+    "end": "17 Sep 21:00",
+    "peak": 3023,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-09-17",
+    "start": "18 Sep 01:00",
+    "end": "18 Sep 14:00",
+    "peak": 3954,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-09-24",
+    "start": "24 Sep 14:00",
+    "end": "26 Sep 11:00",
+    "peak": 4336,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-09-24",
+    "start": "26 Sep 13:00",
+    "end": "26 Sep 15:00",
+    "peak": 3066,
+    "cause": "fill landed this hour"
+   },
+   {
+    "window": "2026-09-24",
+    "start": "26 Sep 18:00",
+    "end": "26 Sep 21:00",
+    "peak": 3111,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-09-24",
+    "start": "27 Sep 00:00",
+    "end": "27 Sep 00:00",
+    "peak": 3064,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-09-24",
+    "start": "27 Sep 02:00",
+    "end": "27 Sep 04:00",
+    "peak": 3114,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-09-24",
+    "start": "27 Sep 06:00",
+    "end": "28 Sep 11:00",
+    "peak": 3570,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-09-24",
+    "start": "28 Sep 13:00",
+    "end": "28 Sep 14:00",
+    "peak": 3331,
+    "cause": "fill landed this hour"
+   },
+   {
+    "window": "2026-09-24",
+    "start": "28 Sep 16:00",
+    "end": "30 Sep 11:00",
+    "peak": 4291,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-09-24",
+    "start": "30 Sep 13:00",
+    "end": "30 Sep 14:00",
+    "peak": 3850,
+    "cause": "fill landed this hour"
+   },
+   {
+    "window": "2026-09-24",
+    "start": "30 Sep 16:00",
+    "end": "01 Oct 00:00",
+    "peak": 3425,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-01",
+    "start": "01 Oct 14:00",
+    "end": "03 Oct 11:00",
+    "peak": 4490,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-01",
+    "start": "03 Oct 17:00",
+    "end": "03 Oct 19:00",
+    "peak": 3078,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-01",
+    "start": "04 Oct 03:00",
+    "end": "05 Oct 11:00",
+    "peak": 3683,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-01",
+    "start": "05 Oct 15:00",
+    "end": "07 Oct 11:00",
+    "peak": 3883,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-08",
+    "start": "08 Oct 15:00",
+    "end": "10 Oct 11:00",
+    "peak": 4271,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-15",
+    "start": "15 Oct 13:00",
+    "end": "17 Oct 11:00",
+    "peak": 4399,
+    "cause": "fill landed this hour"
+   },
+   {
+    "window": "2026-10-22",
+    "start": "22 Oct 17:00",
+    "end": "24 Oct 11:00",
+    "peak": 4032,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-22",
+    "start": "24 Oct 13:00",
+    "end": "24 Oct 18:00",
+    "peak": 3249,
+    "cause": "fill landed this hour"
+   },
+   {
+    "window": "2026-10-22",
+    "start": "24 Oct 22:00",
+    "end": "24 Oct 22:00",
+    "peak": 3041,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-22",
+    "start": "25 Oct 00:00",
+    "end": "25 Oct 05:00",
+    "peak": 3285,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-22",
+    "start": "25 Oct 07:00",
+    "end": "25 Oct 07:00",
+    "peak": 3056,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-22",
+    "start": "25 Oct 09:00",
+    "end": "26 Oct 11:00",
+    "peak": 3974,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-22",
+    "start": "26 Oct 14:00",
+    "end": "26 Oct 14:00",
+    "peak": 3482,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-22",
+    "start": "26 Oct 17:00",
+    "end": "28 Oct 11:00",
+    "peak": 4372,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-10-22",
+    "start": "28 Oct 13:00",
+    "end": "29 Oct 00:00",
+    "peak": 3415,
+    "cause": "fill landed this hour"
+   },
+   {
+    "window": "2026-11-05",
+    "start": "05 Nov 13:00",
+    "end": "05 Nov 16:00",
+    "peak": 4278,
+    "cause": "fill landed this hour"
+   },
+   {
+    "window": "2026-11-12",
+    "start": "12 Nov 14:00",
+    "end": "13 Nov 04:00",
+    "peak": 4649,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-11-26",
+    "start": "27 Nov 15:00",
+    "end": "27 Nov 15:00",
+    "peak": 3035,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-11-26",
+    "start": "27 Nov 17:00",
+    "end": "28 Nov 11:00",
+    "peak": 3322,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-11-26",
+    "start": "02 Dec 19:00",
+    "end": "02 Dec 19:00",
+    "peak": 3017,
+    "cause": "market movement on held positions"
+   },
+   {
+    "window": "2026-11-26",
+    "start": "02 Dec 22:00",
+    "end": "03 Dec 00:00",
+    "peak": 3168,
+    "cause": "market movement on held positions"
+   }
+  ],
+  "stress_gate_decisions_by_bot_12_weeks": {
+   "Strangle 7d": 14,
+   "Straddle 3d": 3
+  },
+  "sequence_reversed": [
+   {
+    "window": "crash",
+    "frozen": -14.79,
+    "reversed": -14.79
+   },
+   {
+    "window": "2026-09-17",
+    "frozen": -8.29,
+    "reversed": -7.66
+   },
+   {
+    "window": "2026-09-24",
+    "frozen": 6.03,
+    "reversed": 4.1
+   },
+   {
+    "window": "2026-10-01",
+    "frozen": -1.13,
+    "reversed": 1.69
+   },
+   {
+    "window": "2026-10-08",
+    "frozen": 3.3,
+    "reversed": 3.16
+   },
+   {
+    "window": "2026-10-15",
+    "frozen": 3.21,
+    "reversed": 2.98
+   },
+   {
+    "window": "2026-10-22",
+    "frozen": 6.26,
+    "reversed": 3.4
+   },
+   {
+    "window": "2026-10-29",
+    "frozen": 0.0,
+    "reversed": 0.0
+   },
+   {
+    "window": "2026-11-05",
+    "frozen": -7.03,
+    "reversed": -7.24
+   },
+   {
+    "window": "2026-11-12",
+    "frozen": -12.81,
+    "reversed": -8.22
+   },
+   {
+    "window": "2026-11-19",
+    "frozen": 0.0,
+    "reversed": 0.0
+   },
+   {
+    "window": "2026-11-26",
+    "frozen": 0.4,
+    "reversed": 0.4
+   },
+   {
+    "window": "2026-12-03",
+    "frozen": 0.0,
+    "reversed": 0.0
+   }
+  ],
+  "sequence_mean_diff_pp": 0.22320208333333202,
+  "locked": {
+   "samples_counted_in_study": 1198,
+   "elapsed_hours_start_end": 1189.0,
+   "total_elapsed_hours": 2016.0,
+   "samples_per_week": [
+    169
+   ]
+  }
+ },
+ "windows": [
+  {
+   "window": "crash",
+   "pnl": -0.14794925000000003,
+   "funnel": {
+    "slots": 22,
+    "not_eligible": 17,
+    "no_listing": 3,
+    "held_lock": 0,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 1,
+    "full": 1,
+    "filled": 2,
+    "fill_skipped": 0,
+    "requested_btc": 2.0,
+    "approved_btc": 1.6,
+    "filled_btc": 1.6
+   },
+   "admissions": [
+    {
+     "t": 1795867200,
+     "bot": "Strangle 7d",
+     "size": 1.0,
+     "loss_at_admission": 1180.5013577802938,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1796126400,
+     "bot": "Straddle 3d",
+     "size": 0.6,
+     "loss_at_admission": 2894.1495011570064,
+     "within_budget": true,
+     "gate_projected_full": 3545.0265087682274
+    }
+   ],
+   "hours_over_budget": 4,
+   "excursions": [
+    {
+     "start": 1796277600,
+     "stress": 3403.9,
+     "cause": "market movement on held positions",
+     "peak": 3730.0,
+     "end": 1796288400
+    }
+   ],
+   "peak_stress": 3730.0,
+   "samples": 265,
+   "elapsed_hours": 264.0,
+   "locked_samples": 135,
+   "locked_elapsed_hours": 134.0
+  },
+  {
+   "window": "2026-09-17",
+   "pnl": -0.08292749999999993,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 6,
+    "no_listing": 0,
+    "held_lock": 5,
+    "held_watch": 0,
+    "rejected_stress": 2,
+    "resized": 0,
+    "full": 1,
+    "filled": 1,
+    "fill_skipped": 0,
+    "requested_btc": 8.0,
+    "approved_btc": 1.0,
+    "filled_btc": 1.0
+   },
+   "admissions": [
+    {
+     "t": 1789646400,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2695.442432435363,
+     "within_budget": true,
+     "gate_projected_full": null
+    }
+   ],
+   "hours_over_budget": 17,
+   "excursions": [
+    {
+     "start": 1789664400,
+     "stress": 3027.6,
+     "cause": "market movement on held positions",
+     "peak": 3027.6,
+     "end": 1789664400
+    },
+    {
+     "start": 1789675200,
+     "stress": 3022.0,
+     "cause": "market movement on held positions",
+     "peak": 3022.8,
+     "end": 1789678800
+    },
+    {
+     "start": 1789693200,
+     "stress": 3081.0,
+     "cause": "market movement on held positions",
+     "peak": 3953.8,
+     "end": 1789740000
+    }
+   ],
+   "peak_stress": 3953.8,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 131,
+   "locked_elapsed_hours": 130.0
+  },
+  {
+   "window": "2026-09-24",
+   "pnl": 0.0603307500000001,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 9,
+    "no_listing": 0,
+    "held_lock": 0,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 2,
+    "full": 3,
+    "filled": 5,
+    "fill_skipped": 0,
+    "requested_btc": 5.0,
+    "approved_btc": 3.9000000000000004,
+    "filled_btc": 3.9000000000000004
+   },
+   "admissions": [
+    {
+     "t": 1790251200,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2710.7372749915303,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1790251200,
+     "bot": "Strangle 7d",
+     "size": 0.1,
+     "loss_at_admission": 2856.415506745084,
+     "within_budget": true,
+     "gate_projected_full": 4838.110605669943
+    },
+    {
+     "t": 1790424000,
+     "bot": "Straddle 3d",
+     "size": 0.8,
+     "loss_at_admission": 2955.8699406917567,
+     "within_budget": true,
+     "gate_projected_full": 3644.920966828303
+    },
+    {
+     "t": 1790596800,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2855.767309701939,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1790769600,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2880.785628724996,
+     "within_budget": true,
+     "gate_projected_full": null
+    }
+   ],
+   "hours_over_budget": 144,
+   "excursions": [
+    {
+     "start": 1790258400,
+     "stress": 3488.2,
+     "cause": "market movement on held positions",
+     "peak": 4335.7,
+     "end": 1790420400
+    },
+    {
+     "start": 1790427600,
+     "stress": 3014.2,
+     "cause": "fill landed this hour",
+     "peak": 3066.3,
+     "end": 1790434800
+    },
+    {
+     "start": 1790445600,
+     "stress": 3003.0,
+     "cause": "market movement on held positions",
+     "peak": 3110.7,
+     "end": 1790456400
+    },
+    {
+     "start": 1790467200,
+     "stress": 3063.7,
+     "cause": "market movement on held positions",
+     "peak": 3063.7,
+     "end": 1790467200
+    },
+    {
+     "start": 1790474400,
+     "stress": 3114.1,
+     "cause": "market movement on held positions",
+     "peak": 3114.1,
+     "end": 1790481600
+    },
+    {
+     "start": 1790488800,
+     "stress": 3114.9,
+     "cause": "market movement on held positions",
+     "peak": 3570.1,
+     "end": 1790593200
+    },
+    {
+     "start": 1790600400,
+     "stress": 3276.8,
+     "cause": "fill landed this hour",
+     "peak": 3330.7,
+     "end": 1790604000
+    },
+    {
+     "start": 1790611200,
+     "stress": 3163.1,
+     "cause": "market movement on held positions",
+     "peak": 4291.0,
+     "end": 1790766000
+    },
+    {
+     "start": 1790773200,
+     "stress": 3850.3,
+     "cause": "fill landed this hour",
+     "peak": 3850.3,
+     "end": 1790776800
+    },
+    {
+     "start": 1790784000,
+     "stress": 3239.5,
+     "cause": "market movement on held positions",
+     "peak": 3425.1,
+     "end": 1790812800
+    }
+   ],
+   "peak_stress": 4335.7,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 0,
+   "locked_elapsed_hours": 0.0
+  },
+  {
+   "window": "2026-10-01",
+   "pnl": -0.01129099999999994,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 9,
+    "no_listing": 0,
+    "held_lock": 1,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 3,
+    "full": 1,
+    "filled": 4,
+    "fill_skipped": 0,
+    "requested_btc": 5.0,
+    "approved_btc": 2.8000000000000003,
+    "filled_btc": 2.8000000000000003
+   },
+   "admissions": [
+    {
+     "t": 1790856000,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2773.2835272991433,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1790856000,
+     "bot": "Strangle 7d",
+     "size": 0.1,
+     "loss_at_admission": 2949.093796957264,
+     "within_budget": true,
+     "gate_projected_full": 4531.386223880354
+    },
+    {
+     "t": 1791028800,
+     "bot": "Straddle 3d",
+     "size": 0.8,
+     "loss_at_admission": 2887.602726458917,
+     "within_budget": true,
+     "gate_projected_full": 3561.152320847465
+    },
+    {
+     "t": 1791201600,
+     "bot": "Straddle 3d",
+     "size": 0.9,
+     "loss_at_admission": 2787.208323741618,
+     "within_budget": true,
+     "gate_projected_full": 3068.031599344287
+    }
+   ],
+   "hours_over_budget": 127,
+   "excursions": [
+    {
+     "start": 1790863200,
+     "stress": 3029.7,
+     "cause": "market movement on held positions",
+     "peak": 4489.8,
+     "end": 1791025200
+    },
+    {
+     "start": 1791046800,
+     "stress": 3003.7,
+     "cause": "market movement on held positions",
+     "peak": 3078.1,
+     "end": 1791054000
+    },
+    {
+     "start": 1791082800,
+     "stress": 3013.4,
+     "cause": "market movement on held positions",
+     "peak": 3682.9,
+     "end": 1791198000
+    },
+    {
+     "start": 1791212400,
+     "stress": 3023.7,
+     "cause": "market movement on held positions",
+     "peak": 3882.7,
+     "end": 1791370800
+    }
+   ],
+   "peak_stress": 4489.8,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 27,
+   "locked_elapsed_hours": 26.0
+  },
+  {
+   "window": "2026-10-08",
+   "pnl": 0.033001999999999976,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 7,
+    "no_listing": 0,
+    "held_lock": 5,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 1,
+    "full": 1,
+    "filled": 2,
+    "fill_skipped": 0,
+    "requested_btc": 7.0,
+    "approved_btc": 1.1,
+    "filled_btc": 1.1
+   },
+   "admissions": [
+    {
+     "t": 1791460800,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2664.3975927696456,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1791460800,
+     "bot": "Strangle 7d",
+     "size": 0.1,
+     "loss_at_admission": 2837.0171598601323,
+     "within_budget": true,
+     "gate_projected_full": 4390.593263674513
+    }
+   ],
+   "hours_over_budget": 45,
+   "excursions": [
+    {
+     "start": 1791471600,
+     "stress": 3140.7,
+     "cause": "market movement on held positions",
+     "peak": 4271.3,
+     "end": 1791630000
+    }
+   ],
+   "peak_stress": 4271.3,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 153,
+   "locked_elapsed_hours": 152.0
+  },
+  {
+   "window": "2026-10-15",
+   "pnl": 0.03213025000000003,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 7,
+    "no_listing": 0,
+    "held_lock": 5,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 1,
+    "full": 1,
+    "filled": 2,
+    "fill_skipped": 0,
+    "requested_btc": 7.0,
+    "approved_btc": 1.2,
+    "filled_btc": 1.2
+   },
+   "admissions": [
+    {
+     "t": 1792065600,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2568.2656289134375,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1792065600,
+     "bot": "Strangle 7d",
+     "size": 0.2,
+     "loss_at_admission": 2881.032961252462,
+     "within_budget": true,
+     "gate_projected_full": 4132.102290608558
+    }
+   ],
+   "hours_over_budget": 47,
+   "excursions": [
+    {
+     "start": 1792069200,
+     "stress": 3219.1,
+     "cause": "fill landed this hour",
+     "peak": 4399.3,
+     "end": 1792234800
+    }
+   ],
+   "peak_stress": 4399.3,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 154,
+   "locked_elapsed_hours": 153.0
+  },
+  {
+   "window": "2026-10-22",
+   "pnl": 0.06255224999999998,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 5,
+    "no_listing": 0,
+    "held_lock": 0,
+    "held_watch": 0,
+    "rejected_stress": 4,
+    "resized": 1,
+    "full": 4,
+    "filled": 5,
+    "fill_skipped": 0,
+    "requested_btc": 9.0,
+    "approved_btc": 4.2,
+    "filled_btc": 4.2
+   },
+   "admissions": [
+    {
+     "t": 1792670400,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2813.5774158679646,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1792843200,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2955.1795819399294,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1793016000,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2553.4862485431886,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1793016000,
+     "bot": "Strangle 7d",
+     "size": 0.2,
+     "loss_at_admission": 2903.249208753639,
+     "within_budget": true,
+     "gate_projected_full": 4302.3010495954395
+    },
+    {
+     "t": 1793188800,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2956.039104230603,
+     "within_budget": true,
+     "gate_projected_full": null
+    }
+   ],
+   "hours_over_budget": 140,
+   "excursions": [
+    {
+     "start": 1792688400,
+     "stress": 3151.9,
+     "cause": "market movement on held positions",
+     "peak": 4031.6,
+     "end": 1792839600
+    },
+    {
+     "start": 1792846800,
+     "stress": 3059.2,
+     "cause": "fill landed this hour",
+     "peak": 3248.9,
+     "end": 1792864800
+    },
+    {
+     "start": 1792879200,
+     "stress": 3041.1,
+     "cause": "market movement on held positions",
+     "peak": 3041.1,
+     "end": 1792879200
+    },
+    {
+     "start": 1792886400,
+     "stress": 3194.2,
+     "cause": "market movement on held positions",
+     "peak": 3285.1,
+     "end": 1792904400
+    },
+    {
+     "start": 1792911600,
+     "stress": 3056.5,
+     "cause": "market movement on held positions",
+     "peak": 3056.5,
+     "end": 1792911600
+    },
+    {
+     "start": 1792918800,
+     "stress": 3121.1,
+     "cause": "market movement on held positions",
+     "peak": 3974.2,
+     "end": 1793012400
+    },
+    {
+     "start": 1793023200,
+     "stress": 3482.0,
+     "cause": "market movement on held positions",
+     "peak": 3482.0,
+     "end": 1793023200
+    },
+    {
+     "start": 1793034000,
+     "stress": 3209.0,
+     "cause": "market movement on held positions",
+     "peak": 4371.9,
+     "end": 1793185200
+    },
+    {
+     "start": 1793192400,
+     "stress": 3155.5,
+     "cause": "fill landed this hour",
+     "peak": 3415.2,
+     "end": 1793232000
+    }
+   ],
+   "peak_stress": 4371.9,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 0,
+   "locked_elapsed_hours": 0.0
+  },
+  {
+   "window": "2026-10-29",
+   "pnl": 0.0,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 0,
+    "no_listing": 0,
+    "held_lock": 14,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 0,
+    "full": 0,
+    "filled": 0,
+    "fill_skipped": 0,
+    "requested_btc": 14.0,
+    "approved_btc": 0.0,
+    "filled_btc": 0.0
+   },
+   "admissions": [],
+   "hours_over_budget": 0,
+   "excursions": [],
+   "peak_stress": 0.0,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 167,
+   "locked_elapsed_hours": 166.0
+  },
+  {
+   "window": "2026-11-05",
+   "pnl": -0.07027824999999999,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 12,
+    "no_listing": 0,
+    "held_lock": 0,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 1,
+    "full": 1,
+    "filled": 2,
+    "fill_skipped": 0,
+    "requested_btc": 2.0,
+    "approved_btc": 1.2,
+    "filled_btc": 1.2
+   },
+   "admissions": [
+    {
+     "t": 1793880000,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2574.1562034071467,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1793880000,
+     "bot": "Strangle 7d",
+     "size": 0.2,
+     "loss_at_admission": 2927.745098610813,
+     "within_budget": true,
+     "gate_projected_full": 4342.100679425477
+    }
+   ],
+   "hours_over_budget": 4,
+   "excursions": [
+    {
+     "start": 1793883600,
+     "stress": 3403.4,
+     "cause": "fill landed this hour",
+     "peak": 4278.3,
+     "end": 1793894400
+    }
+   ],
+   "peak_stress": 4278.3,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 153,
+   "locked_elapsed_hours": 152.0
+  },
+  {
+   "window": "2026-11-12",
+   "pnl": -0.1280715,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 12,
+    "no_listing": 0,
+    "held_lock": 0,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 1,
+    "full": 1,
+    "filled": 2,
+    "fill_skipped": 0,
+    "requested_btc": 2.0,
+    "approved_btc": 1.5,
+    "filled_btc": 1.5
+   },
+   "admissions": [
+    {
+     "t": 1794484800,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 2238.361016731901,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1794484800,
+     "bot": "Strangle 7d",
+     "size": 0.5,
+     "loss_at_admission": 2924.6347965565874,
+     "within_budget": true,
+     "gate_projected_full": 3684.994528128722
+    }
+   ],
+   "hours_over_budget": 15,
+   "excursions": [
+    {
+     "start": 1794492000,
+     "stress": 3286.4,
+     "cause": "market movement on held positions",
+     "peak": 4648.7,
+     "end": 1794542400
+    }
+   ],
+   "peak_stress": 4648.7,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 94,
+   "locked_elapsed_hours": 93.0
+  },
+  {
+   "window": "2026-11-19",
+   "pnl": 0.0,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 0,
+    "no_listing": 4,
+    "held_lock": 10,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 0,
+    "full": 0,
+    "filled": 0,
+    "fill_skipped": 0,
+    "requested_btc": 10.0,
+    "approved_btc": 0.0,
+    "filled_btc": 0.0
+   },
+   "admissions": [],
+   "hours_over_budget": 0,
+   "excursions": [],
+   "peak_stress": 0.0,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 160,
+   "locked_elapsed_hours": 159.0
+  },
+  {
+   "window": "2026-11-26",
+   "pnl": 0.004042000000000101,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 7,
+    "no_listing": 4,
+    "held_lock": 0,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 1,
+    "full": 2,
+    "filled": 3,
+    "fill_skipped": 0,
+    "requested_btc": 3.0,
+    "approved_btc": 2.2,
+    "filled_btc": 2.2
+   },
+   "admissions": [
+    {
+     "t": 1795694400,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 1805.4957011730394,
+     "within_budget": true,
+     "gate_projected_full": null
+    },
+    {
+     "t": 1795780800,
+     "bot": "Strangle 7d",
+     "size": 0.2,
+     "loss_at_admission": 2922.2531096102707,
+     "within_budget": true,
+     "gate_projected_full": 3952.8825335733313
+    },
+    {
+     "t": 1796126400,
+     "bot": "Straddle 3d",
+     "size": 1.0,
+     "loss_at_admission": 1803.7193436302177,
+     "within_budget": true,
+     "gate_projected_full": null
+    }
+   ],
+   "hours_over_budget": 24,
+   "excursions": [
+    {
+     "start": 1795791600,
+     "stress": 3035.1,
+     "cause": "market movement on held positions",
+     "peak": 3035.1,
+     "end": 1795791600
+    },
+    {
+     "start": 1795798800,
+     "stress": 3002.7,
+     "cause": "market movement on held positions",
+     "peak": 3321.5,
+     "end": 1795863600
+    },
+    {
+     "start": 1796238000,
+     "stress": 3017.2,
+     "cause": "market movement on held positions",
+     "peak": 3017.2,
+     "end": 1796238000
+    },
+    {
+     "start": 1796248800,
+     "stress": 3079.9,
+     "cause": "market movement on held positions",
+     "peak": 3167.6,
+     "end": 1796256000
+    }
+   ],
+   "peak_stress": 3321.5,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 0,
+   "locked_elapsed_hours": 0.0
+  },
+  {
+   "window": "2026-12-03",
+   "pnl": 0.0,
+   "funnel": {
+    "slots": 14,
+    "not_eligible": 0,
+    "no_listing": 0,
+    "held_lock": 14,
+    "held_watch": 0,
+    "rejected_stress": 0,
+    "resized": 0,
+    "full": 0,
+    "filled": 0,
+    "fill_skipped": 0,
+    "requested_btc": 14.0,
+    "approved_btc": 0.0,
+    "filled_btc": 0.0
+   },
+   "admissions": [],
+   "hours_over_budget": 0,
+   "excursions": [],
+   "peak_stress": 0.0,
+   "samples": 169,
+   "elapsed_hours": 168.0,
+   "locked_samples": 159,
+   "locked_elapsed_hours": 158.0
+  }
+ ]
+}

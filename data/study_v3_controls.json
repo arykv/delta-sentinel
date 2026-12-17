@@ -1,0 +1,54 @@
+{
+ "skip_rate": 0.796,
+ "seeds": 300,
+ "v3_mean_week_pct": 0.76,
+ "placebo_mean_week_pct": {
+  "mean": -0.28,
+  "p5": -1.07,
+  "p95": 0.6,
+  "max": 1.03
+ },
+ "share_of_placebos_at_or_above_v3": 0.0167,
+ "placebo_worst_week_pct": {
+  "median": -7.36,
+  "best": 0.0
+ },
+ "sensitivity": {
+  "cost_x2": {
+   "C_v2": {
+    "mean_week_pct": -0.78,
+    "worst_week_pct": -9.79,
+    "sum_of_weeks_pct": -9.4
+   },
+   "E_v3_tqe": {
+    "mean_week_pct": 0.73,
+    "worst_week_pct": 0.0,
+    "sum_of_weeks_pct": 8.75
+   }
+  },
+  "cost_x3": {
+   "C_v2": {
+    "mean_week_pct": -0.91,
+    "worst_week_pct": -10.08,
+    "sum_of_weeks_pct": -10.9
+   },
+   "E_v3_tqe": {
+    "mean_week_pct": 0.7,
+    "worst_week_pct": 0.0,
+    "sum_of_weeks_pct": 8.45
+   }
+  },
+  "fill_delay_2h": {
+   "C_v2": {
+    "mean_week_pct": -0.75,
+    "worst_week_pct": -10.06,
+    "sum_of_weeks_pct": -9.0
+   },
+   "E_v3_tqe": {
+    "mean_week_pct": 0.73,
+    "worst_week_pct": 0.0,
+    "sum_of_weeks_pct": 8.78
+   }
+  }
+ }
+}
