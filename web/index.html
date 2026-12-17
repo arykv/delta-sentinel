@@ -1069,6 +1069,9 @@ function spRail(){const el=$("#sp-rail");if(!el||!SP.res)return;
   else nx=`Walk-through done${fixSkip?" (no fix was needed after this move)":""}. <b>Reset demo</b> runs it again.`;
   el.innerHTML=st.map((x,i)=>`<span class="st ${i===cur?"now":x[2]?"skip":x[1]?"done":""}">${x[1]&&!x[2]&&i!==cur?"✓ ":""}${x[0]}</span>`).join("")+`<span class="nx"><span>${nx}</span>${go?'<button class="act pri" id="sp-go" style="padding:4px 10px;font-size:12px">'+go[0]+'</button>':""}</span>`;
   if(go)$("#sp-go").onclick=go[1]}
+// one line for a receipt's Why: each bot's signed part of the loss in the scenario that sets the stress (server numbers, negative = offsets)
+function spBotLine(d){const L=d.per_bot_loss;if(!L||!L.length||!(d.stress>0))return "";
+  return `Under the loss test (${d.worst_scenario}) the book loses ${susd(d.stress)}: `+L.map(b=>`${b.bot} ${susd(b.loss_usd)} (${b.share_pct}%)`).join(", ")+".";}
 function spApplyAlt(a){
   const s=SP.st,before=SP.res.stress,o=SP.res.order;
   if(a.size>0){
@@ -1079,7 +1082,7 @@ function spApplyAlt(a){
   const F=spFinal(o);spLogAdd(`${o.bot} order: ${F.decision} (allowed ${btc(F.fin)} of ${btc(o.requested)} BTC; rules ${btc(F.rules)}, AI check ${SP.ml&&SP.ml.tq?SP.ml.tq.decision:"n/a"}) → applied "${a.name}"`,before,a.stress_after,
     {did:`${o.bot} asked to open ${btc(o.requested)} BTC`,detected:`book alone ${susd(o.stress_before)}, order alone ${susd(o.stress_alone)}, together ${susd(o.stress_full)}; budget ${susd(SP.st.budget)}`,
      decision:`${F.decision}: ${btc(F.fin)} of ${btc(o.requested)} BTC allowed (rules ${btc(F.rules)}, AI check ${SP.ml&&SP.ml.tq?SP.ml.tq.decision:"n/a"})`,
-     why:(o.why||[]).join(" ")||"largest whole-contract size within the budget",action:`trader chose "${a.name}" (${btc(a.size)} BTC), paper only`});
+     why:[(o.why||[]).join(" ")||"largest whole-contract size within the budget",spBotLine(SP.res)].filter(Boolean).join(" "),action:`trader chose "${a.name}" (${btc(a.size)} BTC), paper only`});
   (SP.rail||(SP.rail={})).order=1;
   const mlEl=$("#sp-ml");SP.mlLast=SP.ml&&SP.ml.tq&&mlEl?{html:mlEl.innerHTML,name:a.name,bot:o.bot}:null;
   s.order=null;spEval()}
@@ -1100,7 +1103,7 @@ function spFix(){
   el.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>{const p=d.proposals[+b.dataset.fix],before=d.stress;
     SP.st.positions.forEach((P,i)=>{P.qty=p.qty_after[i]});spLogAdd(`Applied "${p.name}": closed ${p.contracts_closed} contracts, est. cost ${susd(p.est_cost_usd,2)}`,before,p.stress_after,
     {did:`held the book while BTC moved ${SP.st.move}%, IV ${SP.st.iv>=0?"+":""}${SP.st.iv} pts, ${SP.st.h} h passed`,detected:`stress ${susd(before)} against a ${susd(SP.st.budget)} budget`,
-     decision:`reduce-only fix "${p.name}"${p.name===d.recommended?" (recommended)":""}`,why:p.why||"",action:`closed ${p.contracts_closed} contracts on paper, est. cost ${susd(p.est_cost_usd,2)}; stress after ${susd(p.stress_after)}`});
+     decision:`reduce-only fix "${p.name}"${p.name===d.recommended?" (recommended)":""}`,why:[p.why||"",spBotLine(d)].filter(Boolean).join(" "),action:`closed ${p.contracts_closed} contracts on paper, est. cost ${susd(p.est_cost_usd,2)}; stress after ${susd(p.stress_after)}`});
     (SP.rail||(SP.rail={})).fix=1;spEval()})}
 function spPos(){
   const d=SP.res,s=SP.st;

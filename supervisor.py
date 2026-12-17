@@ -387,6 +387,12 @@ def evaluate(req, now=None):
     for x in by_bot:
         x["share_of_loss"] = round(max(0.0, x["loss_in_combined_worst"]) / tot_loss, 4)
     res["bots"] = by_bot
+    # each bot's signed part of the book's loss in the binding (worst) scenario; a hedge shows a negative loss, not clamped
+    res["per_bot_loss"] = [{"bot": x["bot"], "loss_usd": x["loss_in_combined_worst"],
+                            "share_pct": round(100 * x["loss_in_combined_worst"] / st, 1) if st > 0 else None} for x in by_bot]
+    # each bot's signed share of the book's loss in the binding (worst) scenario; a hedge shows a negative loss, not clamped
+    res["per_bot_loss"] = [{"bot": x["bot"], "loss_usd": x["loss_in_combined_worst"],
+                            "share_pct": round(100 * x["loss_in_combined_worst"] / st, 1) if st > 0 else None} for x in by_bot]
     res["sum_standalone"] = round(sum(x["standalone_stress"] for x in by_bot), 2)
     res["grid"] = {"btc": GRID_S, "iv_pts": [round(v * 100) for v in GRID_V],
                    "pnl": [[round(float(gpnl[j * len(GRID_S) + k]), 2) for k in range(len(GRID_S))] for j in range(len(GRID_V))],
