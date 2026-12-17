@@ -1,0 +1,1467 @@
+{
+ "generated_utc": "2026-12-17T11:18:43Z",
+ "script": "research/audit2/hedge_volume.py",
+ "label": "POST-HOC WHAT-IF on the same retrospective period (17 Sep - 10 Dec 2026); HEDGE designed 17 Dec 2026",
+ "prestatement": " (written 17 Dec 2026 before this script was first run; not changed after results)\n\nLabel. Post-hoc what-if on the same retrospective period (17 Sep - 10 Dec 2026). The HEDGE alternative\n(supervisor.admit's res[\"hedge_wings\"]) was designed on 17 Dec 2026, after every study in this repo was run.\n\nOrder flow. The admission study's own P3 run: research/audit2/admission_flow.simulate(mk, \"P3\", study.windows(),\nsup_check=True), unchanged (same $40k account, two B_stops bots, $3,000 budget, BTC +/-5% with IV +10 pts). Its 38\nentry requests (research/audit2/out/admission_flow.json variants.P3.entry_requests) are the decisions measured here.\nCheck before reporting: the re-run's P3 requests must equal admission_flow.json's P3 requests (time, bot, admitted\nsize); otherwise nothing is reported. At each request supervisor.admit is run on the same book (as admission_flow's\nsup_check does) and its full answer, including hedge_wings, is kept.\n\nThree answers per request, counted at the decision hour (this is the narrower, decision-level version, NOT a\nre-simulated path):\n  U  unmanaged: the full requested 1.0 BTC (both sold legs).\n  R  Sentinel REDUCE: the size P3 admitted (as in admission_flow).\n  H  HEDGE: where supervisor.admit's decision is REDUCE or BLOCK and it returns hedge_wings, the order at\n     hedge_wings[\"size\"] (sold legs) plus every wing leg at its qty_btc; everywhere else the same as R.\nVolume, per leg (delta_case.policy_row's units): contracts = size / 0.001, notional USD = size x spot. Fees per leg:\ndelta_case.leg_fee(rates, spot, premium, size) = min(0.0001 x spot, 0.035 x premium) x size, rates from\ndata/delta_case.json (no live fetch). Spot and option prices: the decision hour's spot (request \"S\") and recorded\nMARK; wing legs at hedge_wings' model_price (Black-Scholes at the sold leg's IV), the price supervisor.admit uses.\nEntry side only: exits, stops, settlement and the later path are not counted (holding wings would change later stops,\nrequests and sizes; that is not simulated).\nReported: U, R, H totals of contracts, notional and fees; H vs U and R vs U in %; H vs R; wing premium paid; how many\nREDUCE/BLOCK answers had hedge_wings and how many of those kept the full 1.0 BTC; worst-case loss after the hedge\n(hedge_wings stress_after) against the $3,000 budget, re-checked independently with study.scen_pnl on the same book.\nFor context only (different measurement): the \"85% less option volume\" figure is data/delta_case.json headline\n(delta_case.py: policy_row A_unmanaged vs E_v3_tqe, full continuous paths, entry + stop exits, option_notional_usd).\n",
+ "prestatement_sha256": "9fcfb0c2115c7c25db3f24f9bd28db51c9ae1fe8e41b6fa1117731de28740b8c",
+ "order_flow": "research/audit2/admission_flow.py P3 run (re-run, checked identical to out/admission_flow.json)",
+ "order_flow_identical_to_admission_flow_json": true,
+ "budget_usd": 3000.0,
+ "fee_rates": {
+  "taker_commission_rate": 0.0001,
+  "premium_commission_rate": 0.035,
+  "source": "Delta India public API /v2/products/C-BTC-46400-171226",
+  "fetched_utc": 1797435139.5180779
+ },
+ "requests": 38,
+ "supervisor_reduce_or_block": 19,
+ "with_hedge_wings_taken": 15,
+ "hedges_keeping_full_1btc": 11,
+ "supervisor_vs_p3_size_mismatches": 0,
+ "totals": {
+  "unmanaged": {
+   "contracts": 76000,
+   "notional_usd": 5933638.36,
+   "fees_usd": 580.8
+  },
+  "reduce": {
+   "contracts": 53856,
+   "notional_usd": 4161659.35,
+   "fees_usd": 415.6
+  },
+  "hedge": {
+   "contracts": 84188,
+   "notional_usd": 6485969.73,
+   "fees_usd": 538.33
+  }
+ },
+ "comparison": {
+  "contracts": {
+   "reduce_vs_unmanaged_pct": -29.14,
+   "hedge_vs_unmanaged_pct": 10.77,
+   "hedge_vs_reduce_pct": 56.32
+  },
+  "notional_usd": {
+   "reduce_vs_unmanaged_pct": -29.86,
+   "hedge_vs_unmanaged_pct": 9.31,
+   "hedge_vs_reduce_pct": 55.85
+  },
+  "fees_usd": {
+   "reduce_vs_unmanaged_pct": -28.44,
+   "hedge_vs_unmanaged_pct": -7.31,
+   "hedge_vs_reduce_pct": 29.53
+  }
+ },
+ "wing_premium_paid_usd": 3886.72,
+ "worst_loss_after_hedge": {
+  "max_stress_after_supervisor_usd": 2999.72,
+  "max_stress_after_recheck_usd": 2999.72,
+  "budget_usd": 3000.0,
+  "all_within_budget_supervisor": true,
+  "all_within_budget_recheck": true,
+  "cases": [
+   {
+    "utc": "2026-09-17 12:00",
+    "bot": "Strangle 7d",
+    "size": 1.0,
+    "width_pct": 3.0,
+    "stress_after_supervisor": 2909.56,
+    "stress_after_recheck": 2909.56,
+    "premium_paid": 1670.9
+   },
+   {
+    "utc": "2026-09-24 12:00",
+    "bot": "Straddle 3d",
+    "size": 1.0,
+    "width_pct": 5.0,
+    "stress_after_supervisor": 1919.74,
+    "stress_after_recheck": 1919.73,
+    "premium_paid": 39.54
+   },
+   {
+    "utc": "2026-09-26 12:00",
+    "bot": "Straddle 3d",
+    "size": 1.0,
+    "width_pct": 5.0,
+    "stress_after_supervisor": 2762.36,
+    "stress_after_recheck": 2762.36,
+    "premium_paid": 0.03
+   },
+   {
+    "utc": "2026-09-26 12:00",
+    "bot": "Strangle 7d",
+    "size": 0.006,
+    "width_pct": 1.5,
+    "stress_after_supervisor": 2999.67,
+    "stress_after_recheck": 2999.67,
+    "premium_paid": 1.42
+   },
+   {
+    "utc": "2026-10-09 12:00",
+    "bot": "Strangle 7d",
+    "size": 0.085,
+    "width_pct": 1.5,
+    "stress_after_supervisor": 2999.72,
+    "stress_after_recheck": 2999.72,
+    "premium_paid": 30.28
+   },
+   {
+    "utc": "2026-10-11 12:00",
+    "bot": "Straddle 3d",
+    "size": 1.0,
+    "width_pct": 5.0,
+    "stress_after_supervisor": 2172.23,
+    "stress_after_recheck": 2172.41,
+    "premium_paid": 5.1
+   },
+   {
+    "utc": "2026-10-16 12:00",
+    "bot": "Straddle 3d",
+    "size": 1.0,
+    "width_pct": 5.0,
+    "stress_after_supervisor": 2319.65,
+    "stress_after_recheck": 2318.74,
+    "premium_paid": 2.27
+   },
+   {
+    "utc": "2026-10-18 12:00",
+    "bot": "Strangle 7d",
+    "size": 0.45,
+    "width_pct": 1.5,
+    "stress_after_supervisor": 2999.69,
+    "stress_after_recheck": 2999.69,
+    "premium_paid": 81.3
+   },
+   {
+    "utc": "2026-10-23 12:00",
+    "bot": "Straddle 3d",
+    "size": 1.0,
+    "width_pct": 5.0,
+    "stress_after_supervisor": 2303.79,
+    "stress_after_recheck": 2305.41,
+    "premium_paid": 1.75
+   },
+   {
+    "utc": "2026-10-23 12:00",
+    "bot": "Strangle 7d",
+    "size": 0.006,
+    "width_pct": 1.5,
+    "stress_after_supervisor": 2999.72,
+    "stress_after_recheck": 2999.72,
+    "premium_paid": 2.51
+   },
+   {
+    "utc": "2026-10-30 12:00",
+    "bot": "Strangle 7d",
+    "size": 1.0,
+    "width_pct": 1.5,
+    "stress_after_supervisor": 2762.75,
+    "stress_after_recheck": 2762.75,
+    "premium_paid": 696.17
+   },
+   {
+    "utc": "2026-11-01 12:00",
+    "bot": "Straddle 3d",
+    "size": 1.0,
+    "width_pct": 5.0,
+    "stress_after_supervisor": 2075.4,
+    "stress_after_recheck": 2075.4,
+    "premium_paid": 20.89
+   },
+   {
+    "utc": "2026-11-06 12:00",
+    "bot": "Strangle 7d",
+    "size": 1.0,
+    "width_pct": 3.0,
+    "stress_after_supervisor": 2838.13,
+    "stress_after_recheck": 2838.14,
+    "premium_paid": 377.62
+   },
+   {
+    "utc": "2026-11-19 12:00",
+    "bot": "Strangle 7d",
+    "size": 1.0,
+    "width_pct": 5.0,
+    "stress_after_supervisor": 2393.33,
+    "stress_after_recheck": 2393.33,
+    "premium_paid": 239.59
+   },
+   {
+    "utc": "2026-11-27 12:00",
+    "bot": "Strangle 7d",
+    "size": 1.0,
+    "width_pct": 1.5,
+    "stress_after_supervisor": 2831.67,
+    "stress_after_recheck": 2831.67,
+    "premium_paid": 717.35
+   }
+  ]
+ },
+ "context_85pct_figure": {
+  "source": "data/delta_case.json via delta_case.py policy_row (full continuous paths)",
+  "A_unmanaged_option_notional_usd": 7034780,
+  "E_v3_tqe_option_notional_usd": 1057261,
+  "A_fees_usd": 702.01,
+  "E_fees_usd": 97.23,
+  "note": "Different flow (A vs v3 with TQE/health lock), different measurement; not comparable 1:1."
+ },
+ "limits": [
+  "Decision-level only: entry legs at the decision hour; exits, stops, settlement fees not counted.",
+  "The path is not re-simulated: holding wings would change later P&L, stops and requests.",
+  "Wing legs priced at supervisor.admit's Black-Scholes model price (sold leg's IV, no smile), not a recorded mark.",
+  "One 12-week window, one $40k account, two stylised bots; 38 requests."
+ ],
+ "rows": [
+  {
+   "utc": "2026-09-17 12:00",
+   "bot": "Straddle 3d",
+   "S": 76455.51,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 0.0,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 152911.02,
+    "R": 152911.02,
+    "H": 152911.02
+   },
+   "fees_usd": {
+    "U": 15.2911,
+    "R": 15.2911,
+    "H": 15.2911
+   }
+  },
+  {
+   "utc": "2026-09-17 12:00",
+   "bot": "Strangle 7d",
+   "S": 76455.51,
+   "p3_admitted": 0.099,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.099,
+   "stress_before": 2695.44,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 3.0,
+   "hedge_stress_after": 2909.56,
+   "hedge_stress_recheck": 2909.56,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 76500.0,
+     "settle": 1790337600,
+     "qty_btc": 1.0,
+     "model_price": 1477.26
+    },
+    {
+     "kind": "P",
+     "K": 72500.0,
+     "settle": 1790337600,
+     "qty_btc": 1.0,
+     "model_price": 193.64
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 198.0,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 152911.02,
+    "R": 15138.19,
+    "H": 305822.04
+   },
+   "fees_usd": {
+    "U": 15.2911,
+    "R": 1.5138,
+    "H": 29.7141
+   }
+  },
+  {
+   "utc": "2026-09-24 12:00",
+   "bot": "Straddle 3d",
+   "S": 83462.06,
+   "p3_admitted": 0.955,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.955,
+   "stress_before": 409.64,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 5.0,
+   "hedge_stress_after": 1919.74,
+   "hedge_stress_recheck": 1919.73,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 87500.0,
+     "settle": 1790424000,
+     "qty_btc": 1.0,
+     "model_price": 31.15
+    },
+    {
+     "kind": "P",
+     "K": 79000.0,
+     "settle": 1790424000,
+     "qty_btc": 1.0,
+     "model_price": 8.39
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 1909.9999999999998,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 166924.12,
+    "R": 159412.53,
+    "H": 333848.24
+   },
+   "fees_usd": {
+    "U": 16.6924,
+    "R": 15.9413,
+    "H": 18.0763
+   }
+  },
+  {
+   "utc": "2026-09-25 12:00",
+   "bot": "Strangle 7d",
+   "S": 84534.69,
+   "p3_admitted": 0.0,
+   "supervisor_decision": "BLOCK",
+   "supervisor_allowed": 0.0,
+   "stress_before": 3725.53,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 0.0,
+    "H": 0.0
+   },
+   "notional_usd": {
+    "U": 169069.38,
+    "R": 0.0,
+    "H": 0.0
+   },
+   "fees_usd": {
+    "U": 16.9069,
+    "R": 0.0,
+    "H": 0.0
+   }
+  },
+  {
+   "utc": "2026-09-26 12:00",
+   "bot": "Straddle 3d",
+   "S": 84130.7,
+   "p3_admitted": 0.87,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.87,
+   "stress_before": 0.0,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 5.0,
+   "hedge_stress_after": 2762.36,
+   "hedge_stress_recheck": 2762.36,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 88500.0,
+     "settle": 1790596800,
+     "qty_btc": 1.0,
+     "model_price": 0.02
+    },
+    {
+     "kind": "P",
+     "K": 80000.0,
+     "settle": 1790596800,
+     "qty_btc": 1.0,
+     "model_price": 0.01
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 1740.0,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 168261.4,
+    "R": 146387.42,
+    "H": 336522.8
+   },
+   "fees_usd": {
+    "U": 16.8261,
+    "R": 14.6387,
+    "H": 16.8272
+   }
+  },
+  {
+   "utc": "2026-09-26 12:00",
+   "bot": "Strangle 7d",
+   "S": 84130.7,
+   "p3_admitted": 0.001,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.001,
+   "stress_before": 2997.37,
+   "hedge_taken": true,
+   "hedge_size": 0.006,
+   "hedge_width_pct": 1.5,
+   "hedge_stress_after": 2999.67,
+   "hedge_stress_recheck": 2999.67,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 90000.0,
+     "settle": 1790942400,
+     "qty_btc": 0.006,
+     "model_price": 54.99
+    },
+    {
+     "kind": "P",
+     "K": 80500.0,
+     "settle": 1790942400,
+     "qty_btc": 0.006,
+     "model_price": 180.95
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 2.0,
+    "H": 24.0
+   },
+   "notional_usd": {
+    "U": 168261.4,
+    "R": 168.26,
+    "H": 2019.14
+   },
+   "fees_usd": {
+    "U": 13.6082,
+    "R": 0.0136,
+    "H": 0.1312
+   }
+  },
+  {
+   "utc": "2026-09-28 12:00",
+   "bot": "Straddle 3d",
+   "S": 83051.93,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 2.51,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 166103.86,
+    "R": 166103.86,
+    "H": 166103.86
+   },
+   "fees_usd": {
+    "U": 16.6104,
+    "R": 16.6104,
+    "H": 16.6104
+   }
+  },
+  {
+   "utc": "2026-09-30 12:00",
+   "bot": "Straddle 3d",
+   "S": 83883.37,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 2.04,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 167766.74,
+    "R": 167766.74,
+    "H": 167766.74
+   },
+   "fees_usd": {
+    "U": 16.7767,
+    "R": 16.7767,
+    "H": 16.7767
+   }
+  },
+  {
+   "utc": "2026-10-02 12:00",
+   "bot": "Strangle 7d",
+   "S": 86378.14,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 0.0,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 172756.28,
+    "R": 172756.28,
+    "H": 172756.28
+   },
+   "fees_usd": {
+    "U": 17.2756,
+    "R": 17.2756,
+    "H": 17.2756
+   }
+  },
+  {
+   "utc": "2026-10-08 12:00",
+   "bot": "Straddle 3d",
+   "S": 82468.87,
+   "p3_admitted": 0.0,
+   "supervisor_decision": "BLOCK",
+   "supervisor_allowed": 0.0,
+   "stress_before": 3227.31,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 0.0,
+    "H": 0.0
+   },
+   "notional_usd": {
+    "U": 164937.74,
+    "R": 0.0,
+    "H": 0.0
+   },
+   "fees_usd": {
+    "U": 16.4938,
+    "R": 0.0,
+    "H": 0.0
+   }
+  },
+  {
+   "utc": "2026-10-09 12:00",
+   "bot": "Straddle 3d",
+   "S": 83199.73,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 0.0,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 166399.46,
+    "R": 166399.46,
+    "H": 166399.46
+   },
+   "fees_usd": {
+    "U": 16.6399,
+    "R": 16.6399,
+    "H": 16.6399
+   }
+  },
+  {
+   "utc": "2026-10-09 12:00",
+   "bot": "Strangle 7d",
+   "S": 83199.73,
+   "p3_admitted": 0.021,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.021,
+   "stress_before": 2966.29,
+   "hedge_taken": true,
+   "hedge_size": 0.085,
+   "hedge_width_pct": 1.5,
+   "hedge_stress_after": 2999.72,
+   "hedge_stress_recheck": 2999.72,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 89000.0,
+     "settle": 1792152000,
+     "qty_btc": 0.085,
+     "model_price": 153.15
+    },
+    {
+     "kind": "P",
+     "K": 78000.0,
+     "settle": 1792152000,
+     "qty_btc": 0.085,
+     "model_price": 203.07
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 42.0,
+    "H": 340.0
+   },
+   "notional_usd": {
+    "U": 166399.46,
+    "R": 3494.39,
+    "H": 28287.91
+   },
+   "fees_usd": {
+    "U": 16.6399,
+    "R": 0.3494,
+    "H": 2.4741
+   }
+  },
+  {
+   "utc": "2026-10-11 12:00",
+   "bot": "Straddle 3d",
+   "S": 83121.91,
+   "p3_admitted": 0.998,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.998,
+   "stress_before": 29.96,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 5.0,
+   "hedge_stress_after": 2172.23,
+   "hedge_stress_recheck": 2172.41,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 87500.0,
+     "settle": 1791892800,
+     "qty_btc": 1.0,
+     "model_price": 3.64
+    },
+    {
+     "kind": "P",
+     "K": 79000.0,
+     "settle": 1791892800,
+     "qty_btc": 1.0,
+     "model_price": 1.46
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 1996.0,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 166243.82,
+    "R": 165911.33,
+    "H": 332487.64
+   },
+   "fees_usd": {
+    "U": 16.6244,
+    "R": 16.5911,
+    "H": 16.8029
+   }
+  },
+  {
+   "utc": "2026-10-13 12:00",
+   "bot": "Straddle 3d",
+   "S": 83325.54,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 27.44,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 166651.08,
+    "R": 166651.08,
+    "H": 166651.08
+   },
+   "fees_usd": {
+    "U": 16.6651,
+    "R": 16.6651,
+    "H": 16.6651
+   }
+  },
+  {
+   "utc": "2026-10-16 12:00",
+   "bot": "Straddle 3d",
+   "S": 82601.88,
+   "p3_admitted": 0.978,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.978,
+   "stress_before": 0.0,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 5.0,
+   "hedge_stress_after": 2319.65,
+   "hedge_stress_recheck": 2318.74,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 86500.0,
+     "settle": 1792324800,
+     "qty_btc": 1.0,
+     "model_price": 2.07
+    },
+    {
+     "kind": "P",
+     "K": 78500.0,
+     "settle": 1792324800,
+     "qty_btc": 1.0,
+     "model_price": 0.2
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 1956.0,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 165203.76,
+    "R": 161569.28,
+    "H": 330407.52
+   },
+   "fees_usd": {
+    "U": 16.5204,
+    "R": 16.1569,
+    "H": 16.5998
+   }
+  },
+  {
+   "utc": "2026-10-16 12:00",
+   "bot": "Strangle 7d",
+   "S": 82601.88,
+   "p3_admitted": 0.0,
+   "supervisor_decision": "BLOCK",
+   "supervisor_allowed": 0.0,
+   "stress_before": 2999.68,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 0.0,
+    "H": 0.0
+   },
+   "notional_usd": {
+    "U": 165203.76,
+    "R": 0.0,
+    "H": 0.0
+   },
+   "fees_usd": {
+    "U": 15.1017,
+    "R": 0.0,
+    "H": 0.0
+   }
+  },
+  {
+   "utc": "2026-10-17 12:00",
+   "bot": "Strangle 7d",
+   "S": 81537.47,
+   "p3_admitted": 0.0,
+   "supervisor_decision": "BLOCK",
+   "supervisor_allowed": 0.0,
+   "stress_before": 3806.97,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 0.0,
+    "H": 0.0
+   },
+   "notional_usd": {
+    "U": 163074.94,
+    "R": 0.0,
+    "H": 0.0
+   },
+   "fees_usd": {
+    "U": 11.9952,
+    "R": 0.0,
+    "H": 0.0
+   }
+  },
+  {
+   "utc": "2026-10-18 12:00",
+   "bot": "Straddle 3d",
+   "S": 82039.97,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 0.0,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 164079.94,
+    "R": 164079.94,
+    "H": 164079.94
+   },
+   "fees_usd": {
+    "U": 16.408,
+    "R": 16.408,
+    "H": 16.408
+   }
+  },
+  {
+   "utc": "2026-10-18 12:00",
+   "bot": "Strangle 7d",
+   "S": 82039.97,
+   "p3_admitted": 0.155,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.155,
+   "stress_before": 2782.08,
+   "hedge_taken": true,
+   "hedge_size": 0.45,
+   "hedge_width_pct": 1.5,
+   "hedge_stress_after": 2999.69,
+   "hedge_stress_recheck": 2999.69,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 87500.0,
+     "settle": 1792756800,
+     "qty_btc": 0.45,
+     "model_price": 42.92
+    },
+    {
+     "kind": "P",
+     "K": 77000.0,
+     "settle": 1792756800,
+     "qty_btc": 0.45,
+     "model_price": 137.75
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 310.0,
+    "H": 1800.0
+   },
+   "notional_usd": {
+    "U": 164079.94,
+    "R": 25432.39,
+    "H": 147671.95
+   },
+   "fees_usd": {
+    "U": 12.7971,
+    "R": 1.9835,
+    "H": 8.6042
+   }
+  },
+  {
+   "utc": "2026-10-20 12:00",
+   "bot": "Straddle 3d",
+   "S": 81467.05,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 232.99,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 162934.1,
+    "R": 162934.1,
+    "H": 162934.1
+   },
+   "fees_usd": {
+    "U": 16.2934,
+    "R": 16.2934,
+    "H": 16.2934
+   }
+  },
+  {
+   "utc": "2026-10-23 12:00",
+   "bot": "Straddle 3d",
+   "S": 81697.49,
+   "p3_admitted": 0.952,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.952,
+   "stress_before": 0.0,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 5.0,
+   "hedge_stress_after": 2303.79,
+   "hedge_stress_recheck": 2305.41,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 85500.0,
+     "settle": 1792929600,
+     "qty_btc": 1.0,
+     "model_price": 1.66
+    },
+    {
+     "kind": "P",
+     "K": 77500.0,
+     "settle": 1792929600,
+     "qty_btc": 1.0,
+     "model_price": 0.09
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 1903.9999999999998,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 163394.98,
+    "R": 155552.02,
+    "H": 326789.96
+   },
+   "fees_usd": {
+    "U": 16.3395,
+    "R": 15.5552,
+    "H": 16.4007
+   }
+  },
+  {
+   "utc": "2026-10-23 12:00",
+   "bot": "Strangle 7d",
+   "S": 81697.49,
+   "p3_admitted": 0.001,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.001,
+   "stress_before": 2997.44,
+   "hedge_taken": true,
+   "hedge_size": 0.006,
+   "hedge_width_pct": 1.5,
+   "hedge_stress_after": 2999.72,
+   "hedge_stress_recheck": 2999.72,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 87000.0,
+     "settle": 1793361600,
+     "qty_btc": 0.006,
+     "model_price": 117.04
+    },
+    {
+     "kind": "P",
+     "K": 78500.0,
+     "settle": 1793361600,
+     "qty_btc": 0.006,
+     "model_price": 301.81
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 2.0,
+    "H": 24.0
+   },
+   "notional_usd": {
+    "U": 163394.98,
+    "R": 163.39,
+    "H": 1960.74
+   },
+   "fees_usd": {
+    "U": 16.3395,
+    "R": 0.0163,
+    "H": 0.1716
+   }
+  },
+  {
+   "utc": "2026-10-25 12:00",
+   "bot": "Straddle 3d",
+   "S": 80543.43,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 2.63,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 161086.86,
+    "R": 161086.86,
+    "H": 161086.86
+   },
+   "fees_usd": {
+    "U": 16.1087,
+    "R": 16.1087,
+    "H": 16.1087
+   }
+  },
+  {
+   "utc": "2026-10-27 12:00",
+   "bot": "Straddle 3d",
+   "S": 79880.84,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 2.96,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 159761.68,
+    "R": 159761.68,
+    "H": 159761.68
+   },
+   "fees_usd": {
+    "U": 15.9762,
+    "R": 15.9762,
+    "H": 15.9762
+   }
+  },
+  {
+   "utc": "2026-10-30 12:00",
+   "bot": "Straddle 3d",
+   "S": 77341.43,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 0.0,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 154682.86,
+    "R": 154682.86,
+    "H": 154682.86
+   },
+   "fees_usd": {
+    "U": 15.4683,
+    "R": 15.4683,
+    "H": 15.4683
+   }
+  },
+  {
+   "utc": "2026-10-30 12:00",
+   "bot": "Strangle 7d",
+   "S": 77341.43,
+   "p3_admitted": 0.303,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.303,
+   "stress_before": 2586.78,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 1.5,
+   "hedge_stress_after": 2762.75,
+   "hedge_stress_recheck": 2762.75,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 82000.0,
+     "settle": 1793966400,
+     "qty_btc": 1.0,
+     "model_price": 376.19
+    },
+    {
+     "kind": "P",
+     "K": 72000.0,
+     "settle": 1793966400,
+     "qty_btc": 1.0,
+     "model_price": 319.97
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 606.0,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 154682.86,
+    "R": 46868.91,
+    "H": 309365.72
+   },
+   "fees_usd": {
+    "U": 15.4683,
+    "R": 4.6869,
+    "H": 30.9366
+   }
+  },
+  {
+   "utc": "2026-11-01 12:00",
+   "bot": "Straddle 3d",
+   "S": 77927.23,
+   "p3_admitted": 0.994,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.994,
+   "stress_before": 534.13,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 5.0,
+   "hedge_stress_after": 2075.4,
+   "hedge_stress_recheck": 2075.4,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 82000.0,
+     "settle": 1793707200,
+     "qty_btc": 1.0,
+     "model_price": 13.8
+    },
+    {
+     "kind": "P",
+     "K": 74000.0,
+     "settle": 1793707200,
+     "qty_btc": 1.0,
+     "model_price": 7.09
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 1988.0,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 155854.46,
+    "R": 154919.33,
+    "H": 311708.92
+   },
+   "fees_usd": {
+    "U": 15.5854,
+    "R": 15.4919,
+    "H": 16.3166
+   }
+  },
+  {
+   "utc": "2026-11-03 12:00",
+   "bot": "Straddle 3d",
+   "S": 77083.27,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 366.52,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 154166.54,
+    "R": 154166.54,
+    "H": 154166.54
+   },
+   "fees_usd": {
+    "U": 15.4167,
+    "R": 15.4167,
+    "H": 15.4167
+   }
+  },
+  {
+   "utc": "2026-11-06 12:00",
+   "bot": "Straddle 3d",
+   "S": 76118.05,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 0.0,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 152236.1,
+    "R": 152236.1,
+    "H": 152236.1
+   },
+   "fees_usd": {
+    "U": 15.2236,
+    "R": 15.2236,
+    "H": 15.2236
+   }
+  },
+  {
+   "utc": "2026-11-06 12:00",
+   "bot": "Strangle 7d",
+   "S": 76118.05,
+   "p3_admitted": 0.441,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.441,
+   "stress_before": 2417.81,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 3.0,
+   "hedge_stress_after": 2838.13,
+   "hedge_stress_recheck": 2838.14,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 82500.0,
+     "settle": 1794571200,
+     "qty_btc": 1.0,
+     "model_price": 153.71
+    },
+    {
+     "kind": "P",
+     "K": 70000.0,
+     "settle": 1794571200,
+     "qty_btc": 1.0,
+     "model_price": 223.91
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 882.0,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 152236.1,
+    "R": 67136.12,
+    "H": 304472.2
+   },
+   "fees_usd": {
+    "U": 15.2236,
+    "R": 6.7136,
+    "H": 28.2153
+   }
+  },
+  {
+   "utc": "2026-11-08 12:00",
+   "bot": "Straddle 3d",
+   "S": 75947.09,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 576.0,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 151894.18,
+    "R": 151894.18,
+    "H": 151894.18
+   },
+   "fees_usd": {
+    "U": 15.1894,
+    "R": 15.1894,
+    "H": 15.1894
+   }
+  },
+  {
+   "utc": "2026-11-10 12:00",
+   "bot": "Straddle 3d",
+   "S": 74393.53,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 788.01,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 148787.06,
+    "R": 148787.06,
+    "H": 148787.06
+   },
+   "fees_usd": {
+    "U": 14.8787,
+    "R": 14.8787,
+    "H": 14.8787
+   }
+  },
+  {
+   "utc": "2026-11-13 12:00",
+   "bot": "Strangle 7d",
+   "S": 69289.39,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 0.0,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 138578.78,
+    "R": 138578.78,
+    "H": 138578.78
+   },
+   "fees_usd": {
+    "U": 13.8579,
+    "R": 13.8579,
+    "H": 13.8579
+   }
+  },
+  {
+   "utc": "2026-11-19 12:00",
+   "bot": "Straddle 3d",
+   "S": 63918.81,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 0.0,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 127837.62,
+    "R": 127837.62,
+    "H": 127837.62
+   },
+   "fees_usd": {
+    "U": 12.7838,
+    "R": 12.7838,
+    "H": 12.7838
+   }
+  },
+  {
+   "utc": "2026-11-19 12:00",
+   "bot": "Strangle 7d",
+   "S": 63918.81,
+   "p3_admitted": 0.9,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.9,
+   "stress_before": 1823.32,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 5.0,
+   "hedge_stress_after": 2393.33,
+   "hedge_stress_recheck": 2393.33,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 71000.0,
+     "settle": 1795780800,
+     "qty_btc": 1.0,
+     "model_price": 77.51
+    },
+    {
+     "kind": "P",
+     "K": 58000.0,
+     "settle": 1795780800,
+     "qty_btc": 1.0,
+     "model_price": 162.08
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 1800.0,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 127837.62,
+    "R": 115053.86,
+    "H": 255675.24
+   },
+   "fees_usd": {
+    "U": 12.7838,
+    "R": 11.5054,
+    "H": 21.1694
+   }
+  },
+  {
+   "utc": "2026-11-26 12:00",
+   "bot": "Straddle 3d",
+   "S": 60688.34,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 0.0,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 121376.68,
+    "R": 121376.68,
+    "H": 121376.68
+   },
+   "fees_usd": {
+    "U": 12.1377,
+    "R": 12.1377,
+    "H": 12.1377
+   }
+  },
+  {
+   "utc": "2026-11-27 12:00",
+   "bot": "Strangle 7d",
+   "S": 61631.55,
+   "p3_admitted": 0.26,
+   "supervisor_decision": "REDUCE",
+   "supervisor_allowed": 0.26,
+   "stress_before": 2664.6,
+   "hedge_taken": true,
+   "hedge_size": 1.0,
+   "hedge_width_pct": 1.5,
+   "hedge_stress_after": 2831.67,
+   "hedge_stress_recheck": 2831.67,
+   "wing_legs": [
+    {
+     "kind": "C",
+     "K": 65500.0,
+     "settle": 1796385600,
+     "qty_btc": 1.0,
+     "model_price": 378.42
+    },
+    {
+     "kind": "P",
+     "K": 57500.0,
+     "settle": 1796385600,
+     "qty_btc": 1.0,
+     "model_price": 338.93
+    }
+   ],
+   "contracts": {
+    "U": 2000.0,
+    "R": 520.0,
+    "H": 4000.0
+   },
+   "notional_usd": {
+    "U": 123263.1,
+    "R": 32048.41,
+    "H": 246526.2
+   },
+   "fees_usd": {
+    "U": 12.3263,
+    "R": 3.2048,
+    "H": 24.6526
+   }
+  },
+  {
+   "utc": "2026-12-01 12:00",
+   "bot": "Straddle 3d",
+   "S": 61196.34,
+   "p3_admitted": 1.0,
+   "supervisor_decision": "APPROVE",
+   "supervisor_allowed": 1.0,
+   "stress_before": 294.84,
+   "hedge_taken": false,
+   "contracts": {
+    "U": 2000.0,
+    "R": 2000.0,
+    "H": 2000.0
+   },
+   "notional_usd": {
+    "U": 122392.68,
+    "R": 122392.68,
+    "H": 122392.68
+   },
+   "fees_usd": {
+    "U": 12.2393,
+    "R": 12.2393,
+    "H": 12.2393
+   }
+  }
+ ],
+ "runtime_s": 19.9
+}

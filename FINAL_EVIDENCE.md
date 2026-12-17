@@ -67,6 +67,11 @@ higher (not computed here).
   is −47.07%, and it still holds one straddle there.
 - **v3 compared with A:** v3 ends **$17,042.78** ahead and pays **$604.78** less in fees to Delta (−86%). Its option
   notional is 85% lower.
+- **HEDGE instead of shrinking (post-hoc what-if, designed 17 Dec):** on the admission study's 38 requests (19 REDUCE/BLOCK,
+  15 with a wing hedge), option notional is $6,485,969.73 with HEDGE vs $5,933,638.36 unmanaged (+9.31%) and
+  $4,161,659.35 with REDUCE (−29.86%); Delta's entry fees $538.33 vs $580.80 unmanaged (−7.31%) and $415.60 with
+  REDUCE. Worst loss after hedge at most $2,999.72 against $3,000. Entry legs only, path not re-simulated, wings at
+  Black-Scholes model prices (`research/audit2/hedge_volume.py`, `research/audit2/out/hedge_volume.md`).
 - **The earlier +9.06% / +9.1% headline is retracted.** It was the sum of 12 separate one-week runs, and a week's
   open trades were marked at the week's end and dropped. Two later v3 losses fell outside. On the dashboard, and at
   each place it appears in the public docs (`README.md`, `RESULTS.md`, `STUDY_V3.md`), it is now marked as retracted.

@@ -1,0 +1,349 @@
+{
+ "what": "Delta India TESTNET (demo account, no real money) replies to Sentinel's option order on 17 Dec 2026, as returned by Delta's API. Approved by Aryan in chat. Sentinel sized a short BTC strangle from 0.050 to 0.048 BTC (48 contracts a leg) to fit a $50 stress budget; both legs post-only sell limits; the put was cancelled after 60 s. Write-up: research/testnet/option_order_17dec.md",
+ "plan": {
+  "market": {
+   "btcusd_mark": 45659.99625804,
+   "btcusd_spot": 45678.2,
+   "expiry": "2026-12-19T12:00:00Z",
+   "hours_to_expiry": 48.84,
+   "skipped_expiries": [
+    {
+     "expiry": "2026-12-18T12:00:00Z",
+     "nearest": {
+      "C": "C-BTC-52000-181226",
+      "P": "P-BTC-53000-181226"
+     },
+     "reason": "no strike within 1% of mark +/- 3%"
+    }
+   ],
+   "legs": {
+    "C": {
+     "kind": "C",
+     "sym": "C-BTC-46800-191226",
+     "product_id": 215910,
+     "K": 46800.0,
+     "settle": 1797681600,
+     "settlement_time": "2026-12-19T12:00:00Z",
+     "target_strike": 47029.8,
+     "contract_value": 0.001,
+     "tick_size": "0.5",
+     "mark": 403.68436653,
+     "bid": 395.0,
+     "ask": 405.0,
+     "bid_size": "1752",
+     "ask_size": "1041",
+     "mark_iv": 0.61044781,
+     "spot": 45703.6
+    },
+    "P": {
+     "kind": "P",
+     "sym": "P-BTC-44200-191226",
+     "product_id": 215841,
+     "K": 44200.0,
+     "settle": 1797681600,
+     "settlement_time": "2026-12-19T12:00:00Z",
+     "target_strike": 44290.2,
+     "contract_value": 0.001,
+     "tick_size": "0.5",
+     "mark": 403.11756489,
+     "bid": 405.0,
+     "ask": 415.0,
+     "bid_size": "1752",
+     "ask_size": "896",
+     "mark_iv": 0.72891019,
+     "spot": 45703.6
+    }
+   },
+   "read_at": 1797505765
+  },
+  "book": [],
+  "positions_raw": [],
+  "positions_note": "positions read from GET /v2/positions/margined: no open position (empty book)",
+  "S0": 45703.6,
+  "budget": 50.0,
+  "requested_btc": 0.05,
+  "supervisor": {
+   "decision": "REDUCE",
+   "requested": 0.05,
+   "allowed": 0.048,
+   "stress_before": 0.0,
+   "stress_alone": 51.12,
+   "stress_full": 51.12,
+   "stress_at_allowed": 49.07,
+   "premium_per_btc": 806.8,
+   "unit_pnl": [
+    -795.42,
+    -1022.36
+   ],
+   "scenarios": [
+    "BTC -5%, IV +10 pts",
+    "BTC +5%, IV +10 pts"
+   ],
+   "why": [
+    "At full size this order alone would lose $51; with your book $51, over your $50 budget.",
+    "The largest size that fits is 0.048 BTC (whole 0.001 BTC contracts).",
+    "Or keep the full 0.050 BTC and hedge: a long BTCUSD perpetual of 0.001 BTC brings the worst loss to $49, within your $50 budget.",
+    "Or hedge instead of shrinking: keep 0.050 BTC and buy 0.050 BTC of the 49,000 call, 0.050 BTC of the 42,000 put (5.0% further out). The worst loss becomes $26, within your $50 budget; the wings cost about $6 of premium (model price)."
+   ],
+   "flags": [],
+   "legs_iv0": null,
+   "alternatives": [
+    {
+     "name": "Take the full order",
+     "size": 0.05,
+     "stress_after": 51.12,
+     "fits": false
+    },
+    {
+     "name": "Smaller size that fits",
+     "size": 0.048,
+     "stress_after": 49.07,
+     "fits": true
+    },
+    {
+     "name": "Skip it: keep the current book",
+     "size": 0.0,
+     "stress_after": 0.0,
+     "fits": true
+    },
+    {
+     "name": "Take the full order and hedge: long 0.001 BTC of the BTCUSD perpetual",
+     "size": 0.05,
+     "stress_after": 48.83,
+     "fits": true
+    },
+    {
+     "name": "Take the full order and hedge: buy protective wings 5.0% further out",
+     "size": 0.05,
+     "stress_after": 26.48,
+     "fits": true
+    }
+   ]
+  },
+  "size_btc": 0.048,
+  "orders": [
+   {
+    "leg": "C",
+    "symbol": "C-BTC-46800-191226",
+    "product_id": 215910,
+    "side": "sell",
+    "size": 48,
+    "order_type": "limit_order",
+    "limit_price": 405.0,
+    "price_basis": "max(best ask, mark), rounded up to the tick",
+    "post_only": true,
+    "reduce_only": false,
+    "client_order_id": "snt_opt_1797505765_c"
+   },
+   {
+    "leg": "P",
+    "symbol": "P-BTC-44200-191226",
+    "product_id": 215841,
+    "side": "sell",
+    "size": 48,
+    "order_type": "limit_order",
+    "limit_price": 415.0,
+    "price_basis": "max(best ask, mark), rounded up to the tick",
+    "post_only": true,
+    "reduce_only": false,
+    "client_order_id": "snt_opt_1797505765_p"
+   }
+  ]
+ },
+ "delta_replies": {
+  "before": {
+   "wallet": {
+    "net_equity": "100",
+    "balances": [
+     {
+      "asset_symbol": "USD",
+      "balance": "100",
+      "available_balance": "100",
+      "order_margin": "0",
+      "position_margin": "0",
+      "blocked_margin": "0",
+      "commission": "0"
+     }
+    ]
+   },
+   "open_orders": []
+  },
+  "placed": [
+   {
+    "leg": "C",
+    "sent_at": 1797505766.904,
+    "result": {
+     "id": 2182448417,
+     "client_order_id": "snt_opt_1797505765_c",
+     "product_id": 215910,
+     "product_symbol": "C-BTC-46800-191226",
+     "side": "sell",
+     "size": 48,
+     "unfilled_size": 48,
+     "order_type": "limit_order",
+     "limit_price": "405",
+     "reduce_only": false,
+     "post_only": null,
+     "state": "open",
+     "average_fill_price": null,
+     "created_at": "2026-12-17T11:09:27.175799Z",
+     "warnings": []
+    }
+   },
+   {
+    "leg": "P",
+    "sent_at": 1797505767.195,
+    "result": {
+     "id": 2182448418,
+     "client_order_id": "snt_opt_1797505765_p",
+     "product_id": 215841,
+     "product_symbol": "P-BTC-44200-191226",
+     "side": "sell",
+     "size": 48,
+     "unfilled_size": 48,
+     "order_type": "limit_order",
+     "limit_price": "415",
+     "reduce_only": false,
+     "post_only": null,
+     "state": "open",
+     "average_fill_price": null,
+     "created_at": "2026-12-17T11:09:27.497347Z",
+     "warnings": []
+    }
+   }
+  ],
+  "rejected": null,
+  "at_60s": [
+   {
+    "leg": "C",
+    "client_order_id": "snt_opt_1797505765_c",
+    "status": {
+     "id": 2182448417,
+     "client_order_id": "snt_opt_1797505765_c",
+     "product_id": 215910,
+     "product_symbol": "C-BTC-46800-191226",
+     "side": "sell",
+     "size": 48,
+     "unfilled_size": 0,
+     "order_type": "limit_order",
+     "limit_price": "405",
+     "reduce_only": false,
+     "post_only": null,
+     "state": "closed",
+     "average_fill_price": "405",
+     "created_at": "2026-12-17T11:09:27.175799Z"
+    }
+   },
+   {
+    "leg": "P",
+    "client_order_id": "snt_opt_1797505765_p",
+    "status": {
+     "id": 2182448418,
+     "client_order_id": "snt_opt_1797505765_p",
+     "product_id": 215841,
+     "product_symbol": "P-BTC-44200-191226",
+     "side": "sell",
+     "size": 48,
+     "unfilled_size": 48,
+     "order_type": "limit_order",
+     "limit_price": "415",
+     "reduce_only": false,
+     "post_only": null,
+     "state": "open",
+     "average_fill_price": null,
+     "created_at": "2026-12-17T11:09:27.497347Z"
+    }
+   }
+  ],
+  "cancels": [
+   {
+    "leg": "P",
+    "result": {
+     "id": 2182448418,
+     "client_order_id": "snt_opt_1797505765_p",
+     "product_id": 215841,
+     "product_symbol": "P-BTC-44200-191226",
+     "side": "sell",
+     "size": 48,
+     "unfilled_size": 48,
+     "order_type": "limit_order",
+     "limit_price": "415",
+     "reduce_only": false,
+     "post_only": null,
+     "state": "cancelled",
+     "average_fill_price": null,
+     "created_at": "2026-12-17T11:09:27.497347Z"
+    }
+   }
+  ],
+  "after": {
+   "by_client_id": [
+    {
+     "client_order_id": "snt_opt_1797505765_c",
+     "status": {
+      "id": 2182448417,
+      "client_order_id": "snt_opt_1797505765_c",
+      "product_id": 215910,
+      "product_symbol": "C-BTC-46800-191226",
+      "side": "sell",
+      "size": 48,
+      "unfilled_size": 0,
+      "order_type": "limit_order",
+      "limit_price": "405",
+      "reduce_only": false,
+      "post_only": null,
+      "state": "closed",
+      "average_fill_price": "405",
+      "created_at": "2026-12-17T11:09:27.175799Z"
+     }
+    },
+    {
+     "client_order_id": "snt_opt_1797505765_p",
+     "status": {
+      "id": 2182448418,
+      "client_order_id": "snt_opt_1797505765_p",
+      "product_id": 215841,
+      "product_symbol": "P-BTC-44200-191226",
+      "side": "sell",
+      "size": 48,
+      "unfilled_size": 48,
+      "order_type": "limit_order",
+      "limit_price": "415",
+      "reduce_only": false,
+      "post_only": null,
+      "state": "cancelled",
+      "average_fill_price": null,
+      "created_at": "2026-12-17T11:09:27.497347Z"
+     }
+    }
+   ],
+   "open_orders": [],
+   "wallet": {
+    "net_equity": "98.56692191",
+    "balances": [
+     {
+      "asset_symbol": "USD",
+      "balance": "119.20692191",
+      "available_balance": "77.549875033616",
+      "order_margin": "0",
+      "position_margin": "41.387088",
+      "blocked_margin": "41.657046876384",
+      "commission": "0.269958876384"
+     }
+    ]
+   },
+   "positions": [
+    {
+     "product_id": 215910,
+     "product_symbol": "C-BTC-46800-191226",
+     "size": -48,
+     "entry_price": "405",
+     "margin": "41.387088",
+     "realized_pnl": "0"
+    }
+   ],
+   "ours_still_open": [],
+   "nothing_left_open": true
+  }
+ }
+}

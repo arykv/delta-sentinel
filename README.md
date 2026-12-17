@@ -20,7 +20,11 @@ budget.
 
 **For Delta.** A hard account limit drops an order that breaks the budget; Sentinel keeps the largest part that
 fits. On the live book Sentinel kept about half the order that a hard limit drops. The trade-off: in one replayed
-account, Sentinel v3 sent 85% less option volume and $605 less in fees than the unmanaged bots. We have not measured
+account, Sentinel v3 sent 85% less option volume and $605 less in fees than the unmanaged bots. HEDGE narrows this: on
+the admission study's 38 orders, taking HEDGE wherever it was offered gives +9.31% option notional against unmanaged
+(REDUCE alone: −29.86%), worst loss within budget every time, but Delta's entry fees still come out 7.31% lower,
+because the wings are cheap (post-hoc what-if, entry legs only, wings at model prices:
+[research/audit2/out/hedge_volume.md](research/audit2/out/hedge_volume.md)). We have not measured
 retention, so we propose a 90-day opt-in pilot: shadow mode first, then recommendations to a random half, measuring
 retention, margin calls and net fees per trader against the control group.
 
