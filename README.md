@@ -68,6 +68,9 @@ A strip under the header shows the real connection state (testnet login, last sy
   overlapping targets; the 95% interval includes zero. Smaller forecast errors at best, not trading gains.
 
 ## The case for Delta
+The **Case for Delta** tab opens on order flow: the same order under a per-bot check (sent in full, account over
+budget), a hard account limit (blocked outright) and Sentinel (the largest size that fits). On the live book Sentinel
+kept about half the order that a hard limit drops. These are two books, not a rate; the replay below is the v2/v3 gates.
 In one replayed account (2.76 months of rebuilt Delta history, not a live result), v3 ended with $17,043 more than the
 unmanaged bots and no margin call, but sent 85% less option volume and $605 less in fees. The calculator shows protected traders must stay active about 7.2× as long (v3) to pay that back. We have not
 measured retention, so we propose a 90-day opt-in pilot: shadow mode first, then recommendations to a random half,

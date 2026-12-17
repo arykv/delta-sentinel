@@ -248,7 +248,8 @@ details.panel summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
 <main id="v-delta" class="hide">
   <div class="grid">
     <section>
-      <div class="panel"><h2>What this means for Delta · one $40,000 account, 12 weeks, BTC options</h2>
+      <div class="panel xb" id="dc-flow"><h2>Order flow · the same order under three rules</h2><div class="small muted">Computing on the server…</div></div>
+      <div class="panel"><h2>What this means for Delta · one $40,000 account, 12 weeks, BTC options · v2/v3 entry gates</h2>
         <p class="small muted" style="margin-top:0">Every number below comes from this prototype's audited replay: one continuous account, two option bots, 17 Sep – 10 Dec 2026 00:00 UTC (the same end time for every policy), trades held to settlement, stop or margin call. Delta's fees use Delta's own published option fee fields (<span id="dc-fee"></span>).</p>
         <div class="row"><span class="small muted">Compare</span><select id="dc-a"></select><span class="small muted">with</span><select id="dc-b"></select><span class="small muted">· accounts like this</span><input id="dc-n" type="number" min="1" max="100000" step="1" value="1" style="width:90px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit"></div>
         <div class="cards" id="dc-cards"></div>
@@ -708,7 +709,28 @@ async function live(){
   const s=d.straddle;if(s)$("#straddle").innerHTML=`BTC ${fmt(d.spot)} · ATM straddle ${esc(s.strike)} exp ${esc(s.expiry)}: `+s.legs.map(l=>`${esc(l.symbol.split("-")[0])} ${fmt(l.mark)} IV ${(l.iv*100).toFixed(0)}%`).join(" · ");
 }
 let DC=null;
+async function loadFlow(){
+  const el=$("#dc-flow");if(el.dataset.done)return;el.dataset.done=1;
+  try{
+    const ps=(await J("/api/sup/presets")).presets.filter(p=>!p.error&&p.order);
+    const rows=await Promise.all(ps.map(async p=>{const B=p.budget||3000;
+      const d=await J("/api/sup/eval?q="+encodeURIComponent(JSON.stringify({positions:p.positions,S0:p.S0,t0:p.t0,budget:B,market:{move_pct:0,iv_pts:0,hours:0},stress:{set:"admission",dS_pct:5,dv_pts:10},order:p.order})));
+      if(!d.ok||!d.order)throw new Error(d.error||"no order result");
+      const o=d.order,alt=o.alternatives.find(a=>Math.abs(a.size-o.allowed)<1e-9&&a.fits),hard=o.stress_full<=B+1e-6?o.requested:0;
+      return {p,B,o,hard,after:alt?alt.stress_after:null}}));
+    const fmtRow=(rule,btcSent,stress,B,note)=>`<tr><td>${rule}</td><td class="n"><b>${btc(btcSent)}</b></td><td class="n ${stress!=null&&stress>B+1e-6?"neg":""}">${stress==null?"–":susd(stress)}</td><td>${stress==null?'<span class="small muted">no order</span>':stress>B+1e-6?'<span class="small neg">over by '+susd(stress-B)+"</span>":'<span class="small pos">within</span>'}</td><td class="small muted">${note}</td></tr>`;
+    el.innerHTML=`<h2>Order flow · the same order under three rules</h2>
+     <div class="small muted" style="margin:4px 0 8px">Computed now by the supervisor on the books in the Portfolio tab. Stress: BTC ±5% with implied vol +10 pts. A per-bot check is what bots do today; a hard account limit is all-or-nothing; Sentinel sends the largest size that fits.</div>`
+     +rows.map(({p,B,o,hard,after})=>`<div style="margin-top:8px"><div class="small"><b>${esc(p.id==="live"?"Live Delta quotes now":"Replay hour, "+p.title.split(": ")[0])}</b> · ${esc(o.bot)} asks to sell ${btc(o.requested)} BTC · budget ${susd(B)}</div>
+      <table style="margin-top:4px"><thead><tr><th>Rule</th><th class="n">BTC sent to Delta</th><th class="n">Account stress after</th><th></th><th></th></tr></thead><tbody>
+      ${fmtRow("Per-bot checks only",o.requested,o.stress_full,B,"each bot fits alone, so the whole order goes through")}
+      ${fmtRow("Hard account limit",hard,hard?o.stress_full:null,B,hard?"fits, sent in full":"would breach, so blocked outright")}
+      ${fmtRow("<b>Sentinel</b> (rules)",o.allowed,o.allowed>0?(after!=null?after:o.stress_full):null,B,o.allowed>=o.requested-1e-9?"fits, sent in full":o.allowed>0?`keeps ${(o.allowed/o.requested*100).toFixed(0)}% of the order a hard limit drops`:"no size fits")}
+      </tbody></table></div>`).join("")
+     +`<div class="small dim" style="margin-top:8px">Rules only: the AI check can still turn an order into BLOCK (Portfolio tab). These are ${rows.length} books, not a rate: the supervisor's volume effect over months is not measured yet; that is what the pilot measures. The 12-week numbers below are for the v2/v3 entry gates, which cut volume by ${DC&&DC.headline?DC.headline.volume_given_up_pct+"%":"most"}.</div>`}
+  catch(e){el.dataset.done="";el.innerHTML=`<h2>Order flow · the same order under three rules</h2><div class="small neg">${esc(e.message)}</div>`}}
 async function loadDelta(){
+  loadFlow();
   if(!DC){DC=await J("/api/delta_case");if(DC.error){$("#dc-note").textContent=DC.error;return}
     const o=DC.policies.map(r=>`<option value="${esc(r.key)}">${esc(r.label)}</option>`).join("");$("#dc-a").innerHTML=o;$("#dc-b").innerHTML=o;
     $("#dc-a").value="A_unmanaged";$("#dc-b").value="E_v3_tqe";["#dc-a","#dc-b","#dc-n"].forEach(k=>$(k).oninput=renderDelta);
