@@ -21,3 +21,7 @@ FINAL_SCORECARD.md
 JUDGE_QA.md
 SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md
 WHERE_WE_ARE.md
+# quote recordings from before the forward test (15 Dec): keeps the function under Vercel's 225 MB limit;
+# the hosted execution-cost panel then reports from the 16 Dec+ recordings and states its sample size
+data/quotes/2026-12-15.jsonl
+data/quotes/recorder.log
