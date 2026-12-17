@@ -1714,6 +1714,7 @@ function spAskFacts(){
   f.health_locked=!!(m.h&&m.h.locked);if(d.worst_scenario)f.worst_scenario=d.worst_scenario;
   if(g){const k=g.btc.findIndex(x=>Math.abs(x+0.05)<1e-9),j0=g.iv_pts.indexOf(0),j10=g.iv_pts.indexOf(10);
     if(k>=0&&j0>=0){f.if_btc_down_5={iv_unchanged:r0(g.pnl[j0][k])};if(j10>=0)f.if_btc_down_5.iv_up_10=r0(g.pnl[j10][k])}}
+  if(g&&g.pnl&&g.btc&&g.iv_pts){const w={};g.iv_pts.forEach((v,j)=>{const r={};g.btc.forEach((b,k)=>{const p=Math.round(b*100);r[p===0?"z":(p<0?"m"+(-p):"p"+p)]=r0(g.pnl[j][k])});w["iv_"+(v<0?"m"+(-v):v)]=r});f.whatif=w}
   if(d.order&&SP.st.order){const hw=d.order.hedge_wings,F=spFinal(d.order);
     if(!F.pending&&hw&&F.decision==="REDUCE"&&hw.size>F.fin+1e-9)f.hedge={size:hw.size,width_pct:hw.width_pct,stress_after:r0(hw.stress_after),premium:r0(hw.premium_paid)}}
   return f}
