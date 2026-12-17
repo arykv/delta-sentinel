@@ -7,16 +7,16 @@ Every number here was recomputed from repository data on 17 Dec.
 ## 1. Organiser requirements (Delta's "Prototype Guidelines", 14 Dec)
 | Requirement | Status | Evidence / gap |
 |---|---|---|
-| Web app a judge can open | **Local: yes. Hosted: stale.** | https://sentinel-flax-psi.vercel.app serves the 16 Dec build. The Portfolio tab is missing there (`/api/sup/presets` returns 404). Redeploying needs Aryan's OK. |
+| Web app a judge can open | **Yes: local and hosted.** | https://sentinel-flax-psi.vercel.app was redeployed 17 Dec with the Portfolio tab (`/api/sup/presets` returns 200). The hosted copy is paper only: it uses the bundled quote recording while that is under 15 minutes old, then reads Delta's public tickers directly, and shows the quotes' age. |
 | Real Delta APIs | **Public data: yes.** | Candles, tickers and the option chain come from `api.india.delta.exchange`. Option quotes have been recorded every 5 minutes since 16 Dec (`record_quotes.py`, still running). |
 | "With your own API key" | **Login verified 17 Dec (testnet).** | Aryan created a Delta India Demo-account key. Signed read-only requests (position, open orders, demo wallet: $100) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop, with no IP-whitelist error. Sentinel then approved a 5-contract buy and built the exact order payload, and blocked a 30-contract buy over budget; nothing was sent. **Then, at 11:37 IST from the venue (Aryan approved):** a 2-contract limit buy at 1% below mark was placed (order 2182418438, state open), resized to 1 and cancelled on Delta's testnet; position and wallet were unchanged afterwards (`research/testnet/venue_order_test_17dec.md`). Whether a Demo key satisfies "your own API key" is still to be confirmed by the organisers. |
-| Shows place / resize / hedge / block | **Block and resize: yes (paper). Place / hedge on testnet: code ready, unverified.** | Gate decisions and supervisor sizing are computed live. Testnet writes wait for the key and Aryan's confirmation. |
+| Shows place / resize / hedge / block | **Place, resize, cancel: yes on Delta testnet. Block: yes. Hedge: mock only.** | 17 Dec 11:37 IST, with Aryan's approval: order 2182418438 (2-contract limit buy) placed, resized to 1, cancelled; position and wallet unchanged (`research/testnet/venue_order_test_17dec.md`). Over-budget orders were blocked with nothing sent. The perpetual hedge is tested only against the signature-checking mock. |
 | One complete journey | **Yes (local).** | Portfolio tab: order → cross-bot check → REDUCE → alternatives → apply → market shock → reduce-only proposal → apply → receipt. Browser-tested at 1440×900 and 1280×720. |
-| AI really works, nothing scripted | **Yes.** | Every number comes from a server call (`/api/sup/eval`, `/api/paper_order`, `/api/breakeven`). The historical books are rebuilt from the audit run, not typed in. |
+| AI really works, nothing scripted | **Yes for the live path; with limits.** | Every number on the live path comes from a server call (`/api/sup/eval`, `/api/sup/model`, `/api/paper_order`, `/api/breakeven`). The supervisor itself is deterministic (repricing + LP); the frozen ridge model's verdict is computed per request and can change the main decision. Historical model verdicts in the replays are logged results, not recomputed. |
 | Interactive inputs change the result | **Yes.** | Book, budget, BTC move, IV change, hours passed, stress set, quantities, reducible flags, hedge button, break-even inputs. |
 | Clear case for Delta from our own numbers | **Yes, with the trade-off shown.** | "Case for Delta" tab: same-end-time policy table, break-even calculator, pilot design, comparison with existing controls. |
-| Code repo + 2-page README | **README: yes. Repo: local only.** | `README.md` rewritten 17 Dec. The git repo has no remote; publishing it needs Aryan's OK. |
-| No exposed credentials | **Yes.** | No keys exist in the repo or the environment. Keys are read only from environment variables and are never logged or returned. `.gitignore` excludes ledgers, logs and caches. |
+| Code repo + 2-page README | **Yes.** | Public: https://github.com/arykv/delta-sentinel (team-internal prep notes excluded). `README.md` is about 2 pages. |
+| No exposed credentials | **Yes.** | No keys in the repo or its history (scanned before each push). The Demo key lives only on the team laptop in a 0600 file or environment variables, is never logged or returned, and the hosted copy has none. `.gitignore` excludes ledgers, logs and caches. |
 | No dependency on local files | **Partly.** | The hosted copy bundles `data/*.json`, the replays, the recorded quotes and the forward test. Its quotes are the bundled recording, and their age is shown. |
 
 ## 2. Feature status
@@ -130,7 +130,7 @@ The frozen v3 and its forward test must not change, so these defects stay. Each 
 
 ## 8. Reproduce
 ```
-.venv/bin/python -m unittest discover -s tests          # 135 tests, ~2 s
+.venv/bin/python -m unittest discover -s tests          # 136 tests, ~2 s
 .venv/bin/python research/audit2/build_evidence.py      # rebuilds data/corrected_evidence.json
 .venv/bin/python build_supervisor_presets.py            # rebuilds the 3 historical books; prints logged vs recomputed stress
 ```

@@ -37,6 +37,13 @@ input[type=range]{accent-color:#8fb3d9}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .card{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--panel2)}.card .k{font-size:12px;color:var(--muted)}.card .v{font-size:20px;font-weight:750;margin-top:1px}
 .big{font-size:38px;font-weight:780;letter-spacing:-.02em;line-height:1}
+.xb{border-color:#2b3a52}.xbrow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin-top:10px}
+.xbbox{flex:1 1 180px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel2)}
+.xbbox .k{font-size:12px;color:var(--muted)}.xbbox .v{font-size:28px;font-weight:780;letter-spacing:-.01em;margin-top:2px}.xbbox .s{font-size:12px;margin-top:3px}
+.xbbox.over{border-color:#5b2523;background:#2b1413}.xbbox.dec{border-color:#3a4a66;background:#141c2b}
+.paybox pre{margin:6px 0 0;padding:8px 10px;background:#0b111b;border:1px solid var(--line);border-radius:8px;font-size:12px;overflow-x:auto;white-space:pre}
+.paybox summary{cursor:pointer}
+.xbop{align-self:center;font-size:22px;font-weight:700;color:var(--muted);padding:0 2px}
 .meter{height:8px;background:#0a0e14;border-radius:999px;overflow:hidden;border:1px solid var(--line)}.meter div{height:100%}
 .feat{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
 .log{max-height:300px;overflow:auto}.log div{border-left:3px solid var(--line);padding:5px 9px;margin:5px 0;background:var(--panel2);border-radius:0 7px 7px 0;font-size:13px}
@@ -83,6 +90,7 @@ details.panel summary{cursor:pointer;font-size:12px;text-transform:uppercase;let
     </div>
     <div class="small dim" id="sp-src" style="margin-top:6px"></div>
   </div>
+  <div class="panel xb hide" id="sp-xbot"></div>
   <div class="grid">
     <section>
       <div class="panel" id="sp-verdict"><div class="small muted">Loading the book…</div></div>
@@ -773,6 +781,8 @@ async function loadSup(){
     let saved=null;try{saved=JSON.parse(sessionStorage.getItem("sp_state")||"null");SP.log=JSON.parse(sessionStorage.getItem("sp_log")||"[]")}catch(e){}
     const want=Q.get("book");
     SP.st=saved&&SP.presets.some(p=>p.id===saved.preset)&&!want?saved:spDefaults(SP.presets.find(p=>p.id===want)||SP.presets[0]);
+    {const L=SP.presets.find(p=>p.id==="live");if(SP.st===saved&&saved.preset==="live"&&L&&L.t0-saved.t0>1800)  // a stale live book from earlier in this tab: reload today's quotes, keep the sliders
+      SP.st=Object.assign(spDefaults(L),{budget:saved.budget,move:saved.move,iv:saved.iv,h:saved.h,set:saved.set,ds:saved.ds,dv:saved.dv})}
     if(Q.has("budget"))SP.st.budget=+Q.get("budget");if(Q.has("mv"))SP.st.move=+Q.get("mv");
     spSyncCtl();spHow();spCard()}
   await spEval()}
@@ -807,8 +817,38 @@ function spRender(){
    <ul class="tight" style="margin-top:10px">${d.explain.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
    ${d.flags.length?`<div style="margin-top:6px">${d.flags.map(f=>`<div class="small"><span class="pill paper">degraded input</span> ${esc(f)}</div>`).join("")}</div>`:""}
    <div id="sp-ex"></div>`;
-  spModel();spOrder();spFix();spPos();spBots();spGrid();spML();spLog();spExRender();
+  spModel();spXbot();spOrder();spFix();spPos();spBots();spGrid();spML();spLog();spExRender();
 }
+function spPayBox(sel,legs,tag,none){
+  const el=$(sel);if(!el)return;const body=el.querySelector("div");
+  if(!legs.length){body.textContent=none||"No order needed.";return}
+  el.ontoggle=async()=>{if(!el.open||el.dataset.done)return;el.dataset.done=1;
+    try{const r=await J("/api/sup/orders?q="+encodeURIComponent(JSON.stringify({legs,tag})));
+      if(!r.ok)throw new Error(r.error||"not accepted");
+      body.innerHTML=r.orders.map(o=>o.error?`<div class="neg">${esc(o.sym||"")}: ${esc(o.error)}</div>`
+        :`<div style="margin-top:6px">${esc(o.body.side)} ${o.body.size.toLocaleString()} contracts (${btc(o.btc)} BTC) of ${esc(o.body.product_symbol)} · price: ${esc(o.price)}${o.note?` · <span class="dim">${esc(o.note)}</span>`:""}</div><pre>${esc(JSON.stringify(o.body,null,2))}</pre>`).join("")
+        +`<div class="dim" style="margin-top:6px">Built by the same validator the testnet client sends with (delta_testnet.validate_order). 1 contract = 0.001 BTC.</div>`}
+    catch(e){body.innerHTML=`<span class="neg">${esc(e.message)}</span>`}}}
+function spXbot(){
+  const el=$("#sp-xbot"),d=SP.res,s=SP.st;if(!el||!d)return;
+  if(!s.order||!d.order){el.classList.add("hide");el.innerHTML="";return}
+  const o=d.order,F=spFinal(o),B=d.budget,fit=v=>v<=B+1e-6,names=[...new Set(d.bots.map(b=>b.bot))];
+  const bookK=names.length===1?`${names[0]} · open positions alone`:names.length?`Open book · ${names.length} bots`:"Open book (empty)";
+  const box=(k,v,ok,sub)=>`<div class="xbbox${ok?"":" over"}"><div class="k">${esc(k)}</div><div class="v" style="color:${ok?css("--good"):css("--bad")}">${susd(v)}</div><div class="s ${ok?"pos":"neg"}">${ok?"✓ within your "+susd(B):"✗ over by "+susd(v-B)}</div>${sub?`<div class="s muted">${sub}</div>`:""}</div>`;
+  const rulesTxt=F.rules===0?"BLOCK":F.rules<o.requested-1e-9?"REDUCE to "+btc(F.rules)+" BTC":"APPROVE";
+  const decWhy=F.decision==="APPROVE"?`fits, with ${susd(B-o.stress_full)} of budget left`
+    :F.decision==="REDUCE"?`${btc(F.fin)} of the ${btc(o.requested)} BTC asked: the largest size that keeps the whole account within ${susd(B)}`
+    :F.by==="model"?"AI check: the premium does not pay for the volatility the frozen model forecasts"
+    :F.by==="health"?"market-health lock: no new entries until the market settles":"no size of this order fits the budget";
+  const pill={APPROVE:"ok",REDUCE:"paper",BLOCK:"bad"}[F.decision],sum=o.stress_before+o.stress_alone,off=sum-o.stress_full;
+  const head=fit(o.stress_before)&&fit(o.stress_alone)&&!fit(o.stress_full)?`Each bot passes its own check. Together they break your ${susd(B)} limit.`
+    :!fit(o.stress_full)?`Together they break your ${susd(B)} limit.`:`Together they stay within your ${susd(B)} limit.`;
+  el.classList.remove("hide");
+  el.innerHTML=`<div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="font-size:17px;margin:0">${esc(head)}</h3><span class="small muted">stress loss · ${esc(d.stress_set)}</span></div>
+   <div class="xbrow">${box(bookK,o.stress_before,fit(o.stress_before),"")}<div class="xbop">+</div>
+    ${box(`${o.bot} · new order alone (${btc(o.requested)} BTC)`,o.stress_alone,fit(o.stress_alone),"")}<div class="xbop">→</div>
+    ${box("Both in one account",o.stress_full,fit(o.stress_full),off>1?`${susd(off)} less than the two added up: part offsets`:"repriced together: they lose in the same scenario, so nothing offsets")}<div class="xbop">→</div>
+    <div class="xbbox dec"><div class="k">Sentinel decides</div><div style="margin-top:6px"><span class="pill ${pill}" style="font-size:15px;padding:4px 10px">${F.decision}${F.decision==="REDUCE"?" to "+btc(F.fin)+" BTC":""}</span></div><div class="s" style="margin-top:6px">${esc(decWhy)}</div>${Math.abs(F.fin-F.rules)>1e-9?`<div class="s muted">rules alone: ${esc(rulesTxt)}</div>`:""}</div></div>`}
 function spOrder(){
   const o=SP.res.order,s=SP.st,el=$("#sp-order");
   if(!s.order){el.innerHTML=`<h2>New order from a bot</h2><div class="small muted">${SP.lastOrder?esc(SP.lastOrder):"No bot is asking to trade in this book. Sentinel is supervising the positions already open."}</div>`;return}
@@ -823,10 +863,12 @@ function spOrder(){
    <table><thead><tr><th>Option</th><th class="n">Size BTC</th><th class="n">Stress after</th><th class="n">Adds</th><th class="n">Budget left</th><th class="n">Est. cost</th><th></th></tr></thead><tbody>
    ${o.alternatives.map((a,i)=>`<tr><td>${esc(a.name)}${a.cuts?`<div class="small muted">closes ${a.cuts.map(c=>btc(c.close_btc)+" BTC of "+esc(c.sym)).join(", ")}</div>`:""}${a.kept_fraction!=null?`<div class="small muted">keeps ${(a.kept_fraction*100).toFixed(1)}% of each existing position</div>`:""}</td><td class="n">${btc(a.size)}</td><td class="n ${a.fits?"":"neg"}">${susd(a.stress_after)}</td><td class="n">${susd(a.incremental_stress)}</td><td class="n ${a.remaining_budget<0?"neg":""}">${susd(a.remaining_budget)}</td><td class="n">${susd(a.est_entry_cost,2)}</td>
      <td>${!a.fits?'<span class="small neg">over budget</span>':a.size>0&&F.fin===0?`<span class="small neg">${F.by==="model"?"AI check blocks entry":"health lock blocks entry"}</span>`:`<button class="act" data-alt="${i}" style="padding:3px 8px;font-size:12px">Apply (paper)</button>`}</td></tr>`).join("")}</tbody></table>
-   <div class="small dim" style="margin-top:6px">Costs: half the recorded bid/ask spread where Delta quotes exist (else the study's 1.5% assumption) plus Delta's option fee fields. Estimates, not fills.</div>`;
+   <div class="small dim" style="margin-top:6px">Costs: half the recorded bid/ask spread where Delta quotes exist (else the study's 1.5% assumption) plus Delta's option fee fields. Estimates, not fills.</div>
+   <details class="paybox" id="sp-opay" style="margin-top:8px"><summary class="small"><b>Exact Delta orders for this decision</b> · POST /v2/orders · preview, nothing is sent</summary><div class="small muted" style="margin-top:4px">Loading…</div></details>`;
+  spPayBox("#sp-opay",F.fin>0?L.map(l=>({sym:l.sym,side:l.side||"sell",btc:F.fin,bid:l.bid,ask:l.ask,reduce_only:false})):[],"o",F.fin>0?"":`${F.decision}: Sentinel sends no order for this request.`);
   $("#sp-oq").onchange=e=>{const v=+e.target.value;if(v>=0.001&&v<=50){s.order.qty=v;spEval()}else{e.target.value=s.order.qty;e.target.title="Enter 0.001 to 50 BTC";e.target.style.outline="1px solid var(--bad)";setTimeout(()=>e.target.style.outline="",1500)}};
   el.querySelectorAll("[data-alt]").forEach(b=>b.onclick=()=>spApplyAlt(o.alternatives[+b.dataset.alt]));
-  const u=$("#sp-usem");if(u)u.onchange=e=>{SP.useModel=e.target.checked;spOrder();spML();spExRender()};
+  const u=$("#sp-usem");if(u)u.onchange=e=>{SP.useModel=e.target.checked;spXbot();spOrder();spML();spExRender()};
 }
 function spAddOrder(size){const s=SP.st;for(const L of s.order.legs){const sg=(L.side||s.order.side||"sell")==="buy"?1:-1;s.positions.push({...L,id:L.sym+"#"+s.order.bot,bot:s.order.bot,type:"option",qty:sg*Math.round(size*1000)/1000,reducible:true})}}
 function spApplyAlt(a){
@@ -848,7 +890,10 @@ function spFix(){
    ${d.proposals.map((p,i)=>`<tr${p.name===rec?' style="background:#13231d"':""}><td>${p.name===rec?'<span class="pill ok">recommended</span> ':""}${esc(p.name)}<div class="small muted">${esc(p.why)}</div></td><td class="n">${p.contracts_closed.toLocaleString()}</td><td class="n">${susd(p.est_cost_usd,2)}</td><td class="n ${p.infeasible?"neg":"pos"}">${susd(p.stress_after)}</td><td class="n">${susd(p.grid_worst_after)}</td>
     <td>${p.infeasible?'<span class="small neg">does not fix it</span>':`<button class="act ${p.name===rec?"pri":""}" data-fix="${i}" style="padding:3px 8px;font-size:12px">Apply (paper)</button>`}</td></tr>`).join("")}</tbody></table>
    ${d.hedges&&d.hedges.length?`<div class="small" style="margin-top:6px"><span class="pill paper">offsetting</span> Closing ${d.hedges.map(esc).join(", ")} entirely would raise stress: ${d.hedges.length>1?"they offset":"it offsets"} part of the loss. The optimiser may still trim ${d.hedges.length>1?"them":"it"} where the excess adds loss in another scenario; every proposal is re-checked by full repricing.</div>`:""}
-   ${rec?"":`<div class="small neg" style="margin-top:6px">No reduce-only proposal brings stress within budget with the positions marked reducible. Sentinel reports this instead of forcing a trade.</div>`}`;
+   ${rec?"":`<div class="small neg" style="margin-top:6px">No reduce-only proposal brings stress within budget with the positions marked reducible. Sentinel reports this instead of forcing a trade.</div>`}
+   ${rec?`<details class="paybox" id="sp-fpay" style="margin-top:8px"><summary class="small"><b>Exact Delta orders for the recommended fix</b> · reduce-only · preview, nothing is sent</summary><div class="small muted" style="margin-top:4px">Loading…</div></details>`:""}`;
+  if(rec){const P=d.proposals.find(x=>x.name===rec);spPayBox("#sp-fpay",SP.st.positions.map((X,i)=>{const c=Math.abs(X.qty)-Math.abs(P.qty_after[i]);
+    return c>1e-9?{sym:X.type==="perp"?(X.sym||"BTCUSD"):(X.sym||X.id),side:X.qty<0?"buy":"sell",btc:Math.round(c*1000)/1000,bid:X.bid,ask:X.ask,reduce_only:true}:null}).filter(Boolean),"f","")}
   el.querySelectorAll("[data-fix]").forEach(b=>b.onclick=()=>{const p=d.proposals[+b.dataset.fix],before=d.stress;
     SP.st.positions.forEach((P,i)=>{P.qty=p.qty_after[i]});spLogAdd(`Applied "${p.name}": closed ${p.contracts_closed} contracts, est. cost ${susd(p.est_cost_usd,2)}`,before,p.stress_after);spEval()})}
 function spPos(){
@@ -889,7 +934,7 @@ async function spModel(){
     if(!r.ok||!r.tqe)throw new Error(r.error||"no assessment");
     SP.ml={key,tq:r.tqe,h:r.health,iv:r.iv_pts,src:r.source+(r.computed_utc?" · computed "+utc(r.computed_utc):"")}}
   catch(e){if(SP.ml&&SP.ml.key===key)SP.ml={key,err:e.message}}
-  if(SP.res&&SP.res.order&&SP.st.order&&SP.ml&&SP.ml.key===key){spOrder();spML();spExRender()}
+  if(SP.res&&SP.res.order&&SP.st.order&&SP.ml&&SP.ml.key===key){spXbot();spOrder();spML();spExRender()}
 }
 function spFinal(o){
   const m=SP.ml||{},lock=!!(m.h&&m.h.locked),rules=lock?0:o.allowed,use=SP.useModel!==false&&!!m.tq,

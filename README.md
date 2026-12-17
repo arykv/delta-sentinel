@@ -16,7 +16,8 @@ breaks alone. Stops and margin act one position at a time, or only at the exchan
 2. **A bot asks to trade.** Sentinel prices the order alone and on top of every other bot's positions, then answers
    **APPROVE, REDUCE or BLOCK** in plain words. REDUCE gives the largest size that fits, in whole 0.001 BTC contracts.
    *Example, live quotes at 07:55 IST on 17 Dec, $1,500 budget:* the book alone loses $875 and the order alone
-   $1,082, so each fits; together they lose $1,957, so the order is cut to about 0.58 BTC.
+   $1,082, so each fits; together they lose $1,957, so the order is cut to about 0.58 BTC. A strip at the top of
+   the screen shows exactly this: book alone + order alone → together → decision.
 3. **AI check, in the same decision:** the frozen volatility model asks whether the option premium pays for the
    volatility it forecasts. If not, it turns the rules' answer into BLOCK. Move the implied-vol slider down and the
    model flips to SKIP live; a switch shows the rules-only answer beside it.
@@ -25,6 +26,8 @@ breaks alone. Stops and margin act one position at a time, or only at the exchan
 5. **Move the market.** Sliders for BTC, implied vol and time reprice every position. Over budget, Sentinel proposes
    **reduce-only** fixes: an optimiser that closes the fewest contracts, then the cheapest way, plus simple cuts for
    comparison. It flags positions whose cut would *raise* stress, such as hedges. **Apply (paper)** writes a receipt.
+   Each decision and the recommended fix show the exact Delta `POST /v2/orders` bodies (reduce-only for fixes), built
+   by the same validator the testnet client sends with.
 
 A strip under the header shows the real connection state (testnet login, last sync, quote age, environment). The
 **Order gate** tab sends testnet orders: place, resize, hedge, cancel. Other tabs hold the replay and the evidence.
@@ -61,11 +64,12 @@ A strip under the header shows the real connection state (testnet login, last sy
 - **v3 protected the account by trading less, not by picking trades:** exposure-matched fixed sizes did as well.
 - **Our earlier +9.1% is retracted:** it summed 12 one-week runs, which cut off two losing trades.
 - **v3 checked risk only at entry** and then spent 119 hours over its budget; the supervisor closes that gap.
-- **Forecast:** QLIKE 0.396 vs EWMA 0.682 on held-out data: smaller forecast errors, not trading gains.
+- **Forecast:** QLIKE 0.396 vs EWMA 0.682 on a validation slice that was also used to choose the model, with
+  overlapping targets; the 95% interval includes zero. Smaller forecast errors at best, not trading gains.
 
 ## The case for Delta
-With Sentinel the same trader keeps $17,043 more and has no margin call, but sends 85% less option volume and $605 less
-in fees. The calculator shows protected traders must stay active about 7.2× as long (v3) to pay that back. We have not
+In one replayed account (2.76 months of rebuilt Delta history, not a live result), v3 ended with $17,043 more than the
+unmanaged bots and no margin call, but sent 85% less option volume and $605 less in fees. The calculator shows protected traders must stay active about 7.2× as long (v3) to pay that back. We have not
 measured retention, so we propose a 90-day opt-in pilot: shadow mode first, then recommendations to a random half,
 measuring retention, margin calls and net fees per trader against the control group.
 
@@ -73,7 +77,7 @@ measuring retention, margin calls and net fees per trader against the control gr
 ```
 python3 -m venv .venv && .venv/bin/pip install numpy scipy requests
 .venv/bin/python server.py                      # http://localhost:8800
-.venv/bin/python -m unittest discover -s tests  # 135 tests
+.venv/bin/python -m unittest discover -s tests  # 136 tests
 ```
 **Testnet key:** create it yourself on Delta India's Demo account (Read + Trading, your own IP whitelisted). Either
 export `DELTA_TESTNET_API_KEY` and `DELTA_TESTNET_API_SECRET` before starting the server, or put those two

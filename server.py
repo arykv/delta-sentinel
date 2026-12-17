@@ -307,6 +307,43 @@ def sup_presets():
     return {"presets": out, "now": time.time()}
 
 
+def order_payloads(req):
+    """The exact POST /v2/orders bodies for an action the trader is looking at, built by the same validator the testnet
+    client sends with (delta_testnet.validate_order). Preview only: nothing is sent from here."""
+    import re
+    legs = req.get("legs") if isinstance(req, dict) else None
+    if not isinstance(legs, list) or not 1 <= len(legs) <= 12:
+        raise ValueError("legs must be a list of 1 to 12 orders")
+    tag = re.sub(r"[^A-Za-z0-9]", "", str(req.get("tag") or "p"))[:8] or "p"
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and np.isfinite(x)
+    out = []
+    for i, L in enumerate(legs):
+        if not isinstance(L, dict):
+            raise ValueError("each leg must be an object")
+        sym, side, qty = L.get("sym"), L.get("side"), L.get("btc")
+        if not num(qty) or not 0 < qty <= 50:
+            raise ValueError("btc must be a number from 0.001 to 50")
+        n = round(qty * 1000)                          # Delta India BTC options: 1 contract = 0.001 BTC
+        if n < 1:
+            continue
+        px = L.get("bid") if side == "sell" else L.get("ask")
+        px = px if num(px) and px > 0 else None
+        otype, ro, cid = ("limit_order" if px else "market_order"), L.get("reduce_only") is True, f"sn_{tag}_{i}"
+        note = None
+        try:
+            body = dt.validate_order(sym, side, n, otype, px, ro, cid)
+        except dt.DeltaError as e:
+            if e.code != "size_cap":
+                out.append({"sym": sym, "error": e.message})
+                continue
+            body = dict(dt.validate_order(sym, side, 1, otype, px, ro, cid), size=n)
+            note = (f"preview only: this demo sends only BTCUSD perpetual orders to testnet, at most "
+                    f"{dt.MAX_ORDER_CONTRACTS} contracts per call")
+        out.append({"body": body, "btc": n / 1000, "price": ("recorded best bid" if side == "sell" else "recorded best ask")
+                    if px else "no recorded quote: market order", "note": note})
+    return {"ok": True, "endpoint": "POST /v2/orders", "sent": False, "orders": out}
+
+
 MON = {}
 
 
@@ -622,6 +659,10 @@ class H(SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def end_headers(self):                     # the page changes during the event: never serve a stale copy from the browser cache
+        self.send_header("cache-control", "no-cache")
+        super().end_headers()
+
     def _json(self, obj, code=200):
         b = json.dumps(obj).encode()
         self.send_response(code); self.send_header("content-type", "application/json")
@@ -711,6 +752,11 @@ class H(SimpleHTTPRequestHandler):
             return self._json(paper_order(q.get("bot", ["Straddle 3d"])[0]))
         if u.path == "/api/sup/presets":
             return self._json(sup_presets())
+        if u.path == "/api/sup/orders":
+            try:
+                return self._json(order_payloads(json.loads(q.get("q", ["{}"])[0])))
+            except (ValueError, TypeError) as e:
+                return self._json({"ok": False, "error": str(e)}, 400)
         if u.path == "/api/sup/eval":
             import supervisor
             try:

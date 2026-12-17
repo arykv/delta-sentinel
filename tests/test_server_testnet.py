@@ -140,6 +140,25 @@ class ServerTestnet(unittest.TestCase):
         st, d = self.call("/api/explain", {"facts": {"budget": "x"}})
         self.assertEqual(st, 400); self.assertFalse(d["ok"])
 
+    def test_order_payload_preview(self):
+        from urllib.parse import quote
+        legs = [{"sym": "C-BTC-45000-191226", "side": "sell", "btc": 0.487, "bid": 856, "ask": 870},
+                {"sym": "BTCUSD", "side": "buy", "btc": 0.02, "reduce_only": True},
+                {"sym": "P-BTC-45000-191226", "side": "sell", "btc": 0.0004}]          # under one contract: skipped
+        st, d = self.call("/api/sup/orders?q=" + quote(json.dumps({"legs": legs, "tag": "o!"})))
+        self.assertEqual(st, 200); self.assertTrue(d["ok"]); self.assertFalse(d["sent"]); self.assertEqual(len(d["orders"]), 2)
+        a, b = d["orders"]
+        self.assertEqual(a["body"], {"product_symbol": "C-BTC-45000-191226", "size": 487, "side": "sell", "order_type": "limit_order",
+                                     "limit_price": "856", "reduce_only": False, "client_order_id": "sn_o_0"})
+        self.assertIn("preview only", a["note"])
+        self.assertEqual((b["body"]["order_type"], b["body"]["size"], b["body"]["reduce_only"]), ("market_order", 20, True))
+        self.assertNotIn("limit_price", b["body"]); self.assertIsNone(b["note"])
+        for bad in ("{}", '{"legs": []}', '{"legs": [{"sym": "X", "side": "sell", "btc": 99}]}', "not json"):
+            st, d = self.call("/api/sup/orders?q=" + quote(bad))
+            self.assertEqual(st, 400, bad); self.assertFalse(d["ok"])
+        st, d = self.call("/api/sup/orders?q=" + quote(json.dumps({"legs": [{"sym": "bad sym!", "side": "sell", "btc": 0.01}]})))
+        self.assertEqual(st, 200); self.assertIn("error", d["orders"][0])
+
     def test_model_whatif_input_checked(self):
         for q in ("iv=abc", "iv=99", "iv=-21", "iv=nan"):
             st, d = self.call("/api/sup/model?bot=Straddle%203d&" + q)
