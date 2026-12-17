@@ -130,8 +130,9 @@ The frozen v3 and its forward test must not change, so these defects stay. Each 
 - **T5:** the cache key omits spot. This could only matter on the live dashboard, and only if the marks repeat within
   an hour.
 - **T6:** it uses a fixed 1.5% cost.
-- **The silent 30% IV fallback:** the new supervisor does not inherit it. It flags the leg as "degraded input"
-  instead.
+- **The silent 30% IV fallback:** the new supervisor keeps the 30% value, so its numbers reproduce the study, but
+  never silently: every response carries a flag for that leg ("implied vol not solvable … treat this leg's stress as
+  approximate").
 
 ## 8. Reproduce
 ```

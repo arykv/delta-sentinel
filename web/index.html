@@ -31,7 +31,7 @@ main{padding:20px 24px 40px;max-width:1480px;margin:0 auto}
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:10px}
 .flow>div{position:relative;border-top:2px solid var(--line2);background:none;padding:10px 2px 4px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .flow>div:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:12px;color:var(--dim)}
-.flow b{display:block;font-size:13px;margin-bottom:4px;color:var(--ink);font-weight:600}.flow code,.ship code{font:11.5px var(--mono);color:var(--stone)}
+.flow b{display:block;font-size:13px;margin-bottom:4px;color:var(--ink);font-weight:600}.flow code,.ship code{font:12px var(--mono);color:var(--stone)}
 @media(max-width:900px){.flow{grid-template-columns:1fr}.flow>div:not(:last-child)::after{content:"↓";right:auto;left:0;top:auto;bottom:-20px}}
 .exbox{margin-top:12px;padding:12px 14px;border-left:2px solid var(--stone);background:var(--panel2);border-radius:0 4px 4px 0;line-height:1.55}
 .conn{display:flex;gap:4px 18px;flex-wrap:wrap;align-items:center;padding:7px 24px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--bg)}
@@ -52,12 +52,12 @@ button:disabled{opacity:.45;cursor:not-allowed}
 input[type=range]{accent-color:var(--stone)}
 .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}.legend i{display:inline-block;width:12px;height:2px;margin-right:6px;vertical-align:middle}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:12px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.card{padding:11px 13px;background:var(--panel)}.card .k{font:500 11px/1.4 var(--mono);color:var(--muted);letter-spacing:.01em}
+.card{padding:11px 13px;background:var(--panel)}.card .k{font:500 12px/1.4 var(--mono);color:var(--muted);letter-spacing:.01em}
 .card .v{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums}
 .big{font-size:40px;font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
 .xb{border-color:var(--line2)}.xbrow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:12px}
 .xbbox{flex:1 1 180px;border:0;border-radius:4px;padding:12px 14px;background:var(--panel2)}
-.xbbox .k{font:500 11px/1.4 var(--mono);color:var(--muted);letter-spacing:.01em}
+.xbbox .k{font:500 12px/1.4 var(--mono);color:var(--muted);letter-spacing:.01em}
 .xbbox .v{font-size:32px;font-weight:600;letter-spacing:-.035em;margin-top:4px;line-height:1.05;font-variant-numeric:tabular-nums}.xbbox .s{font-size:12.5px;margin-top:5px}
 .xbbox.over{background:rgba(255,90,61,.08);box-shadow:inset 0 0 0 1px rgba(255,90,61,.35)}
 .xbbox.dec{background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2);transition:background-color .25s,color .25s}
@@ -73,9 +73,9 @@ input[type=range]{accent-color:var(--stone)}
 .meter{height:6px;background:#1d1d1b;border-radius:1px;overflow:hidden}.meter div{height:100%}
 .feat{display:grid;grid-template-columns:110px 1fr 46px;gap:8px;align-items:center;font-size:12px;margin:5px 0}
 .log{max-height:300px;overflow:auto}.log div{border-left:2px solid var(--line2);padding:6px 10px;margin:6px 0;background:var(--panel2);border-radius:0 4px 4px 0;font-size:13px}
-.log div.s{border-color:var(--c)}.log div.b{border-color:var(--b)}.log div.c{border-color:var(--dim)}.log time{display:block;font:11px var(--mono);color:var(--muted)}
+.log div.s{border-color:var(--c)}.log div.b{border-color:var(--b)}.log div.c{border-color:var(--dim)}.log time{display:block;font:12px var(--mono);color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-th{color:var(--muted);font:500 11px/1.4 var(--mono);letter-spacing:.01em}
+th{color:var(--muted);font:500 12px/1.4 var(--mono);letter-spacing:.01em}
 tbody tr:hover td{background:rgba(236,235,230,.025)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pos{color:var(--good)}.neg{color:var(--bad)}
@@ -85,9 +85,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .hide{display:none}
 ul.tight{margin:4px 0;padding-left:18px}ul.tight li{margin:4px 0}ul.tight li::marker{color:var(--dim)}
 .spctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin-top:14px}
-.spctl label.hide{display:none}.spctl label.wide{grid-column:span 2}.spctl label{display:flex;flex-direction:column;gap:5px;font:500 11px/1.4 var(--mono);color:var(--muted)}.spctl label b{color:var(--ink);font-family:var(--sans);font-size:13px}.spctl select{width:100%}
+.spctl label.hide{display:none}.spctl label.wide{grid-column:span 2}.spctl label{display:flex;flex-direction:column;gap:5px;font:500 12px/1.4 var(--mono);color:var(--muted)}.spctl label b{color:var(--ink);font-family:var(--sans);font-size:13px}.spctl select{width:100%}
 .inp{background:var(--panel2);color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:5px 7px;font:13px var(--sans);font-variant-numeric:tabular-nums}
-table.hm td,table.hm th{padding:6px 4px;font-size:11.5px;border-bottom:1px solid var(--bg)}table.hm td{color:#f6f5f0;font-variant-numeric:tabular-nums}
+table.hm td,table.hm th{padding:6px 4px;font-size:12px;border-bottom:1px solid var(--bg)}table.hm td{color:#f6f5f0;font-variant-numeric:tabular-nums}
 details.panel summary{cursor:pointer;font-size:14px;color:var(--ink);font-weight:600}
 a{color:var(--stone);text-underline-offset:2px}
 @media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -95,14 +95,14 @@ a{color:var(--stone);text-underline-offset:2px}
 @media (max-width:1400px){.brand small{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .rail{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-.rail .st{font:11px/1 var(--mono);color:var(--muted);padding:5px 8px;border:1px solid var(--line);white-space:nowrap}
+.rail .st{font:12px/1.3 var(--mono);color:var(--muted);padding:5px 8px;border:1px solid var(--line);white-space:nowrap}
 .rail .st.done{color:var(--good);border-color:#24402c}.rail .st.skip{color:var(--muted);text-decoration:line-through}
 .rail .st.now{color:#0b0b0a;background:var(--acid);border-color:var(--acid)}
 .rail .nx{flex:1 1 300px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:6px}
-.vtag{display:inline-block;font:11px/1 var(--mono);color:var(--muted);border:1px solid var(--line2);padding:4px 7px;margin-bottom:8px;letter-spacing:.02em}
+.vtag{display:inline-block;font:12px/1.3 var(--mono);color:var(--muted);border:1px solid var(--line2);padding:4px 7px;margin-bottom:8px;letter-spacing:.02em}
 .stale-x{opacity:.3;pointer-events:none;filter:grayscale(1)}
 .rec{display:grid;grid-template-columns:92px 1fr;gap:2px 10px;margin:6px 0 2px;font-size:12px}
-.rec dt{font:11px var(--mono);color:var(--muted);padding-top:1px}.rec dd{margin:0}
+.rec dt{font:12px var(--mono);color:var(--muted);padding-top:1px}.rec dd{margin:0}
 </style>
 </head>
 <body>
@@ -117,7 +117,7 @@ a{color:var(--stone);text-underline-offset:2px}
   <div class="panel" style="border-color:#2b3a52">
     <div class="row" style="justify-content:space-between;align-items:flex-start">
       <div style="max-width:880px"><h3 style="font-size:18px;margin-bottom:4px">Sentinel supervises all your trading bots as one portfolio.</h3>
-        <div class="muted">Two bots can each look safe on their own while together they break your risk limit. Pick a book, set your budget, move the market: every risk number below is recomputed on the server from the positions shown (on a historical book, the AI verdict is the one the frozen v3 run logged at that hour). Paper only: nothing here sends an order.</div></div>
+        <div class="muted">Two bots can each look safe on their own while together they break your risk limit. Pick a book, set your budget, move the market: every risk number below is recomputed on the server from the positions shown (on a historical book, the AI verdict is the one the frozen v3 run logged at that hour). Paper only: nothing here sends an order. The option orders shown are previews of the Delta bodies; this prototype's testnet connection sends only BTCUSD perpetual orders, from the Order gate tab.</div></div>
       <div class="row"><span id="sp-kind"></span><button class="act" id="sp-reset" title="Restore the chosen book and default settings">Reset demo</button></div>
     </div>
     <div class="spctl">
@@ -920,7 +920,7 @@ const susd=(x,d=0)=>(x<0?"−$":"$")+Math.abs(x).toLocaleString("en-US",{minimum
 const kusd=x=>{const a=Math.abs(x);return (x<0?"−":"")+(a>=1000?"$"+(a/1000).toFixed(a>=10000?0:1)+"k":"$"+a.toFixed(0))};
 const btc=x=>(+x).toFixed(3);
 function spSig(s){return JSON.stringify([(s.positions||[]).map(P=>[P.id,P.qty]),s.order?s.order.qty:null])}
-function spDefaults(p){SP.rail={};const st={preset:p.id,positions:JSON.parse(JSON.stringify(p.positions||[])),order:p.order?JSON.parse(JSON.stringify(p.order)):null,S0:p.S0,t0:p.t0,
+function spDefaults(p){SP.rail={};SP.mlLast=null;const st={preset:p.id,positions:JSON.parse(JSON.stringify(p.positions||[])),order:p.order?JSON.parse(JSON.stringify(p.order)):null,S0:p.S0,t0:p.t0,
   budget:p.budget||3000,move:0,iv:0,h:0,set:"admission",ds:5,dv:10};st.sig=spSig(st);return st}
 function spSave(){try{sessionStorage.setItem("sp_state",JSON.stringify(SP.st));sessionStorage.setItem("sp_log",JSON.stringify(SP.log))}catch(e){}}
 function spPreset(){return SP.presets.find(p=>p.id===SP.st.preset)||{}}
@@ -983,7 +983,7 @@ function spPayBox(sel,legs,tag,none){
       if(!r.ok)throw new Error(r.error||"not accepted");
       body.innerHTML=r.orders.map(o=>o.error?`<div class="neg">${esc(o.sym||"")}: ${esc(o.error)}</div>`
         :`<div style="margin-top:6px">${esc(o.body.side)} ${o.body.size.toLocaleString()} contracts (${btc(o.btc)} BTC) of ${esc(o.body.product_symbol)} · price: ${esc(o.price)}${o.note?` · <span class="dim">${esc(o.note)}</span>`:""}</div><pre>${esc(JSON.stringify(o.body,null,2))}</pre>`).join("")
-        +`<div class="dim" style="margin-top:6px">Built by the same validator the testnet client sends with (delta_testnet.validate_order). 1 contract = 0.001 BTC.</div>`}
+        +`<div class="dim" style="margin-top:6px">Checked by the same validator the testnet client uses (delta_testnet.validate_order). 1 contract = 0.001 BTC. Above this demo's 50-contract safety cap, a body is validated at 1 contract and then shows the full size: a preview of what Delta would receive, not something this demo would send.</div>`}
     catch(e){body.innerHTML=`<span class="neg">${esc(e.message)}</span>`}}}
 function spXbot(){
   const el=$("#sp-xbot"),d=SP.res,s=SP.st;if(!el||!d)return;
@@ -1056,6 +1056,7 @@ function spApplyAlt(a){
      decision:`${F.decision}: ${btc(F.fin)} of ${btc(o.requested)} BTC allowed (rules ${btc(F.rules)}, AI check ${SP.ml&&SP.ml.tq?SP.ml.tq.decision:"n/a"})`,
      why:(o.why||[]).join(" ")||"largest whole-contract size within the budget",action:`trader chose "${a.name}" (${btc(a.size)} BTC), paper only`});
   (SP.rail||(SP.rail={})).order=1;
+  const mlEl=$("#sp-ml");SP.mlLast=SP.ml&&SP.ml.tq&&mlEl?{html:mlEl.innerHTML,name:a.name,bot:o.bot}:null;
   s.order=null;spEval()}
 function spFix(){
   const d=SP.res,el=$("#sp-fix");
@@ -1141,7 +1142,7 @@ function spAutoNote(t){const el=$("#sp-auto");if(el)el.innerHTML=t}
 async function spAuto(){
   if(view!=="sup"||document.hidden||!SP.st||SP.st.preset!=="live")return spAutoNote(SP.st&&SP.st.preset!=="live"?"Historical book: no auto re-check (history does not change).":"");
   const at=new Date().toISOString().slice(11,16)+" UTC";let d;
-  try{d=await J("/api/sup/presets")}catch(e){return spAutoNote(`<span class="neg">Auto re-check at ${at} failed: server unreachable. The last answer is shown greyed until it returns.</span>`)}
+  try{d=await J("/api/sup/presets")}catch(e){return spAutoNote(`<span class="neg">Auto re-check at ${at} failed: server unreachable. The last answer is shown greyed until it returns.</span>`,spStale(true))}
   const L=(d.presets||[]).find(p=>p.id==="live"&&!p.error&&p.order);
   if(!L)return spAutoNote(`<span class="neg">Auto re-check at ${at}: live quotes unavailable.</span>`);
   if(L.t0>SP.st.t0){
@@ -1163,6 +1164,7 @@ function spAIRow(o,F){
     <div class="small dim" style="margin-top:4px"><b>How much to trust it:</b> its volatility forecasts scored better than a standard EWMA forecast (QLIKE 0.396 vs 0.682, on a slice that also chose the model). Its trade calls are not proven: over 12 weeks, expected P&amp;L had a −0.07 correlation with what trades made. Read ${skip?"SKIP":"APPROVE"} as "${skip?"the premium looks thin for the risk the model forecasts":"the premium covers the risk the model forecasts"}", not as a prediction of profit or loss. The budget rule above never depends on it.</div></div>`}
 function spML(){
   const el=$("#sp-ml"),s=SP.st,m=SP.ml;
+  if(!s.order&&SP.mlLast){const L=SP.mlLast;el.innerHTML=`<div class="small muted" style="margin-bottom:8px">The order is applied (paper): ${esc(L.bot)}, "${esc(L.name)}". This is the AI check it was given before you applied it. Moving the market now changes only the held book, which the model does not judge.</div>`+L.html;return}
   if(!s.order){el.innerHTML=`<h2>Does the AI change this decision?</h2><div class="small">The model only judges <b>new entries</b> (is the option premium worth the volatility we forecast?). Corrective proposals use the stress rules alone, so the model plays no part here. Pick a book where a bot asks to trade to compare rules-only with rules + model.</div>`;return}
   if(!m||m.loading){el.innerHTML='<h2>Does the AI change this decision?</h2><div class="small muted">Running the forecast and 10,000 simulated paths on the latest quotes…</div>';return}
   if(m.err||!m.tq){el.innerHTML=`<h2>Does the AI change this decision?</h2><div class="small"><span class="pill paper">model unavailable</span> ${esc(m.err||"no logged assessment for this book")}. Rules-only result stands; nothing is substituted.</div>`;return}
