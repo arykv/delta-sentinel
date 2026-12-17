@@ -53,6 +53,41 @@ class Precheck(unittest.TestCase):
         r = precheck.precheck(q, now=P["admit_27oct"]["t0"] + 3600)
         self.assertEqual((r["decision"], r["allowed_btc"]), ("HOLD", 0.0))
 
+    def test_same_signal_id_replays_and_changed_body_conflicts(self):
+        q = dict(req_27oct(), signal_id="bot-a-0001")
+        first = precheck.precheck(q, now=P["admit_27oct"]["t0"])
+        again = precheck.precheck(dict(q), now=P["admit_27oct"]["t0"])
+        self.assertFalse(first["replayed"]); self.assertTrue(again["replayed"])
+        self.assertEqual((again["decision"], again["allowed_btc"]), (first["decision"], first["allowed_btc"]))
+        bigger = dict(q, order=dict(q["order"], qty=2.0))
+        with self.assertRaises(precheck.Conflict):
+            precheck.precheck(bigger, now=P["admit_27oct"]["t0"])
+
+    def test_stale_signal_blocked(self):
+        import time as _t
+        r = precheck.precheck(dict(req_27oct(), signal_ts=_t.time() - 120), now=P["admit_27oct"]["t0"])
+        self.assertEqual((r["decision"], r["allowed_btc"]), ("BLOCK", 0.0)); self.assertIn("stale_signal", r["flags"])
+        r = precheck.precheck(dict(req_27oct(), signal_ts=_t.time() - 5), now=P["admit_27oct"]["t0"])
+        self.assertEqual(r["decision"], "REDUCE")
+        with self.assertRaises(supervisor.Invalid):
+            precheck.precheck(dict(req_27oct(), signal_ts="soon"))
+
+    def test_full_store_refuses_new_ids_instead_of_evicting(self):
+        old = precheck._SEEN_MAX
+        try:
+            precheck._SEEN.clear(); precheck._SEEN_MAX = 1
+            precheck.precheck(dict(req_27oct(), signal_id="keep-1"), now=P["admit_27oct"]["t0"])
+            with self.assertRaises(supervisor.Invalid):
+                precheck.precheck(dict(req_27oct(), signal_id="flood-2"), now=P["admit_27oct"]["t0"])
+            with self.assertRaises(precheck.Conflict):        # the first id is still protected
+                precheck.precheck(dict(req_27oct(), signal_id="keep-1", budget=9000), now=P["admit_27oct"]["t0"])
+        finally:
+            precheck._SEEN_MAX = old; precheck._SEEN.clear()
+
+    def test_bad_signal_id_refused(self):
+        with self.assertRaises(supervisor.Invalid):
+            precheck.precheck(dict(req_27oct(), signal_id=""))
+
 
 class PrecheckHTTP(unittest.TestCase):
     @classmethod
@@ -78,6 +113,12 @@ class PrecheckHTTP(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertIn(r["decision"], ("REDUCE", "HOLD"))      # HOLD only if a max quote age were sent; none is here
         self.assertIn("compute_ms", r)
+
+    def test_http_conflict_is_409(self):
+        q = dict(req_27oct(), signal_id="http-dup-1")
+        self.assertEqual(self.post(q)[0], 200)
+        code, r = self.post(dict(q, budget=9000))
+        self.assertEqual((code, r["decision"], r["allowed_btc"]), (409, "BLOCK", 0.0))
 
     def test_malformed_is_block(self):
         code, r = self.post({"positions": "nonsense", "order": {"qty": "x"}})

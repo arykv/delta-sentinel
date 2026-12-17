@@ -873,6 +873,8 @@ class H(SimpleHTTPRequestHandler):
             import supervisor
             try:
                 return self._json(precheck.precheck(body))
+            except precheck.Conflict as e:               # same signal_id, different body: never decide it twice
+                return self._json(precheck.refusal(str(e)), 409)
             except supervisor.Invalid as e:
                 return self._json(precheck.refusal(str(e)), 400)
             except Exception as e:                       # malformed shapes: refuse (BLOCK), never drop the connection

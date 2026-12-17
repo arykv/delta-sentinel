@@ -545,7 +545,9 @@ async function loadExec(){
     return `<tr style="background:#1d1c19"><td><b>${esc(e.bot)}</b> <span class="dim">${e.entry.hours_to_settle} h to settlement</span></td><td colspan="4" class="small muted">premium at mark ${e.premium_at_mark_usd==null?"–":fmt(e.premium_at_mark_usd)} · cost ${e.total_cost_usd==null?"–":fmt(e.total_cost_usd,2)} vs ${e.assumed_cost_usd==null?"–":fmt(e.assumed_cost_usd,2)} assumed</td><td class="n">${e.fee_usd==null?"–":fmt(e.fee_usd,2)}</td><td class="n">${e.depth_ok?'<span class="pill ok">covers 1 BTC</span>':'<span class="pill bad">thin: lower bound</span>'}</td><td class="n ${e.total_pct==null?"":e.total_pct>A?"neg":"pos"}"><b>${pc(e.total_pct)}</b></td></tr>`+legs}).join("");
   const B=Object.values(d.bots),ex=B.map(b=>pc(b.exit_proxy_buy_all_in_pct.median)).join(" / "),pd=B.map(b=>pc(b.entry_sell_all_in_prediscount_pct.median)).join(" / "),eh=B[0].entry_hours_12_13_utc_all_in_pct;
   el.className="small";
+  const pdHi=B.some(b=>b.entry_sell_all_in_prediscount_pct.median>A);
   el.innerHTML=`<div class="lede" style="font-size:14px">${esc(d.headline)}</div>
+   <div style="margin:4px 0 0"><b>Fee rate matters:</b> this uses Delta India's current discounted taker fee, ${esc(f.label||"–")} (fee page and the product's public API). At the pre-discount 0.03% the median entry cost is <b class="${pdHi?"neg":""}">${pd}</b>${pdHi?`, above the ${pc(A,1)} the backtests assume`:""}.</div>
    <div class="muted" style="margin:4px 0 0">Both bots' entries re-chosen at every recorded snapshot (same rule as the study) and sold 1 BTC per leg at Delta India's <b>best bid</b> instead of the mark, plus the taker fee. Compared with the <b>${pc(A,1)}</b> of mark premium every backtest pays per fill.</div>
    <div class="cards" style="grid-template-columns:1fr 1fr">${cards}</div>
    <div class="row" style="justify-content:space-between;margin:12px 0 4px"><b>Latest snapshot · ${utc(L.t)} · BTC index ${L.spot==null?"–":fmt(L.spot,1)}</b>${age>0.5?`<span class="pill paper">${age<48?age.toFixed(1)+" h":(age/24).toFixed(1)+" days"} old</span>`:'<span class="pill ok">current</span>'}</div>
@@ -1317,5 +1319,7 @@ async function boot(){
 boot();setInterval(()=>{if(view==="gate")refresh()},1500);
 conn();setInterval(conn,60000);
 </script>
+<div id="ver" class="small dim" style="text-align:center;padding:10px 0 16px"></div>
+<script>fetch("/version.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(v=>{if(v&&v.public_commit)document.getElementById("ver").innerHTML=`Build: public commit <a href="https://github.com/arykv/delta-sentinel/commit/${v.public_commit}" target="_blank" rel="noopener">${v.public_commit}</a> · published ${v.published_utc} UTC`}).catch(()=>{})</script>
 </body>
 </html>

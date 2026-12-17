@@ -7,3 +7,4 @@ data/*.log
 .vercel
 briefing.zip
 .impeccable/
+web/version.json

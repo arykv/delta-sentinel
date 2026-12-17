@@ -47,6 +47,17 @@ order API. Code: `precheck.py`, route in `server.py`, tests in `tests/test_prech
 | BLOCK | nothing fits | nothing new |
 | HOLD | quotes too old to price the risk | nothing new until quotes refresh |
 
+## Retries, duplicates and stale signals (optional fields)
+| Field | What it does |
+|---|---|
+| `signal_id` (string, 1–128 chars) | The same id with the same body returns the stored answer, marked `"replayed": true`, without recomputing. The same id with a different body (for example a bigger size) returns **HTTP 409** with `decision: BLOCK`, so a retry can never be decided twice or swapped for another order. |
+| `signal_ts` (unix seconds) | A signal older than `max_signal_age_s` (default 30, from 1 to 300), or more than 60 s in the future, gets `decision: BLOCK`, `allowed_btc: 0` and the flag `stale_signal`; the budget rule is not run. |
+
+The id store lives in one server process. Ids are kept 24 h and never evicted early: at 10,000 ids new ones are refused
+(HTTP 400, BLOCK) until old ones expire, so flooding cannot make an id be decided twice. Send `signal_ts` as well, so an
+id replayed after 24 h is refused as stale. On the hosted copy each serverless instance has
+its own store; a production deployment would keep it in a shared store. Tests: `tests/test_precheck.py`.
+
 ## Failure semantics: fail closed for new risk
 
 - A malformed request answers **HTTP 400 with `decision: BLOCK`, `allowed_btc: 0`**, never an implicit approve.

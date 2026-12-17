@@ -163,5 +163,5 @@ The frozen v3 and its forward test must not change, so these defects stay. Each 
 ```
 Measured locally on 17 Dec:
 - A supervisor evaluation took a median of 51–75 ms of server compute at midday (25 runs per book; minimum 18 ms, 90th percentile up to 211 ms), on the team laptop with other jobs running. The How it works tab times one live check each time it opens.
-- The page (136 KB) and `/api/sup/presets` each return in under 10 ms.
+- The page is one HTML file (about 200 KB on 17 Dec). On the team laptop, once the server is warm, the page and `/api/sup/presets` return in under 10 ms. The first presets call after a cold start took about 1.6 s on a fresh clone (Priyam's check, 17 Dec). The footer shows which public commit is live.
 - The hosted copy took 0.5 s for the page from this laptop.
