@@ -17,13 +17,13 @@ Every number here was recomputed from repository data on 17 Dec.
 | Clear case for Delta from our own numbers | **Yes, with the trade-off shown.** | "Case for Delta" tab: same-end-time policy table, break-even calculator, pilot design, comparison with existing controls. |
 | Code repo + 2-page README | **Yes.** | Public: https://github.com/arykv/delta-sentinel (team-internal prep notes excluded). `README.md` is about 2 pages. |
 | No exposed credentials | **Yes.** | No keys in the repo or its history (scanned before each push). The Demo key lives only on the team laptop in a 0600 file or environment variables, is never logged or returned, and the hosted copy has none. `.gitignore` excludes ledgers, logs and caches. |
-| No dependency on local files | **Partly.** | The hosted copy bundles `data/*.json`, the replays, the recorded quotes and the forward test. Its quotes are the bundled recording, and their age is shown. |
+| No dependency on local files | **Partly.** | The hosted copy bundles `data/*.json`, the replays, the recorded quotes and the forward test. Its quotes are the bundled recording while it is under 15 min old, then Delta's public tickers read directly, and their age is shown. |
 
 ## 2. Feature status
 | Feature | Status |
 |---|---|
 | Portfolio supervisor: admission sizing of a bot order against the whole book | Implemented and tested · **experimental** |
-| Continuous stress check under BTC, IV and time moves | Implemented and tested · experimental |
+| Stress re-check on every BTC, IV and time move, and every 60 s on the live book while the tab is open | Implemented and tested · experimental |
 | Reduce-only proposals (LP; fewest contracts, then cheapest; contract increments) | Implemented and tested · experimental |
 | Hedge / offset detection ("closing this raises stress") | Implemented and tested |
 | Stress grid, BTC −20…+20% × IV −10…+40 pts | Implemented and tested · a finite tested set, not a bound |
@@ -33,7 +33,7 @@ Every number here was recomputed from repository data on 17 Dec.
 | Pre-order gate: duplicate, tampered, stale, reversing alerts; reduce-only split | Implemented and tested (`tests/test_gate_strategy.py`, plus the gate's order plans in `tests/test_delta_testnet.py`) |
 | Testnet place / resize / cancel | **Verified on Delta testnet** (BTCUSD perpetual order 2182418438, 17 Dec); option orders are preview only, none sent |
 | Testnet hedge (BTCUSD perpetual) | Implemented; tested only against a signature-checking mock |
-| Pre-trade check API, `POST /api/v1/precheck` (fail closed; budget rule only) | Implemented and tested (5 tests). Load test on the team laptop, one process: p50 13.1 ms, p95 18.7 ms, about 80 checks/s (`research/audit2/out/precheck_load.json`) |
+| Pre-trade check API, `POST /api/v1/precheck` (fail closed; budget rule only) | Implemented and tested (11 tests). Load test on the team laptop, one process: p50 13.1 ms, p95 18.7 ms, about 80 checks/s (`research/audit2/out/precheck_load.json`) |
 | Live book re-checked every 60 s on screen (trader edits kept) | Implemented, browser-checked |
 | Health-lock event study (pre-registered, 7,816 out-of-sample hours) | **Historical**. Calibrated (1.2% of hours), next 24 h 1.18x as volatile (CI 1.01–1.33), but no better than a big-candle rule and no early warning (`research/audit2/out/health_event_study.md`) |
 | Order-flow study: per-bot vs hard limit vs Sentinel (pre-registered, 12 weeks) | **Historical replay**. +22% BTC and +16% fees ($70) vs a hard limit, 0 orders over budget; but most hours over budget (1,042 of 2,017) with entry checks alone. Post-hoc follow-up with hourly reduce-only fixes: 405 hours over budget (hard limit 496), drawdown −24.7% (hard limit −32.5%), +27% BTC vs the hard limit; 396 fixes cost the trader $289 (`research/audit2/out/admission_flow.md`) |
@@ -157,11 +157,11 @@ The frozen v3 and its forward test must not change, so these defects stay. Each 
 
 ## 8. Reproduce
 ```
-.venv/bin/python -m unittest discover -s tests          # 147 tests, ~3 s
+.venv/bin/python -m unittest discover -s tests          # 161 tests
 .venv/bin/python research/audit2/build_evidence.py      # rebuilds data/corrected_evidence.json
 .venv/bin/python build_supervisor_presets.py            # rebuilds the 3 historical books; prints logged vs recomputed stress
 ```
 Measured locally on 17 Dec:
-- A supervisor evaluation took a median of 51–75 ms of server compute at midday (25 runs per book; minimum 18 ms, 90th percentile up to 211 ms), on the team laptop with other jobs running. The How it works tab times one live check each time it opens.
+- A supervisor evaluation takes a median of 11–12 ms of in-process compute (27 Oct book 10.9 ms, 30 Oct book 12.3 ms; 25 runs each, 90th percentile up to 20.5 ms; re-timed 17 Dec 16:12 IST on the team laptop with other jobs running). The earlier 51–75 ms was measured before the 17 Dec speed-up. The How it works tab times one live check each time it opens.
 - The page is one HTML file (about 200 KB on 17 Dec). On the team laptop, once the server is warm, the page and `/api/sup/presets` return in under 10 ms. The first presets call after a cold start took about 1.6 s on a fresh clone (Priyam's check, 17 Dec). The footer shows which public commit is live.
 - The hosted copy took 0.5 s for the page from this laptop.

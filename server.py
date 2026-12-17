@@ -146,6 +146,31 @@ def forward_view():
                        "unmanaged": r.get("unmanaged")} for r in rows if r.get("event") == "mark"]}
 
 
+LOCK_HOURS = 24   # the pre-registered test measured the 24 h after a fire, so the live lock covers those 24 h
+
+
+def live_health(und, t):
+    """Market health for the live check: the same detector and calibration as the forward test (forward.health_state),
+    but the lock lifts by itself 24 h after the last hour below 40. The forward test keeps its own latched lock, unchanged."""
+    import forward
+    all_t = sorted(und); idx = {x: i for i, x in enumerate(all_t)}
+    closes = np.array([und[x] for x in all_t])
+    i0 = idx[forward.T0] if forward.T0 in idx else idx[max(x for x in all_t if x <= forward.T0)]
+    mh = forward.MarketHealth(closes, slice(i0 - 90 * 24, i0 - 30 * 24), slice(i0 - 30 * 24, i0))
+    watch, last, hist = 0, None, []
+    for x in all_t[i0: idx[t] + 1]:
+        last = mh.at(idx[x])
+        hist.append((x, float(last["health"])))
+        watch = watch + 1 if last["health"] < 70 else 0
+    below = [x for x, v in hist if x > t - LOCK_HOURS * 3600 and v < 40]
+    out = {"health": last["health"], "driver": last["top"], "watch": watch, "locked": bool(below),
+           "lock_rule": f"locks below 40; lifts by itself {LOCK_HOURS} h after the last hour below 40"}
+    if below:
+        out.update(locked_since=below[0], unlocks_at=below[-1] + LOCK_HOURS * 3600,
+                   low=round(min(v for x, v in hist if x >= below[0]), 1))
+    return out
+
+
 def paper_order(bot):
     """What Sentinel v3 would say right now to one bot entry, on the latest recorded Delta quotes. Paper only.
     Recomputed when a newer snapshot exists; otherwise (or offline) the last saved receipt, with its time."""
@@ -187,7 +212,7 @@ def paper_order(bot):
                         m = (snap["quotes"].get(L["sym"]) or {}).get("mark") or L["last"]
                         book.append(dict(L, last=m))
             base = study.scen_pnl(book, S, bar) if book else [0.0] * len(SCEN)
-            h = forward.health_state(und, bar)
+            h = live_health(und, bar)
             res = {"ok": True, "bot": bot, "snapshot_t": snap["t"], "bar": bar, "spot_mark": S, "computed_utc": time.time(),
                    "entry": {"call": o["C"][1], "put": o["P"][1], "settle": o["settle"], "hours": round((o["settle"] - bar) / 3600, 1),
                              "marks": {k: q[k]["mark"] for k in "CP"}, "bids": {k: q[k]["best_bid"] for k in "CP"},

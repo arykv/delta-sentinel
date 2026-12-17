@@ -46,7 +46,7 @@ book, quotes over 30 minutes old make the server hold new orders (HOLD) until fr
   BTCUSD candles (in use it reads the MARK:BTCUSD price). It drives 10,000 block-bootstrap paths; enter only if
   expected P&L after costs and stops is above 0.
 - **Market health** (`health.py`): a Bayesian change-point detector plus anomaly scores, which can lock new entries.
-  Tested out of sample (pre-registered, 7,816 hours): it fires on 1.2% of hours as designed, and the next 24 h after a
+  Tested out of sample (pre-registered, 7,816 hours): it fires on 1.2% of hours (designed for 1%), and the next 24 h after a
   lock are 1.18x as volatile as normal (95% CI 1.01 to 1.33), but a plain big-candle rule does as well and it gives
   no early warning. It is a calibrated circuit breaker, not a forecast
   (`research/audit2/out/health_event_study.md`).
@@ -60,7 +60,7 @@ book, quotes over 30 minutes old make the server hold new orders (HOLD) until fr
 ## What is real, simulated or hypothetical
 | Part | Status |
 |---|---|
-| Market data | **Live** from Delta India's public API: option quotes recorded every 5 min; read directly when the recording is over 15 min old (always, on the hosted copy). |
+| Market data | **Live** from Delta India's public API: option quotes recorded every 5 min while the team laptop is awake (with gaps); read directly when the recording is over 15 min old (always, on the hosted copy). |
 | Delta testnet | **Login verified 17 Dec:** signed read-only requests (position, orders, demo wallet) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop. **Real testnet order 17 Dec from the venue:** a 2-contract BTCUSD perpetual limit buy was placed, resized to 1 and cancelled on Delta (`research/testnet/`); no option order has been sent to testnet (option order bodies are preview only); hedge is tested against a signature-checking mock. Production hosts are refused in code. |
 | Hosted copy | Paper only: our testnet key is used only from whitelisted IPs (Delta's Demo key page says only IP addresses located in India can be whitelisted), and Vercel's IPs change. |
 | Portfolio supervisor | **New on 17 Dec, paper only.** Unit-tested; historical books reproduce the audit's logged stress to its logged precision (30 Oct: $5,663.65 vs $5,663.6 logged); **no historical performance validation**. |
@@ -124,7 +124,7 @@ limits: [docs/PRECHECK_API.md](docs/PRECHECK_API.md). The How it works tab sends
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.9 or newer (tests pass on 3.9.6 with numpy 2.0 and on 3.14)
 .venv/bin/python server.py                      # http://localhost:8800
-.venv/bin/python -m unittest discover -s tests  # 147 tests
+.venv/bin/python -m unittest discover -s tests  # 161 tests
 ```
 **Testnet key:** create it yourself on Delta India's Demo account (Read + Trading, your own IP whitelisted). Either
 export `DELTA_TESTNET_API_KEY` and `DELTA_TESTNET_API_SECRET` before starting the server, or put those two

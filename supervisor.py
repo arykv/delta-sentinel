@@ -38,6 +38,8 @@ GRID_V = [-0.10, 0.0, 0.10, 0.20, 0.40]
 ASSUMED_SPREAD = 0.015           # the study's assumed cost (1.5% of premium) when no bid/ask was recorded
 OPT_TAKER, OPT_PREM = 0.0001, 0.035                 # Delta India option fee fields (delta_case.FALLBACK, read 16 Dec)
 PERP_TAKER = 0.0005              # ASSUMPTION: perpetual taker fee 0.05% of notional (not read from the API)
+HEDGE_MAX = 5.0                  # largest BTCUSD perpetual hedge the supervisor will suggest, in BTC
+WING_WIDTHS = (0.05, 0.03, 0.015)  # protective-wing distances tried, widest (cheapest) first, as a share of the sold strike
 MAX_POS, MAX_QTY, MAX_BUDGET = 16, 50.0, 1e7
 
 
@@ -554,6 +556,70 @@ def admit(book, U, Ug, B, od, scen):
                                  "est_entry_cost": round(req * entry_cost + float((np.abs(book.q - qn) * np.array(
                                      [book.close_cost_per_btc(i)[0] for i in range(len(book.pos))])).sum()), 2)})
                     break
+    if dec != "APPROVE" and len(scen):
+        # hedge: keep the full order and add the smallest BTCUSD perpetual position (whole 0.001 BTC contracts) that brings
+        # the worst stress-set loss within budget. A perpetual is linear, so it can only shift loss between up and down
+        # moves: it helps a book whose loss is one-sided and is not offered when no size fits.
+        pu = book.S * np.array([dS for dS, _ in scen], dtype=float)          # P&L of +1 BTC perpetual per scenario
+        hs = np.arange(-int(round(HEDGE_MAX / INC)), int(round(HEDGE_MAX / INC)) + 1) * INC
+        lh = np.maximum(0.0, -((base + req * unit)[None, :] + hs[:, None] * pu[None, :]).min(1))
+        fit = np.where(lh <= B + 1e-6)[0]
+        if len(fit) and np.any(pu != 0):
+            j = fit[np.argmin(np.abs(hs[fit]))]
+            h = float(hs[j])
+            if abs(h) >= INC - 1e-12:
+                side = "short" if h < 0 else "long"
+                res["hedge"] = {"perp_btc": round(h, 3), "side": side, "stress_after": round(float(lh[j]), 2),
+                                "est_cost": round(abs(h) * book.S * PERP_TAKER, 2)}
+                alts.append({"name": f"Take the full order and hedge: {side} {abs(h):.3f} BTC of the BTCUSD perpetual",
+                             "size": req, "hedge_btc": round(h, 3), "stress_after": round(float(lh[j]), 2), "fits": True,
+                             "est_entry_cost": round(float(req * entry_cost + abs(h) * book.S * PERP_TAKER), 2),
+                             "note": "A perpetual protects only inside the tested moves; check the wider grid after applying."})
+                why.append(f"Or keep the full {req:.3f} BTC and hedge: a {side} BTCUSD perpetual of {abs(h):.3f} BTC brings "
+                           f"the worst loss to ${float(lh[j]):,.0f}, within your ${B:,.0f} budget.")
+    sold = [j for j, p in enumerate(tmp.pos) if p["type"] == "option" and p["qty"] < 0]
+    if dec != "APPROVE" and sold and len(scen):
+        # hedge with protective wings: for every option the order sells, buy the same kind further out (a strangle becomes
+        # an iron condor). A wing is priced by Black-Scholes at the sold leg's own implied vol (no smile) at the nearest
+        # 500 strike: a model price to check against the live ask. Widest (cheapest) wing that fits the full order first.
+        best = None
+        for w in WING_WIDTHS:
+            wl = []
+            for j in sold:
+                p = tmp.pos[j]
+                Kw = float(round(p["K"] * ((1 + w) if p["kind"] == "C" else (1 - w)) / 500) * 500)
+                wl.append({"kind": p["kind"], "K": Kw, "settle": p["settle"], "side": "buy",
+                           "mark": max(0.01, bs(book.S0, Kw, (p["settle"] - book.t0) / YEAR_S, p["iv0"], p["kind"])),
+                           "sym": f"{p['kind']}-BTC-{Kw:.0f}-wing"})
+            tw = Book([{"id": f"h{j}", "bot": bot, "type": "option", "qty": -1.0 if L.get("side", "sell") == "sell" else 1.0,
+                        "kind": L.get("kind"), "K": L.get("K"), "settle": L.get("settle"), "mark": L.get("mark"),
+                        "bid": L.get("bid"), "ask": L.get("ask"), "sym": L.get("sym", "")} for j, L in enumerate(list(legs) + wl)],
+                      book.S0, book.t0, book.move, book.iv_shift * 100, book.hours, cap=MAX_POS + 8)
+            uw = tw.unit_pnl(scen)[0] @ tw.q
+            lw = np.maximum(0.0, -(base[None, :] + sizes[:, None] * uw[None, :]).min(1))
+            okw = np.where(lw <= B + 1e-6)[0]
+            sw = float(sizes[okw.max()]) if len(okw) else 0.0
+            if best is None or sw > best[1] + 1e-9:
+                best = (w, sw, float(lw[okw.max()]) if len(okw) else None, wl, tw)
+            if sw >= req - 1e-9:
+                break
+        if best and best[1] > s_max + 1e-9:
+            w, sw, lwv, wl, tw = best
+            cost_w = sum(tw.close_cost_per_btc(i, entering=True)[0] for i in range(len(tw.pos)))
+            prem_w = sum(x["mark"] for x in wl)
+            buys = ", ".join(f"{sw:.3f} BTC of the {x['K']:,.0f} {'call' if x['kind'] == 'C' else 'put'}" for x in wl)
+            res["hedge_wings"] = {"width_pct": round(w * 100, 1), "size": round(sw, 3), "stress_after": round(lwv, 2),
+                                  "legs": [{"kind": x["kind"], "K": x["K"], "settle": x["settle"], "qty_btc": round(sw, 3),
+                                            "model_price": round(x["mark"], 2)} for x in wl],
+                                  "premium_paid": round(sw * prem_w, 2)}
+            full = sw >= req - 1e-9
+            alts.append({"name": f"{'Take the full order' if full else f'Take {sw:.3f} BTC'} and hedge: buy protective wings {w * 100:.1f}% further out",
+                         "size": round(sw, 3), "stress_after": round(lwv, 2), "fits": True, "hedge_legs": res["hedge_wings"]["legs"],
+                         "est_entry_cost": round(float(sw * cost_w), 2), "wing_premium": round(sw * prem_w, 2),
+                         "note": f"Buys {buys}. Wing prices are Black-Scholes at the sold leg's implied vol; check the live ask."})
+            why.append(f"Or hedge instead of shrinking: keep {sw:.3f} BTC and buy {buys} ({w * 100:.1f}% further out). "
+                       f"The worst loss becomes ${lwv:,.0f}, within your ${B:,.0f} budget; the wings cost about "
+                       f"${sw * prem_w:,.0f} of premium (model price).")
     for a in alts:
         a["remaining_budget"] = round(B - a["stress_after"], 2)
         a["incremental_stress"] = round(a["stress_after"] - st0, 2)

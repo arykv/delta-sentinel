@@ -261,3 +261,26 @@ class Breakeven(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class HedgeTest(unittest.TestCase):
+    def test_wing_hedge_keeps_full_size_within_budget(self):
+        r = S.evaluate(req("admit_27oct"))["order"]
+        self.assertEqual(r["decision"], "REDUCE")                       # the primary answer is unchanged
+        w = r["hedge_wings"]
+        self.assertGreater(w["size"], r["allowed"])                     # a hedge keeps more size than shrinking
+        self.assertLessEqual(w["stress_after"], 3000 + 1e-6)            # and fits the budget
+        self.assertTrue(all(x["model_price"] > 0 for x in w["legs"]))
+        kinds = sorted(x["kind"] for x in w["legs"])
+        self.assertEqual(kinds, ["C", "P"])                             # one wing per sold leg
+        alt = [a for a in r["alternatives"] if a.get("hedge_legs")]
+        self.assertEqual(len(alt), 1)
+        self.assertTrue(alt[0]["fits"])
+
+    def test_no_hedge_when_order_already_fits(self):
+        q = req("admit_27oct"); q["order"]["qty"] = 0.5
+        r = S.evaluate(q)["order"]
+        self.assertEqual(r["decision"], "APPROVE")
+        self.assertNotIn("hedge_wings", r)
+        self.assertNotIn("hedge", r)
+
