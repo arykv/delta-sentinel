@@ -41,6 +41,17 @@ class Pricing(unittest.TestCase):
                          for p in b.pos)
             self.assertAlmostEqual(float(U[s] @ b.q), direct, places=6)
 
+    def test_per_bot_loss_sums_to_binding_scenario_loss(self):
+        # receipts quote each bot's signed part of the loss in the scenario that sets the stress: one entry per bot, sum = stress
+        for pid in ("admit_27oct", "crash_1dec"):
+            r = S.evaluate(req(pid))
+            bots = {x["bot"] for x in PRESETS[pid]["positions"]}
+            got = r["per_bot_loss"]
+            self.assertEqual(sorted(x["bot"] for x in got), sorted(bots), pid)
+            self.assertAlmostEqual(sum(x["loss_usd"] for x in got), r["stress"], delta=0.01, msg=pid)
+            self.assertAlmostEqual(sum(x["share_pct"] for x in got), 100.0, delta=0.2, msg=pid)
+        self.assertEqual(S.evaluate(req("admit_27oct"))["order"]["allowed"], 0.931)   # the order answer is unchanged
+
     def test_unsolvable_iv_is_flagged_not_silent(self):
         r = S.evaluate(req("worst_30oct"))
         self.assertTrue(any("not solvable" in f for f in r["flags"]))
