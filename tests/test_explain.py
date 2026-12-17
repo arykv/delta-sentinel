@@ -81,6 +81,11 @@ class NumberGuard(Base):
         self.assertEqual(explain.stray_numbers("A 35% chance of loss.", FACTS), [35.0])
         self.assertEqual(explain.stray_numbers("It was cut to 1.5 BTC.", FACTS), [1.5])
 
+    def test_advice_words_caught(self):
+        self.assertEqual(explain.advice_words("This keeps the account inside the budget."), [])
+        self.assertEqual(explain.advice_words("It is risk-free and you should buy more."), ["risk-free", "you should buy"])
+        self.assertEqual(explain.advice_words("Sentinel guarantees you will profit."), ["guarantees", "will profit"])
+
     def test_small_counts_and_rounding_allowed(self):
         self.assertEqual(explain.stray_numbers("Two bots, 3 checks, $1,957.40 total, 61% implied vol.", FACTS), [])
 
@@ -113,6 +118,11 @@ class Gemini(Base):
         for c in g.calls:
             self.assertNotIn(FAKE_KEY, c[1]); self.assertEqual(c[2].get("x-goog-api-key"), FAKE_KEY)
         self.assertNotIn(FAKE_KEY, str(r))
+
+    def test_advice_answer_discarded(self):
+        os.environ["GEMINI_API_KEY"] = FAKE_KEY
+        r = explain.explain(FACTS, session=FakeGemini("Sentinel cut it to 0.58 BTC, so this trade is risk-free."))
+        self.assertEqual(r["source"], "template"); self.assertIn("risk-free", r["note"])
 
     def test_invented_number_discarded(self):
         os.environ["GEMINI_API_KEY"] = FAKE_KEY

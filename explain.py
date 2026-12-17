@@ -159,6 +159,17 @@ def stray_numbers(text, f):
     return bad
 
 
+# Words a risk explanation must never use: advice, promises, or safety claims Sentinel cannot back.
+_ADVICE = re.compile(r"\b(you should (buy|sell|trade|enter|open)|we recommend (buying|selling)|guarantee[sd]?|risk[- ]free|"
+                     r"no risk|can(?:not|'t) lose|will (profit|make money|win)|sure (profit|bet|thing)|safe bet|"
+                     r"protects? you|prevents? (all )?loss(es)?)\b", re.I)
+
+
+def advice_words(text):
+    """Phrases that would turn a risk explanation into advice or a promise."""
+    return sorted({m.group(0).lower() for m in _ADVICE.finditer(text)})
+
+
 # ---------- fixed template (always available, never invented) ----------
 def _usd(x):
     return ("-$" if x < 0 else "$") + f"{abs(x):,.0f}"
@@ -282,13 +293,18 @@ def explain(facts, session=requests):
         return {"ok": True, "text": tmpl, "source": "template",
                 "note": "Gemini unavailable (" + _scrub(str(e), key)[:200] + "); the fixed template is shown."}
     bad = stray_numbers(text, f)
-    if bad:
+    said = advice_words(text)
+    if said:
+        out = {"ok": True, "text": tmpl, "source": "template", "model": model,
+               "note": "Gemini's wording used advice or promise language (" + ", ".join(said[:3])
+                       + "), so it was discarded and the fixed template is shown."}
+    elif bad:
         out = {"ok": True, "text": tmpl, "source": "template", "model": model,
                "note": "Gemini's wording used a number that is not in Sentinel's calculation ("
                        + ", ".join(f"{x:g}" for x in bad[:3]) + "), so it was discarded and the fixed template is shown."}
     else:
         out = {"ok": True, "text": text, "source": "gemini", "model": model,
-               "note": "Worded by Google Gemini from Sentinel's numbers; every number was checked against the calculation."}
+               "note": "Worded by Google Gemini from Sentinel's numbers; every number was checked against the calculation and no advice or promise words were used."}
     with _lock:
         _state["cache"][h] = out
         if len(_state["cache"]) > 100:

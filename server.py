@@ -818,6 +818,19 @@ class H(SimpleHTTPRequestHandler):
                                                             g("months_with", "12"), g("traders", "1000")), ok=True))
             except supervisor.Invalid as e:
                 return self._json({"ok": False, "error": str(e)}, 400)
+        if u.path in ("/api/cohort", "/api/cohort/sensitivity"):   # measured drawdowns -> survival -> lifetime fees
+            import cohort
+            try:
+                g = lambda k, d: (q.get(k) or [d])[0]
+                if u.path == "/api/cohort":
+                    return self._json(cohort.cohort(g("quit_drawdown", "50"), g("base_churn", "3"), g("horizon_months", "24"),
+                                                    g("traders", "1000"), g("seed", "17"), g("market", "measured")))
+                return self._json(cohort.sensitivity(g("base_churn", "3"), g("horizon_months", "24"), g("seed", "17"),
+                                                     g("market", "measured")))
+            except cohort.Invalid as e:
+                return self._json({"ok": False, "error": str(e)}, 400)
+            except (OSError, KeyError, ValueError):
+                return self._json({"ok": False, "error": "order-flow study not generated on this server"})
         if u.path == "/api/ledger":
             with LOCK:
                 st = CON.execute("SELECT position, working, locked, budget, loss_per_lot, feed_ts FROM state").fetchone()

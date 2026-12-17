@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sentinel · AlgoHub risk guard</title>
+<title>Delta Sentinel · risk supervisor for Algo Marketplace bots</title>
 <style>
 /* Sentinel look: warm near-black, hairlines, one mono for labels, tabular figures, colour only where it means something */
 :root{--bg:#0b0b0a;--panel:#121211;--panel2:#181816;--line:#262624;--line2:#34332f;--ink:#ecebe6;--muted:#9a978f;--dim:#85827a;
@@ -107,7 +107,7 @@ a{color:var(--stone);text-underline-offset:2px}
 </head>
 <body>
 <header>
-  <div class="brand">Sentinel <small>AlgoHub risk guard · prototype</small></div>
+  <div class="brand">Delta Sentinel <small>risk supervisor for Algo Marketplace bots · prototype</small></div>
   <nav id="tabs" aria-label="Sections, in demo order"><button data-v="sup" class="on">Portfolio</button><button data-v="delta">Case for Delta</button><button data-v="how">How it works</button><button data-v="gate">Order gate</button><button data-v="evidence">Evidence</button><button data-v="v3">Trade quality</button><button data-v="replay">Replay</button></nav>
   <div class="mode" id="modebar"></div>
 </header>
@@ -256,6 +256,7 @@ a{color:var(--stone);text-underline-offset:2px}
 </main>
 
 <main id="v-gate" class="hide">
+  <p class="small muted" style="margin:0 0 8px">The same budget check at order time, shown on a BTCUSD perpetual alert feed (a TradingView-style alert becomes a Delta order). This is the path that sent the real testnet order; the Portfolio tab is the options journey.</p>
   <div class="grid">
     <section>
       <div class="panel">
@@ -293,6 +294,17 @@ a{color:var(--stone);text-underline-offset:2px}
     <section>
       <div class="panel xb" id="dc-flow"><h2>Order flow · the same order under three rules</h2><div class="small muted">Computing on the server…</div></div>
       <div class="panel" id="af-panel"><h2>Over 12 weeks · every order under each rule, Delta's recorded marks</h2><div class="small muted">Loading…</div></div>
+      <div class="panel" id="co-panel"><h2>Lifetime fees · do traders who lose less keep trading longer?</h2>
+        <div class="small muted"><b>Measured:</b> each rule's daily account path and Delta fees over the 12 weeks above (same account, same bots). <b>Assumed, and yours to change:</b> a trader stops for good at a drawdown from the account's peak, also leaves for unrelated reasons each month, and future weeks look like these (resampled as whole weeks, every rule sees the same weeks). Retention is not measured: this turns measured drawdowns into fees under a stated quit rule. Computed on the server.</div>
+        <div class="spctl">
+          <label><span>A trader quits after a drawdown of (%)</span><input id="co-q" class="inp" type="number" min="5" max="95" step="5" value="50"></label>
+          <label><span>Leaves for other reasons (% a month)</span><input id="co-c" class="inp" type="number" min="0" max="50" step="1" value="3"></label>
+          <label><span>Horizon (months)</span><input id="co-h" class="inp" type="number" min="1" max="60" step="1" value="24"></label>
+          <label><span>Market</span><select id="co-m" class="inp"><option value="measured">These 12 weeks (every rule lost money)</option><option value="flat">Same swings, no trend (fewer traders quit)</option></select></label>
+        </div>
+        <div id="co-out" class="small" style="margin-top:8px">Computing…</div>
+        <h2 style="margin-top:12px">Does the answer depend on the quit line? Lifetime fees vs today's per-bot check</h2><div id="co-sens" class="small">Computing…</div>
+      </div>
       <div class="panel"><h2>What this means for Delta · one $40,000 account, 12 weeks, BTC options · v2/v3 entry gates</h2>
         <p class="small muted" style="margin-top:0">Every number below comes from this prototype's audited replay: one continuous account, two option bots, 17 Sep – 10 Dec 2026 00:00 UTC (the same end time for every policy), trades held to settlement, stop or margin call. Delta's fees use Delta's own published option fee fields (<span id="dc-fee"></span>).</p>
         <div class="row"><span class="small muted">Compare</span><select id="dc-a"></select><span class="small muted">with</span><select id="dc-b"></select><span class="small muted">· accounts like this</span><input id="dc-n" type="number" min="1" max="100000" step="1" value="1" style="width:90px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit"></div>
@@ -319,7 +331,7 @@ a{color:var(--stone);text-underline-offset:2px}
       <div class="panel"><h2>The case, honestly</h2><div id="dc-case" class="small"></div></div>
       <div class="panel"><h2>Limits of these numbers</h2><ul class="tight small" id="dc-caveats"></ul></div>
       <div class="panel"><h2>A pilot Delta could run · how the benefit would be verified</h2><div class="small">
-        <ul class="tight"><li><b>Who:</b> AlgoHub traders running two or more bots who opt in. Voluntary; they can switch it off.</li>
+        <ul class="tight"><li><b>Who:</b> Algo Marketplace traders running two or more bots who opt in. Voluntary; they can switch it off.</li>
         <li><b>Days 1–30, shadow mode:</b> Sentinel scores every bot order and every hour of each book, and changes nothing. Measures how often books go over the trader's budget, and how often orders are duplicates, reversals or sent on stale data.</li>
         <li><b>Days 31–90, recommendations only:</b> a random half of volunteers see Sentinel's proposals (they decide); the other half is the control.</li>
         <li><b>Primary KPIs:</b> 90-day active-trader retention · margin calls and liquidations per trader · net fees per trader (treatment minus control).</li>
@@ -354,9 +366,9 @@ a{color:var(--stone);text-underline-offset:2px}
         <b>What runs</b><span>Python with numpy and scipy. Each supervisor check uses only what the request sends (no stored state); the order gate keeps its ledger in SQLite. The forecast model is frozen, so nothing trains at run time.</span>
         <b>Safety in code</b><span>Production hosts refused; signed writes never retried; the running server never reuses a client order ID, and a write with no reply stops with "outcome unknown": the order must be looked up by that ID (<code>order_by_client_id</code>) before anything is resent; at most 50 contracts per call; the API key file is readable only by its owner and never logged.</span>
         <b>Rollout</b><span>Shadow mode (score only), then recommendations, then opt-in enforcement. The pilot and its KPIs are in the Case for Delta tab.</span>
-        <b>Not built yet</b><span>A real AlgoHub hook (the bots here are simulated), hedges on testnet (mock only), and more than one server process.</span></div></div>
+        <b>Not built yet</b><span>A real Algo Marketplace hook (the bots here are simulated), hedges on testnet (mock only), and more than one server process.</span></div></div>
       <div class="panel" id="pc-panel"><h2>The pre-trade check, as an API: <code>POST /api/v1/precheck</code></h2>
-        <div class="small muted">What AlgoHub would call before a bot's order reaches Delta. In: the account's positions, the new order, the trader's budget. Out: APPROVE, REDUCE, BLOCK or HOLD with the size allowed and the reason. A timeout or error means send nothing new (fail closed for new risk); reduce-only exits never go through it. The budget rule only; the health lock and the AI check are separate layers. Contract: <code>docs/PRECHECK_API.md</code>.</div>
+        <div class="small muted">What the Algo Marketplace would call before a bot's order reaches Delta. In: the account's positions, the new order, the trader's budget. Out: APPROVE, REDUCE, BLOCK or HOLD with the size allowed and the reason. A timeout or error means send nothing new (fail closed for new risk); reduce-only exits never go through it. The budget rule only; the health lock and the AI check are separate layers. Contract: <code>docs/PRECHECK_API.md</code>.</div>
         <div id="pc-load" class="small" style="margin-top:8px"></div>
         <div class="row" style="margin-top:10px"><button class="act pri" id="pc-go">Send the 27 Oct order to the API</button><span class="small muted">Real HTTP call to this server; nothing goes to Delta.</span></div>
         <pre id="pc-out" class="receipt hide" style="margin-top:8px;max-height:320px;overflow:auto"></pre></div>
@@ -448,7 +460,7 @@ function receiptPanel(t){
    <div style="margin:6px 0;font-size:15px">${x.full.excess>0?`<b class="neg">${fmt(x.full.excess)} above your limit</b> at full size → allowed <b>${x.allowed.toFixed(1)} BTC</b>`:`Allowed ${x.allowed.toFixed(1)} BTC`}</div>
    <table><thead><tr><th>book</th>${sc.map(n=>`<th class="n">${esc(n)}</th>`).join("")}<th class="n">worst loss</th><th></th></tr></thead><tbody>
    ${row("Current book",{...x.current,fits:null})}${row(`+ ${x.requested.toFixed(1)} BTC requested`,full)}${x.approved?row(`+ ${x.approved.size.toFixed(1)} BTC approved`,x.approved):""}${x.next_step?row(`+ ${x.next_step.size.toFixed(1)} BTC next step`,x.next_step):""}</tbody></table>
-   <div class="small muted" style="margin-top:6px">Limit ${fmt(x.budget)}. Binding shock at full size: ${esc(x.full.binding)}${x.next_step?`; ${x.next_step.size.toFixed(1)} BTC is ${fmt(x.next_step.excess,2)} over`:""}. Current book includes ${x.reserved_legs} open or reserved legs. Sizes step by 0.1 BTC in this simulation.</div>
+   <div class="small muted" style="margin-top:6px">Limit ${fmt(x.budget)}. Binding shock at full size: ${esc(x.full.binding)}${x.next_step?`; ${x.next_step.size.toFixed(1)} BTC is ${fmt(x.next_step.excess,2)} over`:""}. Current book includes ${x.reserved_legs} open or reserved legs. This replay steps sizes by 0.1 BTC; the Portfolio tab sizes in whole 0.001 BTC contracts.</div>
    <div class="row small" style="margin-top:8px"><label class="muted">Preview a different limit $</label><input id="rc-lim" type="number" min="500" max="10000" step="100" value="${lim}" style="width:84px;background:var(--panel2);color:inherit;border:1px solid var(--line);border-radius:6px;padding:2px 6px"><span>→ would allow <b>${ps.toFixed(1)} BTC</b>${pl!=null?` (${fmt(pl)})`:""}</span></div>
    <div class="small dim">Preview only: it does not change the study, the replay or any P&amp;L.</div>
    <details style="margin-top:8px"><summary class="small" style="cursor:pointer">Same check as a Marketplace pre-subscribe card</summary>
@@ -585,7 +597,7 @@ async function loadV3(){
   const appr=to?`${to.approved.n} of ${to.assessed}`:`${d.tqe_decisions.approve} of ${d.tqe_decisions.assessed}`,R=d.derived;
   let CE=null;try{CE=await J("/api/corrected")}catch(e){}
   const cp=CE&&CE.policies?CE.policies:null;
-  $("#q-lede").innerHTML=(cp?`One continuous $40,000 account, 17 Sep – 10 Dec 2026, the same end time for every policy: the two option-selling bots with no controls lost <b class="neg">${cp.A_unmanaged.return_pct.toFixed(2)}%</b>. Sentinel v3 lost <b class="neg">${cp.E_v3_tqe.return_pct.toFixed(2)}%</b> (worst drawdown ${cp.E_v3_tqe.mdd_pct.toFixed(1)}%), mostly by staying out: it approved ${appr} entries. A fixed small size with the same stops lost only ${cp.H_matched_v3.return_pct.toFixed(2)}%, so the protection comes from trading less, not from picking trades. <span class="muted">The earlier +9.1% headline added up 12 separate one-week runs that dropped two open losing trades; it is retracted.</span>`
+  $("#q-lede").innerHTML=(cp?`One continuous $40,000 account, 17 Sep – 10 Dec 2026, the same end time for every policy: the two option-selling bots with no controls lost <b class="neg">${cp.A_unmanaged.return_pct.toFixed(2)}%</b>. Sentinel v3 lost <b class="neg">${cp.E_v3_tqe.return_pct.toFixed(2)}%</b> (worst drawdown ${cp.E_v3_tqe.mdd_pct.toFixed(1)}%), mostly by staying out: it approved ${appr} entries. Fixed sizes matched to v3's exposure lost −3.05% to −3.92% (and 0.05 BTC, v3's average per request, lost ${cp.H_matched_v3.return_pct.toFixed(2)}%), so most of the protection comes from trading less. Where the model chose: the 9 entries it approved averaged −$11 a trade at settlement and the 42 it skipped −$577, but random picks of 9 did as well 13% of the time, so trade-picking is not proven (<span class="muted">research/audit/out, FINAL_EVIDENCE §4</span>). <span class="muted">The earlier +9.1% headline added up 12 separate one-week runs that dropped two open losing trades; it is retracted.</span>`
     :`Continuous-account results unavailable (${esc(CE&&CE.error||"no data")}). The weekly table below is a methodology record, not a headline.`)
    +(R?` Run each trade to settlement, the ones it approved averaged <b>${usd(R.approved_mean_usd)}</b> and the ones it skipped <b class="neg">${usd(R.skipped_mean_usd)}</b> (1 BTC each). Whether its picks beat chance is <b>not settled</b>: random picks from the same ${R.trade_placebo.n_opp} did as well ${(R.trade_placebo.share_ge*100).toFixed(0)}% of the time.`:"");
   $("#q-pills").innerHTML=['<span class="pill ok">Frozen before the run · commit 6c6995b</span>','<span class="pill bad">Retrospective, not blind: designed after these weeks were known</span>','<span class="pill bad">Table below: 12 one-week runs, which cut 2 big v3 losses; headline retracted</span>','<span class="pill paper">Fresh data: 3.3 days only</span>','<span class="pill live">Forward test from 16 Dec 12:00 UTC</span>'].join("");
@@ -815,7 +827,7 @@ async function loadAdmissionStudy(){const el=$("#af-panel");if(el.dataset.done)r
     <div class="exbox" style="border-left-color:var(--bad)"><b class="neg">What does not</b><div class="small" style="margin-top:4px">Entry checks alone left the most hours over budget (${V.P3.hours_over_budget.toLocaleString()}): held positions drift after entry.${pv?` The fixes are a stream of small trims (${pv.reduce_only_fixes_applied}, median under 0.01 BTC per leg) costing the trader ${usd(pv.fix_cost_usd)}; ${usd(pv.delta_fees_fix_usd)} of the fourth column's Delta fees come from those closes. It ended ${usd(V.P3.final_equity_usd-pv.final_equity_usd)} below entry-only Sentinel.`:""} All of them lost money in this window; this is about staying within a limit, not about profit.</div></div></div>
     <div class="small dim" style="margin-top:8px">Limits: one 12-week window, one account, two stylised bots; fills at recorded hourly marks with a 1.5% cost, no order-book depth; fixes fill one hour after the check, like a stop. Every one of Sentinel's 38 entry decisions matches the live supervisor's answer on the same book. Script: <code>research/audit2/admission_flow.py</code>.</div>`}
   catch(e){el.dataset.done="";el.innerHTML=h2+`<div class="small muted">${esc(e.message)}</div>`}}
-async function loadFlow(){loadAdmissionStudy();
+async function loadFlow(){loadAdmissionStudy();coInit();
   const el=$("#dc-flow");if(el.dataset.done)return;el.dataset.done=1;
   try{
     const ps=(await J("/api/sup/presets")).presets.filter(p=>!p.error&&p.order);
@@ -826,12 +838,12 @@ async function loadFlow(){loadAdmissionStudy();
       return {p,B,o,hard,after:alt?alt.stress_after:null}}));
     const fmtRow=(rule,btcSent,stress,B,note)=>`<tr><td>${rule}</td><td class="n"><b>${btc(btcSent)}</b></td><td class="n ${stress!=null&&stress>B+1e-6?"neg":""}">${stress==null?"–":susd(stress)}</td><td>${stress==null?'<span class="small muted">no order</span>':stress>B+1e-6?'<span class="small neg">over by '+susd(stress-B)+"</span>":'<span class="small pos">within</span>'}</td><td class="small muted">${note}</td></tr>`;
     el.innerHTML=`<h2>Order flow · the same order under three rules</h2>
-     <div class="small muted" style="margin:4px 0 8px">Computed now by the supervisor on the books in the Portfolio tab. Stress: BTC ±5% with implied vol +10 pts. A per-bot check is what bots do today; a hard account limit is all-or-nothing; Sentinel sends the largest size that fits.</div>`
+     <div class="small muted" style="margin:4px 0 8px">Computed now by the supervisor on the books in the Portfolio tab. Stress: BTC ±5% with implied vol +10 pts. A per-bot check is what bots do today; a hard account limit is all-or-nothing; Sentinel sends the largest size that fits. This table runs the budget rule only, computed at ${new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}; on the Portfolio tab the market-health lock and the AI check can lower it further (for example to BLOCK while the lock is on).</div>`
      +rows.map(({p,B,o,hard,after})=>`<div style="margin-top:8px"><div class="small"><b>${esc(p.id==="live"?"Live Delta quotes now":"Replay hour, "+p.title.split(": ")[0])}</b> · ${esc(o.bot)} asks to sell ${btc(o.requested)} BTC · budget ${susd(B)}</div>
       <table style="margin-top:4px"><thead><tr><th>Rule</th><th class="n">BTC sent to Delta</th><th class="n">Account stress after</th><th></th><th></th></tr></thead><tbody>
       ${fmtRow("Per-bot checks only",o.requested,o.stress_full,B,"each bot fits alone, so the whole order goes through")}
       ${fmtRow("Hard account limit",hard,hard?o.stress_full:null,B,hard?"fits, sent in full":"would breach, so blocked outright")}
-      ${fmtRow("<b>Sentinel</b> (rules)",o.allowed,o.allowed>0?(after!=null?after:o.stress_full):null,B,o.allowed>=o.requested-1e-9?"fits, sent in full":o.allowed>0?`keeps ${(o.allowed/o.requested*100).toFixed(0)}% of the order a hard limit drops`:"no size fits")}
+      ${fmtRow("<b>Sentinel</b> · budget rule only",o.allowed,o.allowed>0?(after!=null?after:o.stress_full):null,B,o.allowed>=o.requested-1e-9?"fits, sent in full":o.allowed>0?`keeps ${(o.allowed/o.requested*100).toFixed(0)}% of the order a hard limit drops`:"no size fits")}
       </tbody></table></div>`).join("")
      +`<div class="small dim" style="margin-top:8px">Rules only: the AI check can still turn an order into BLOCK (Portfolio tab). These are ${rows.length} books, not a rate: the supervisor's volume effect over months is not measured yet; that is what the pilot measures. The 12-week numbers below are for the v2/v3 entry gates, which cut volume by ${DC&&DC.headline?DC.headline.volume_given_up_pct+"%":"most"}.</div>`}
   catch(e){el.dataset.done="";el.innerHTML=`<h2>Order flow · the same order under three rules</h2><div class="small neg">${esc(e.message)}</div>`}}
@@ -871,10 +883,20 @@ async function loadDelta(){
   }
   renderDelta();dchart();beInit();
 }
+let CO=null,COseq=0;
+function coInit(){if(CO)return;CO={};["#co-q","#co-c","#co-h","#co-m"].forEach(k=>{const e=$(k);e.oninput=e.onchange=()=>{clearTimeout(CO.t);CO.t=setTimeout(coCalc,250)}});coCalc()}
+async function coCalc(){const my=++COseq,v=k=>encodeURIComponent($(k).value),qs=`quit_drawdown=${v("#co-q")}&base_churn=${v("#co-c")}&horizon_months=${v("#co-h")}&market=${v("#co-m")}`;
+  const [r,s]=await Promise.all([J("/api/cohort?"+qs).catch(()=>({ok:false,error:"server unreachable"})),J(`/api/cohort/sensitivity?base_churn=${v("#co-c")}&horizon_months=${v("#co-h")}&market=${v("#co-m")}`).catch(()=>({ok:false}))]);
+  if(my!==COseq)return;
+  if(!r.ok){$("#co-out").innerHTML=`<span class="neg">${esc(r.error||"could not compute")}</span>`;$("#co-sens").innerHTML="";return}
+  const pc=x=>`${x>0?"+":x<0?"−":""}${Math.abs(x).toFixed(0)}%`,t=r.rows[0],best=r.rows.slice(1).reduce((a,b)=>b.fees_vs_today_mean>a.fees_vs_today_mean?b:a);
+  $("#co-out").innerHTML=`<table><thead><tr><th>Rule</th><th class="n">Worst drawdown<br><span class="dim">measured</span></th><th class="n">Fees in the 12 weeks<br><span class="dim">measured</span></th><th class="n">Median months trading<br><span class="dim">modelled</span></th><th class="n">Lifetime fees per trader<br><span class="dim">modelled, 5–95% of traders</span></th><th class="n">vs today<br><span class="dim">95% interval</span></th></tr></thead><tbody>${r.rows.map(x=>`<tr${x.key==="P1"?' class="dim"':""}><td>${esc(x.label)}</td><td class="n">−${x.measured.max_drawdown_pct.toFixed(1)}%</td><td class="n">${fmt(x.measured.fees_window_usd)}</td><td class="n">${x.median_months_active.toFixed(1)}</td><td class="n">${fmt(x.lifetime_fees_mean)} <span class="dim">(${fmt(x.lifetime_fees_p5)}–${fmt(x.lifetime_fees_p95)})</span></td><td class="n ${x.key==="P1"?"":x.fees_vs_today_mean<0?"neg":"pos"}">${x.key==="P1"?"–":`${pc(x.fees_vs_today_pct)} <span class="dim">(${fmt(x.fees_vs_today_ci95[0])} to ${fmt(x.fees_vs_today_ci95[1])})</span>`}</td></tr>`).join("")}</tbody></table>
+   <p style="margin:8px 0 0">With these assumptions, a trader under today's per-bot check stops after a median <b>${t.median_months_active.toFixed(1)} months</b> and pays Delta ${fmt(t.lifetime_fees_mean)}; under <b>${esc(best.label)}</b> it is ${best.median_months_active.toFixed(1)} months and ${fmt(best.lifetime_fees_mean)} (<b class="${best.fees_vs_today_mean<0?"neg":"pos"}">${pc(best.fees_vs_today_pct)}</b>). Sentinel charges less per month but keeps the trader longer; the rows say which effect wins here. The intervals cover the simulation only, not the assumptions. ${r.inputs.simulated_traders_per_rule.toLocaleString()} simulated traders per rule, seed ${r.inputs.seed}. P4 was designed after the study's main results were seen.</p>`;
+  if(s&&s.ok)$("#co-sens").innerHTML=`<table><thead><tr><th>Quit at a drawdown of</th><th class="n">Hard account limit</th><th class="n">Sentinel, entry only</th><th class="n">Sentinel + hourly fixes</th><th class="n">Still trading at ${s.horizon_months} months<br><span class="dim">today → Sentinel + fixes</span></th></tr></thead><tbody>${s.rows.map(x=>`<tr><td>${x.quit_drawdown_pct}%</td>${[x.P2_vs_P1_pct,x.P3_vs_P1_pct,x.P4_vs_P1_pct].map(y=>`<td class="n ${y<0?"neg":"pos"}">${pc(y)}</td>`).join("")}<td class="n">${x.P1_still_trading_pct.toFixed(0)}% → ${x.P4_still_trading_pct.toFixed(0)}%</td></tr>`).join("")}</tbody></table><div class="dim" style="margin-top:4px">Change "Market" above to see the case where fewer traders hit the quit line: there Sentinel's lower fee rate costs Delta, and only the version with fixes stays ahead at most quit lines.</div>`}
 let BE=null;
 function beInit(){if(BE||!DC||DC.error)return;BE=1;const m=DC.months||2.76,P=k=>DC.policies.find(r=>r.key===k);
-  const setFs=()=>{const p=P($("#be-pol").value);if(p)$("#be-fs").value=(p.delta_fees_usd/m).toFixed(0)};
-  $("#be-fa").value=(P("A_unmanaged").delta_fees_usd/m).toFixed(0);setFs();
+  const setFs=()=>{const p=P($("#be-pol").value);if(p)$("#be-fs").value=(p.delta_fees_usd/m).toFixed(2)};
+  $("#be-fa").value=(P("A_unmanaged").delta_fees_usd/m).toFixed(2);setFs();
   $("#be-pol").onchange=()=>{setFs();beCalc()};["#be-fa","#be-fs","#be-la","#be-ls","#be-n"].forEach(k=>$(k).oninput=()=>{clearTimeout(BE.t);beCalc()});beCalc()}
 let BEseq=0;async function beCalc(){const my=++BEseq,v=k=>encodeURIComponent($(k).value),base=`fee_without=${v("#be-fa")}&fee_with=${v("#be-fs")}&traders=${v("#be-n")}`;
   const r=await J(`/api/breakeven?${base}&months_without=${v("#be-la")}&months_with=${v("#be-ls")}`);
@@ -991,7 +1013,8 @@ function spXbot(){
   const o=d.order,F=spFinal(o),B=d.budget,fit=v=>v<=B+1e-6,names=[...new Set(d.bots.map(b=>b.bot))];
   const bookK=names.length===1?`${names[0]} · open positions alone`:names.length?`Open book · ${names.length} bots`:"Open book (empty)";
   const box=(k,v,ok,sub)=>`<div class="xbbox${ok?"":" over"}"><div class="k">${esc(k)}</div><div class="v" style="color:${ok?css("--good"):css("--bad")}">${susd(v)}</div><div class="s ${ok?"pos":"neg"}">${ok?"✓ within your "+susd(B):"✗ over by "+susd(v-B)}</div>${sub?`<div class="s muted">${sub}</div>`:""}</div>`;
-  const rulesTxt=F.rules===0?"BLOCK":F.rules<o.requested-1e-9?"REDUCE to "+btc(F.rules)+" BTC":"APPROVE";
+  const noH=F.pending&&!(SP.ml&&SP.ml.h);   // health not loaded yet: never show a size that the lock may veto
+  const rulesTxt=noH?"Checking market health…":F.rules===0?"BLOCK":F.rules<o.requested-1e-9?"REDUCE to "+btc(F.rules)+" BTC":"APPROVE";
   const decWhy=F.decision==="APPROVE"?`fits, with ${susd(B-o.stress_full)} of budget left`
     :F.decision==="REDUCE"?`${btc(F.fin)} of the ${btc(o.requested)} BTC asked: the largest size that keeps the whole account within ${susd(B)}`
     :F.by==="stale"?spStaleWhy(o)
@@ -1010,7 +1033,7 @@ function spOrder(){
   const o=SP.res.order,s=SP.st,el=$("#sp-order");
   if(!s.order){el.innerHTML=`<h2>New order from a bot</h2><div class="small muted">${SP.lastOrder?esc(SP.lastOrder):"No bot is asking to trade in this book. Sentinel is supervising the positions already open."}</div>`;return}
   const L=s.order.legs,F=spFinal(o),pill={APPROVE:"ok",REDUCE:"paper",BLOCK:"bad",HOLD:"bad"}[F.decision];
-  el.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">4 · ${esc(o.bot)} asks to sell</h2>${F.pending?'<span class="pill paper">'+esc(F.rules===0?"BLOCK":F.rules<o.requested-1e-9?"REDUCE to "+btc(F.rules)+" BTC":"APPROVE")+' · provisional, AI check running</span>':`<span class="pill ${pill}">${F.decision}${F.decision==="REDUCE"?" to "+btc(F.fin)+" BTC":""}</span>`}</div>
+  el.innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">4 · ${esc(o.bot)} asks to sell</h2>${F.pending?'<span class="pill paper">'+esc(!(SP.ml&&SP.ml.h)?"Checking market health":F.rules===0?"BLOCK":F.rules<o.requested-1e-9?"REDUCE to "+btc(F.rules)+" BTC":"APPROVE")+' · provisional, AI check running</span>':`<span class="pill ${pill}">${F.decision}${F.decision==="REDUCE"?" to "+btc(F.fin)+" BTC":""}</span>`}</div>
    ${F.stale?`<div class="aichk skip"><span class="pill bad">HOLD</span> <span class="small">${esc(spStaleWhy(o))}. With fresh quotes the rules said ${esc(o.stale_quotes.decision_if_fresh)}${o.stale_quotes.allowed_if_fresh>0&&o.stale_quotes.decision_if_fresh!=="APPROVE"?" to "+btc(o.stale_quotes.allowed_if_fresh)+" BTC":""}.</span><div>${spFreshBtn}</div></div>`:spAIRow(o,F)}
    <div class="row small" style="margin-top:8px"><span>Sell</span><input id="sp-oq" type="number" min="0.001" max="50" step="0.1" value="${s.order.qty}" style="width:80px" class="inp"><span>BTC of ${L.map(l=>esc(l.sym)).join(" + ")} · premium ${susd(o.premium_per_btc)} per BTC · estimated entry cost ${susd(o.entry_cost_per_btc)} per BTC</span></div>
    <div class="two" style="margin-top:8px"><div class="card"><div class="k">This order alone</div><div class="v">${susd(o.stress_alone)}</div><div class="small muted">${o.stress_alone<=SP.res.budget?"fits your budget":"over your budget"}</div></div>
@@ -1259,9 +1282,9 @@ async function conn(){let c;try{c=await J("/api/conn")}catch(e){$("#conn").inner
   const t=c.testnet||{},q=c.quotes||{},ok=t.authenticated===true,bad=t.authenticated===false;
   const dot=`<span class="cd" style="background:var(${ok?"--good":bad?"--bad":"--warn"})"></span>`;
   const head=ok?"Delta testnet connected":bad?"Delta testnet: login failed ("+esc(t.error_kind||"error")+")":c.hosted?"Delta testnet: not connected on this hosted copy":"Delta testnet: no key on this server";
-  const qs=q.age_s==null?"BTC option quotes: unavailable":`BTC option quotes ${ago(q.age_s)} · ${q.source==="direct"?"read live from Delta's public API":q.source==="recorded"?"recorded from Delta every 5 min":"last recording (live read failed)"}`;
+  const qs=q.age_s==null?"BTC option quotes: unavailable":`BTC option quotes ${ago(q.age_s)} · ${q.source==="direct"?"read live from Delta's public API":q.source==="recorded"?"recorded from Delta (the recorder runs every 5 min; the age shown is the real one)":"last recording (live read failed)"}`;
   if(c.hosted&&!ok&&!bad){const live=q.age_s!=null&&q.age_s<1800,gd=`<span class="cd" style="background:var(${live?"--good":"--warn"})"></span>`;
-    $("#conn").innerHTML=`<span>${gd}<b>${q.age_s==null?"Delta quotes unavailable":"Live Delta India BTC option quotes"}</b>${q.age_s==null?"":` · ${ago(q.age_s)} · ${q.source==="direct"?"read from Delta's public API":q.source==="recorded"?"recorded from Delta every 5 min":"last recording"}`}</span><span>Delta testnet: <b>BTCUSD perpetual order 2182418438 placed, resized and cancelled</b> on 17 Dec, 11:37 IST, from the team laptop (option orders are previewed, not sent)</span><span>This public copy runs in <b>paper mode</b>: the API key never leaves the laptop</span>`;
+    $("#conn").innerHTML=`<span>${gd}<b>${q.age_s==null?"Delta quotes unavailable":"Live Delta India BTC option quotes"}</b>${q.age_s==null?"":` · ${ago(q.age_s)} · ${q.source==="direct"?"read from Delta's public API":q.source==="recorded"?"recorded from Delta (the recorder runs every 5 min; the age shown is the real one)":"last recording"}`}</span><span>Delta testnet: <b>BTCUSD perpetual order 2182418438 placed, resized and cancelled</b> on 17 Dec, 11:37 IST, from the team laptop (option orders are previewed, not sent)</span><span>This public copy runs in <b>paper mode</b>: the API key never leaves the laptop</span>`;
     document.body.dataset.conn="paper";return}
   $("#conn").innerHTML=`<span>${dot}<b>${head}</b></span><span>Authentication: <b>${ok?"signed request accepted":bad?"rejected":"not attempted"}</b></span><span>Last successful sync: <b>${t.last_ok?ago(c.now-t.last_ok):"never"}</b></span><span>${qs}</span><span>Environment: <b>${esc(c.environment)}</b></span>`;
   document.body.dataset.conn=ok?"testnet":"paper"}

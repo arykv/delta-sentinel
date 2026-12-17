@@ -1,6 +1,6 @@
 # Pre-trade check API, v1
 
-The one call an algo platform (AlgoHub, the Algo Marketplace) would make before a bot's new order goes to Delta's
+The one call an algo platform (Delta's Algo Marketplace) would make before a bot's new order goes to Delta's
 order API. Code: `precheck.py`, route in `server.py`, tests in `tests/test_precheck.py`.
 
 ## Call

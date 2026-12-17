@@ -6,7 +6,7 @@ Team Claudus (Masters' Union) · Techfest IIT Bombay 2026 × Delta Exchange, Alg
 http://localhost:8800 (paper mode, plus Delta testnet orders with your own key, sent only after a click).
 
 ## The problem
-A trader on AlgoHub often runs several bots. Each one may size itself sensibly, but in the controls we could see, nothing checks the
+A trader on the Algo Marketplace often runs several bots. Each one may size itself sensibly, but in the controls we could see, nothing checks the
 bots against each other. Two option sellers can be exposed to the same BTC move, so together they break a loss limit that neither
 breaks alone. Stops act one position at a time. Margin, portfolio margin included, asks whether there is enough
 collateral for the exchange; Sentinel asks whether the book fits the loss budget the trader chose, and answers with a
@@ -72,12 +72,15 @@ book, quotes over 30 minutes old make the server hold new orders (HOLD) until fr
 | Original bots, no control | **−47.07%** | −62.7% | $702 |
 | Sentinel v2 (rules) | −24.02% | −28.7% | $328 |
 | **Sentinel v3 (rules + model)** | **−4.46%** | −11.2% | $97 |
-| Fixed 0.05 BTC + stops (chosen in hindsight) | −0.78% | −1.6% | $34 |
+| Fixed sizes matched to v3's exposure (0.175–0.225 BTC) | −3.05% to −3.92% | −5.9% to −7.5% | – |
+| Fixed 0.05 BTC + stops (v3's average per *request*, chosen in hindsight) | −0.78% | −1.6% | $34 |
 
 - **v3's −4.46% leans on the health lock:** new risk was locked in 59% of hours, because the replay re-arms the lock only
   at week boundaries. In the v1 study, re-arming after 24 healthy hours cut the gain over stops from +1.9 to +1.0 pp a
   week (`RESULTS.md`); v3 has not been re-run that way.
-- **v3 protected the account by trading less, not by picking trades:** exposure-matched fixed sizes did as well.
+- **v3 protected the account by trading less, not by picking trades:** exposure-matched fixed sizes did about as
+  well. The 9 entries it approved averaged −$11 a trade at settlement and the 42 it skipped −$577, but random picks of
+  9 did as well 13% of the time (`STUDY_V3.md`).
 - **Our earlier +9.1% is retracted:** it summed 12 one-week runs, which cut off two losing trades.
 - **v3 checked risk only at entry** and then spent 119 hours over its budget; the supervisor closes that gap.
 - **Forecast:** QLIKE 0.396 vs EWMA 0.682 on a validation slice that was also used to choose the model, with
@@ -98,6 +101,15 @@ In one replayed account (2.76 months of rebuilt Delta history, not a live result
 unmanaged bots and no margin call, but sent 85% less option volume and $605 less in fees. The calculator shows protected traders must stay active about 7.2× as long (v3) to pay that back. We have not
 measured retention, so we propose a 90-day opt-in pilot: shadow mode first, then recommendations to a random half,
 measuring retention, margin calls and net fees per trader against the control group.
+
+**Lifetime fees (cohort model, Case for Delta tab, `cohort.py`).** It takes each rule's measured 12-week account path
+and fees, and replays them for 4,000 simulated traders (whole weeks resampled, every rule sees the same weeks). It
+assumes a trader quits at a 50% drawdown from peak and also leaves 3% a month for other reasons; both are inputs.
+Today's per-bot check: a median 3.1 months of trading and $671 of fees per trader. Sentinel at entry: 6.9 months and
+$1,617 (+141%). Sentinel with hourly fixes (post hoc): +123%. It stays ahead for every quit line from 20% to 70%. A
+hard account limit: −2%. The catch: these 12 weeks lost money under every rule. In a flat market (same swings, no
+trend), entry-only Sentinel is about break-even with today (−13% to +29%, depending on the quit line), and only the
+version with fixes stays ahead (+1% to +128%). Retention itself is not measured; the pilot measures it.
 
 ## How Delta would call it: `POST /api/v1/precheck`
 One call per new bot order, before it reaches Delta's order API. In: the account's positions, the new order, the
