@@ -9,9 +9,9 @@ Every number here was recomputed from repository data on 17 Dec.
 |---|---|---|
 | Web app a judge can open | **Yes: local and hosted.** | https://sentinel-flax-psi.vercel.app was redeployed 17 Dec with the Portfolio tab (`/api/sup/presets` returns 200). The hosted copy is paper only: it uses the bundled quote recording while that is under 15 minutes old, then reads Delta's public tickers directly, and shows the quotes' age. |
 | Real Delta APIs | **Public data: yes.** | Candles, tickers and the option chain come from `api.india.delta.exchange`. Option quotes have been recorded every 5 minutes since 16 Dec (`record_quotes.py`, still running). |
-| "With your own API key" | **Login verified 17 Dec (testnet).** | Aryan created a Delta India Demo-account key. Signed read-only requests (position, open orders, demo wallet: $100) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop, with no IP-whitelist error. Sentinel then approved a 5-contract buy and built the exact order payload, and blocked a 30-contract buy over budget; nothing was sent. **Then, at 11:37 IST from the venue (Aryan approved):** a 2-contract limit buy at 1% below mark was placed (order 2182418438, state open), resized to 1 and cancelled on Delta's testnet; position and wallet were unchanged afterwards (`research/testnet/venue_order_test_17dec.md`). Aryan confirmed at the venue (17 Dec, ~11:45 IST) that the Demo-account key meets the requirement. |
-| Shows place / resize / hedge / block | **Place, resize, cancel: yes on Delta testnet. Block: yes. Hedge: mock only.** | 17 Dec 11:37 IST, with Aryan's approval: order 2182418438 (2-contract limit buy) placed, resized to 1, cancelled; position and wallet unchanged (`research/testnet/venue_order_test_17dec.md`). Over-budget orders were blocked with nothing sent. The perpetual hedge is tested only against the signature-checking mock. |
-| One complete journey | **Yes, on paper (local and hosted).** | Portfolio tab, with a guided rail: order → cross-bot check → REDUCE → alternatives → apply → market shock → reduce-only proposal → apply → receipt with five labelled fields. The Delta orders for each step are shown as previews; place, resize and cancel were verified separately on testnet (order 2182418438). Browser-tested at 1440×900, 1280×720 and 768 px. |
+| "With your own API key" | **Login verified 17 Dec (testnet).** | Aryan created a Delta India Demo-account key. Signed read-only requests (position, open orders, demo wallet: $100) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop, with no IP-whitelist error. Sentinel then approved a 5-contract buy and built the exact order payload, and blocked a 30-contract buy over budget; nothing was sent. **Then, at 11:37 IST from the venue (Aryan approved):** a 2-contract BTCUSD perpetual limit buy at 1% below mark was placed (order 2182418438, state open), resized to 1 and cancelled on Delta's testnet; position and wallet were unchanged afterwards (`research/testnet/venue_order_test_17dec.md`). Aryan confirmed at the venue (17 Dec, ~11:45 IST) that the Demo-account key meets the requirement. |
+| Shows place / resize / hedge / block | **Place, resize, cancel: yes on Delta testnet. Block: yes. Hedge: mock only.** | 17 Dec 11:37 IST, with Aryan's approval: order 2182418438 (2-contract BTCUSD perpetual limit buy) placed, resized to 1, cancelled; position and wallet unchanged (`research/testnet/venue_order_test_17dec.md`). No option order has been sent to testnet; option order bodies are preview only. Over-budget orders were blocked with nothing sent. The perpetual hedge is tested only against the signature-checking mock. |
+| One complete journey | **Yes, on paper (local and hosted).** | Portfolio tab, with a guided rail: order → cross-bot check → REDUCE → alternatives → apply → market shock → reduce-only proposal → apply → receipt with five labelled fields. The Delta orders for each step are shown as previews; place, resize and cancel were verified separately on testnet with a BTCUSD perpetual order (2182418438); no option order has been sent. Browser-tested at 1440×900, 1280×720 and 768 px. |
 | AI really works, nothing scripted | **Yes for the live path; with limits.** | Every number on the live path comes from a server call (`/api/sup/eval`, `/api/sup/model`, `/api/paper_order`, `/api/breakeven`). The supervisor itself is deterministic (repricing + LP); the frozen ridge model's verdict is computed per request and can change the main decision. Historical model verdicts in the replays are logged results, not recomputed. |
 | Interactive inputs change the result | **Yes.** | Book, budget, BTC move, IV change, hours passed, stress set, quantities, reducible flags, hedge button, break-even inputs. |
 | Clear case for Delta from our own numbers | **Yes, with the trade-off shown.** | "Case for Delta" tab: same-end-time policy table, break-even calculator, pilot design, comparison with existing controls. |
@@ -30,8 +30,8 @@ Every number here was recomputed from repository data on 17 Dec.
 | Rules-only vs rules+model view | Implemented, browser-checked |
 | Break-even calculator for Delta | Implemented and tested · the retention inputs are **hypothetical** |
 | 90-day pilot design | **Hypothetical** (a proposal) |
-| Pre-order gate: duplicate, tampered, stale, reversing alerts; reduce-only split | Implemented and tested (91 earlier tests) |
-| Testnet place / resize / cancel | **Verified on Delta testnet** (order 2182418438, 17 Dec) |
+| Pre-order gate: duplicate, tampered, stale, reversing alerts; reduce-only split | Implemented and tested (`tests/test_gate_strategy.py`, plus the gate's order plans in `tests/test_delta_testnet.py`) |
+| Testnet place / resize / cancel | **Verified on Delta testnet** (BTCUSD perpetual order 2182418438, 17 Dec); option orders are preview only, none sent |
 | Testnet hedge (BTCUSD perpetual) | Implemented; tested only against a signature-checking mock |
 | Pre-trade check API, `POST /api/v1/precheck` (fail closed; budget rule only) | Implemented and tested (5 tests). Load test on the team laptop, one process: p50 13.1 ms, p95 18.7 ms, about 80 checks/s (`research/audit2/out/precheck_load.json`) |
 | Live book re-checked every 60 s on screen (trader edits kept) | Implemented, browser-checked |
@@ -45,7 +45,9 @@ Every number here was recomputed from repository data on 17 Dec.
 ## 3. Account results, same end time for every policy
 The test: one continuous $40,000 account, two option bots (a 3-day straddle and a 7-day strangle, $20k each), from
 17 Sep to **10 Dec 2026 00:00 UTC**. Fills come one hour after the signal, with 1.5% cost per fill. Delta fees use
-Delta's published option fee fields.
+Delta's published option fee fields: taker 0.01% of notional, capped at 3.5% of premium, as Delta India's product API
+returned on 15 Dec (`data/fee_source.json`). Its fee page lists 0.03% before discount; at that rate the fees would be
+higher (not computed here).
 
 | Policy | End equity | Return | Max DD | Trades | Delta fees | Option notional |
 |---|---|---|---|---|---|---|
@@ -57,13 +59,17 @@ Delta's published option fee fields.
 | F · vol targeting | $37,535.97 | −6.16% | −19.54% | 34 | $580.67 | $5.82M |
 | H · fixed 0.05 BTC | $39,686.80 | −0.78% | −1.63% | 34 | $34.09 | $0.34M |
 
+- **v3's −4.46% leans on the health lock:** new risk was locked in 59% of hours (`research/audit/out/modes_E_v3_tqe.json`),
+  because the replay re-arms the lock only at week boundaries (`research/audit/engine.py`). In the v1 study, re-arming
+  after 24 healthy hours cut the gain over stops from +1.9 to +1.0 pp a week (`RESULTS.md`); v3 has not been re-run
+  that way.
 - **The audit's correction:** A previously ran 36 hours longer than the others and showed −42.3%. At the common end it
   is −47.07%, and it still holds one straddle there.
 - **v3 compared with A:** v3 ends **$17,042.78** ahead and pays **$604.78** less in fees to Delta (−86%). Its option
   notional is 85% lower.
 - **The earlier +9.06% / +9.1% headline is retracted.** It was the sum of 12 separate one-week runs, and a week's
-  open trades were marked at the week's end and dropped. Two later v3 losses fell outside. On the dashboard and in
-  every doc it is now labelled as retracted.
+  open trades were marked at the week's end and dropped. Two later v3 losses fell outside. On the dashboard, and at
+  each place it appears in the public docs (`README.md`, `RESULTS.md`, `STUDY_V3.md`), it is now marked as retracted.
 
 ## 4. Is v3 better than just trading small? No evidence that it is.
 Earlier docs called H (0.05 BTC) "v3's exposure", which was wrong. 0.05 BTC is v3's average size per entry *request*
@@ -79,6 +85,19 @@ stress and 4.38 times its notional. Fixed sizes matched to v3 on one measure eac
 None of these differences is statistically significant. Random skipping at v3's rate matched or beat v3 in 17% of 200
 trials, and in 33% when the skips were matched within each volatility regime. Random picks from the same 51
 opportunities did as well 13% of the time. **v3's protection came from trading less, not from picking trades.**
+
+The placebo figures differ because the tests differ:
+
+| Test | Sample | End | Trials | Matched or beat v3 | Source |
+|---|---|---|---|---|---|
+| v2 skipping at random at v3's rate, one continuous account | v3's 49 model checks | 10 Dec 00:00 UTC (84 days) | 200 | 17% | `research/audit/out/abstention.json` (P1) |
+| Same, a skip rate per bot | same | same | 200 | 13.5% | same (P2) |
+| Same, skips matched within each volatility (RV7) tercile | same | same | 200 | 32.5% (33% above) | same (P3) |
+| 9 random picks from v3's 51 opportunities, each trade run to settlement or stop | 51 decisions | each trade's settlement | 20,000 draws | 12.9% | `data/study_v3_report.json`, `report_v3.py` |
+| v2 skipping at random at v3's rate (79.6%), weekly method | 12 one-week runs | each week's end (open trades cut) | 300 | 5 of 300 (1.7%) | `data/study_v3_controls.json` |
+
+The Trade quality tab shows the last two (13% and 5 of 300); the weekly one inherits the week-end cut. The 200-trial
+figures are not on the dashboard.
 
 ## 5. The forecast (the "AI" in v3)
 | Test | Ridge forecast | Benchmark | Reduction | 95% CI of the loss difference |
@@ -104,7 +123,8 @@ opportunities did as well 13% of the time. **v3's protection came from trading l
 - **Earlier windows (U1 and U2) cannot be used as clean tests.** U1 would use parameters fitted on later data. U2
   contains the model's whole training span. A point-in-time refit is written up as a proposal only and has not been
   run.
-- **The only blind test is the pre-registered forward test** (frozen at commit 6c6995b, 16–31 Dec). It has no
+- **The only blind test is the pre-registered forward test** (frozen at commit 6c6995b, a team-repository commit; the
+  SHA-256 of the frozen files is in `FORWARD_PREREG.md`; 16–31 Dec). It has no
   decisions yet.
 
 ## 7. Why the portfolio supervisor exists
@@ -114,7 +134,8 @@ hours**, with a peak of **$5,664 (189%)** on 30 Oct 10:00 UTC. (Source: `researc
 - **Stress:** $5,663.65 (the audit logged $5,663.6).
 - **Data flag:** one put's mark (1,813.94) sits below its intrinsic value (1,845.73), so its implied vol cannot be
   solved. v3 silently priced that leg at 30% vol. The supervisor flags it as "degraded input".
-- **Fix at a $3,000 budget:** close 0.688 BTC of the straddle for about $24, which brings stress to $2,993. The
+- **Fix at a $3,000 budget:** close 0.688 BTC, all of it the straddle's put except one 0.001 BTC contract of the
+  strangle's put, for about $24, which brings stress to $2,993. The
   strangle alone cannot fix it, and the proportional cut needs twice as many contracts.
 
 The supervisor is new, paper-only and has **no historical performance validation**. It shows what a
@@ -122,7 +143,7 @@ continuous check would have flagged and proposed. It does not show that the acco
 
 ## 7a. Known defects in frozen v3 (kept unchanged on purpose)
 The frozen v3 and its forward test must not change, so these defects stay. Each is listed with its evidence in
-`SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md` §4.4.
+`SENTINEL_INDEPENDENT_AUDIT_HANDOVER.md` §4.4 (team-internal, not in the public repo); the code is `tqe.py`.
 - **T1:** the model is trained on one BTC price series and scored on another.
 - **T2:** its stop rule differs from the study's.
 - **T3:** it is always assessed at a size of 1 BTC.

@@ -1,5 +1,11 @@
 # Forward paper test of Sentinel v3: pre-registration (committed 16 Dec 2026, before the first decision)
 
+> **Added 17 Dec, not part of the pre-registration.** Commit `6c6995b` is in the team's private repository; the public
+> repository is a snapshot. SHA-256 at publication, 17 Dec (unchanged since `6c6995b`), so anyone can check the
+> frozen files with `shasum -a 256 tqe.py data/tqe_model.json`:
+> - `tqe.py`: `345dd7ee25430d257b3a7719d9c157fd1637076acf26a34f5810431f23e11055`
+> - `data/tqe_model.json`: `4250c4ae5c54af1ad958b303a523cc115f65720e352bb72de8d7bb002d309364`
+
 - **Policy:** Sentinel v3 exactly as frozen at commit `6c6995b` (Trade Quality Engine, `tqe.py`, with the v2 gate:
   fair budget sharing, position-scaled stops, health locks). No parameter may change during the window.
 - **Shadow:** Sentinel v2 (same gate, no Trade Quality Engine) runs on the same quotes as the comparison.

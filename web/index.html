@@ -126,7 +126,7 @@ a{color:var(--stone);text-underline-offset:2px}
       <label><span>3 · Market now: BTC <b id="sv-mv">0%</b></span><input type="range" id="sp-mv" min="-20" max="20" step="0.5" value="0"></label>
       <label><span>Implied vol change <b id="sv-iv">+0 pts</b></span><input type="range" id="sp-iv" min="-20" max="40" step="1" value="0"></label>
       <label><span>Hours passed <b id="sv-h">0 h</b></span><input type="range" id="sp-h" min="0" max="72" step="1" value="0"></label>
-      <label><span>Stress test</span><select id="sp-set"><option value="admission">v3 admission: BTC ±5%, IV +10 pts</option><option value="custom">Custom shock</option><option value="grid">Wider grid: worst of 45</option></select></label>
+      <label><span>Stress test</span><select id="sp-set"><option value="admission">Loss test: BTC up or down 5%, volatility +10 pts</option><option value="custom">Custom shock</option><option value="grid">Wider test: worst of 45 moves</option></select></label>
       <label id="sp-custom" class="hide"><span>Shock: BTC ±<b id="sv-ds">5%</b>, IV <b id="sv-dv">+10 pts</b></span><span class="row" style="flex-wrap:nowrap"><input type="range" id="sp-ds" min="1" max="20" value="5"><input type="range" id="sp-dv" min="-10" max="40" value="10"></span></label>
     </div>
     <div class="small dim" id="sp-src" style="margin-top:6px"></div><div class="small dim" id="sp-auto"></div>
@@ -485,9 +485,9 @@ async function loadEvidence(){loadHealthStudy();
   EV=await J("/api/study");if(EV.error){$("#e-lede").textContent="Study not generated yet.";return}
   const A=EV.aggregate,c=A.C_sentinel,m=A.B_matched_size,n=EV.n_windows;
   $("#e-head").textContent=`${n} consecutive weeks, every one reported (17 Sep – 10 Dec 2026)`;
-  $("#e-lede").innerHTML=`Against stops alone, Sentinel was better in <b>${c.vs_B_wins}</b> and worse in <b>${c.vs_B_losses}</b> of ${n} weeks: average <b class="${c.vs_B_mean>=0?"pos":"neg"}">${pp(c.vs_B_mean)}</b> per week. Worst week: Sentinel ${pct(c.worst_window)}, stops ${pct(A.B_stops.worst_window)}, no controls ${pct(A.A_unmanaged.worst_window)}.`
+  $("#e-lede").innerHTML=`<span class="small muted">One-week runs that close at each week's end (cutting open trades); the continuous-account result is on Trade quality.</span><br>Against stops alone, Sentinel was better in <b>${c.vs_B_wins}</b> and worse in <b>${c.vs_B_losses}</b> of ${n} weeks: average <b class="${c.vs_B_mean>=0?"pos":"neg"}">${pp(c.vs_B_mean)}</b> per week. Worst week: Sentinel ${pct(c.worst_window)}, stops ${pct(A.B_stops.worst_window)}, no controls ${pct(A.A_unmanaged.worst_window)}.`
     +(m?` Against stops trading at the same average size (${m.size.toFixed(2)} BTC): <b class="${m.C_minus_matched_mean>=0?"pos":"neg"}">${pp(m.C_minus_matched_mean)}</b> per week, better in ${m.C_better}, worse in ${m.C_worse}.`:"");
-  $("#e-sub").textContent="The weekly replays test the v2 entry gate (budget check plus health lock, 0.1 BTC steps), frozen before the run; thresholds were not tuned on these weeks, and only the 28 Nov – 9 Dec crash had been looked at beforehand. The current trade check is v3 (Trade quality tab). The portfolio supervisor (new on 17 Dec) is tested by the health-lock study below and the order-flow study on the Case for Delta tab.";
+  $("#e-sub").textContent="The weekly replays test the v2 entry gate (budget check plus health lock, 0.1 BTC steps), frozen before this run. These are not blind tests: v1 and v2 were developed on these same weeks (STUDY_V3.md), so read every number here as exploratory. The current trade check is v3 (Trade quality tab). The portfolio supervisor (new on 17 Dec) is tested by the health-lock study below and the order-flow study on the Case for Delta tab.";
   echart();
   const order=["A_unmanaged","B_stops","B_matched_size","C_sentinel","C_gate_only","C_health_only","H_vol_ratio","H_shock","H_changepoint","T_vol_level","T_drawdown"];
   const label={A_unmanaged:"A · no controls",B_stops:"B · per-bot stops",B_matched_size:"B at Sentinel's average size",C_sentinel:"C · stops + full Sentinel",C_gate_only:"Sentinel: stress gate only",C_health_only:"Sentinel: health only",H_vol_ratio:"health: vol-ratio detector only",H_shock:"health: shock detector only",H_changepoint:"health: change-point only",T_vol_level:"simple rule: realised-vol threshold",T_drawdown:"simple rule: 5% account drawdown"};
@@ -734,7 +734,7 @@ function venueBtns(){$("#tn-paper").classList.toggle("pri",VENUE==="paper");$("#
 async function tnStatus(){
   TN=await J("/api/testnet");venueBtns();
   if(!TN.configured){$("#tn-status").innerHTML='<span class="pill paper">no testnet key on this server</span>';$("#tn-test").disabled=true;
-    $("#tn-acct").innerHTML="To send real orders, create an API key on Delta India's Demo account and start the server with DELTA_TESTNET_API_KEY and DELTA_TESTNET_API_SECRET set. Until then, decisions are paper only.";$("#tn-orders").innerHTML="";return}
+    $("#tn-acct").innerHTML="To send testnet orders, create an API key on Delta India's Demo account and start the server with DELTA_TESTNET_API_KEY and DELTA_TESTNET_API_SECRET set. Until then, decisions are paper only.";$("#tn-orders").innerHTML="";return}
   $("#tn-test").disabled=false;
   if(TN.writes_off)$("#tn-acct").dataset.note="Writes are off on this hosted copy until its owner sets a passcode.";
   $("#tn-status").innerHTML=`<span class="pill ${TN.error?"bad":"ok"}">${TN.error?"testnet error":"Delta testnet: connected"}</span> <span class="small muted">key …${esc(TN.key_tail)} · ${esc(TN.base_url)}</span>`;
@@ -895,7 +895,7 @@ function renderDelta(){
   const c=(k,v,s)=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="small muted">${s}</div></div>`;
   $("#dc-cards").innerHTML=c("Trader's money kept",fmt((b.final_equity-a.final_equity)*n),`${esc(b.label)} vs ${esc(a.label)}`)
     +c("Delta fees, difference",fmt((b.delta_fees_usd-a.delta_fees_usd)*n),`${fmt(a.delta_fees_usd*n)} → ${fmt(b.delta_fees_usd*n)}`)
-    +c("Margin calls",`${a.margin_calls*n} → ${b.margin_calls*n}`,`worst drawdown ${a.max_drawdown_pct.toFixed(1)}% → ${b.max_drawdown_pct.toFixed(1)}%`);
+    +c("Margin calls (modelled)",`${a.margin_calls*n} → ${b.margin_calls*n}`,`worst drawdown ${a.max_drawdown_pct.toFixed(1)}% → ${b.max_drawdown_pct.toFixed(1)}%`);
   $("#dc-note").textContent=n>1?`Scaled linearly to ${n.toLocaleString()} accounts like this one (an illustration: real accounts differ).`:"One account. Change the count to scale linearly (an illustration, not a forecast).";
 }
 function dchart(){
@@ -961,7 +961,7 @@ function spRender(){
   const ageS=Date.now()/1000-s.t0,age=p.id==="live"?` · quotes ${Math.round(ageS/60)} min old`+(ageS>1800?' <span class="pill paper">stale: older than 30 min</span>':""):"";
   $("#sp-src").innerHTML=`Snapshot ${utc(s.t0)} · BTC ${susd(s.S0)}${age} · source: ${esc(p.source||"")}${SP.liveErr?` · <span class="neg">${esc(SP.liveErr)}</span>`:""} · computed in ${d.compute_ms} ms`;
   const u=Math.min(1.5,d.stress/d.budget),col=over?css("--bad"):u>.8?css("--warn"):css("--good");
-  $("#sp-verdict").innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">What Sentinel sees now</h2>${over?'<span class="pill bad">Over budget</span>':'<span class="pill ok">Within budget</span>'}</div>
+  $("#sp-verdict").innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">${SP.st.order?"Your book now, before the new order":"Your book now"}</h2>${over?'<span class="pill bad">Book over budget</span>':'<span class="pill ok">Book within budget</span>'}</div>
    <div class="row" style="align-items:flex-end;margin-top:6px"><span class="big" style="color:${col}">${susd(d.stress)}</span><span class="muted">estimated stress loss · ${esc(d.stress_set)}</span></div>
    <div class="meter" style="margin-top:8px;position:relative"><div style="width:${Math.min(100,u/1.5*100)}%;background:${col}"></div><span style="position:absolute;left:${100/1.5}%;top:-3px;bottom:-3px;width:2px;background:var(--ink)"></span></div>
    <div class="small muted" style="margin-top:3px">bar: stress as a share of budget; the white tick is 100% of your ${susd(d.budget)}</div>
@@ -995,8 +995,8 @@ function spXbot(){
   const decWhy=F.decision==="APPROVE"?`fits, with ${susd(B-o.stress_full)} of budget left`
     :F.decision==="REDUCE"?`${btc(F.fin)} of the ${btc(o.requested)} BTC asked: the largest size that keeps the whole account within ${susd(B)}`
     :F.by==="stale"?spStaleWhy(o)
-    :F.by==="model"?"AI check: the premium does not pay for the volatility the frozen model forecasts"
-    :F.by==="health"?"market-health lock: no new entries until the market settles":"no size of this order fits the budget";
+    :F.by==="model"?"AI check: "+(SP.ml&&SP.ml.tq?aiVerdictLine(SP.ml.tq).toLowerCase().replace(/\.$/,""):"the frozen model does not approve")
+    :F.by==="health"?spLockWhy(o):"no size of this order fits the budget";
   const pill={APPROVE:"ok",REDUCE:"paper",BLOCK:"bad",HOLD:"bad"}[F.decision],sum=o.stress_before+o.stress_alone,off=sum-o.stress_full;
   const head=fit(o.stress_before)&&fit(o.stress_alone)&&!fit(o.stress_full)?`Each bot passes its own check. Together they break your ${susd(B)} limit.`
     :!fit(o.stress_full)?`Together they break your ${susd(B)} limit.`:`Together they stay within your ${susd(B)} limit.`;
@@ -1128,6 +1128,9 @@ function spFinal(o){
   const m=SP.ml||{},stale=o.decision==="HOLD",lock=!!(m.h&&m.h.locked),rules=lock||stale?0:o.allowed,use=SP.useModel!==false&&!!m.tq,
     ml=m.tq&&m.tq.decision==="SKIP"?0:rules,fin=use?ml:rules;
   return {rules,ml,fin,use,lock,stale,pending:!stale&&SP.useModel!==false&&!!m.loading,by:stale?"stale":use&&ml<rules?"model":lock?"health":"rules",decision:stale?"HOLD":fin===0?"BLOCK":fin<o.requested-1e-9?"REDUCE":"APPROVE"}}
+const HDRV={changepoint:"a sudden change in how BTC trades",vol_ratio:"volatility far from its normal level",shock:"an unusually large price move"};
+function spLockWhy(o){const h=(SP.ml&&SP.ml.h)||{},a=o.allowed,alone=a===0?"BLOCK":a<o.requested-1e-9?`REDUCE to ${btc(a)} BTC`:"APPROVE";
+  return `market-health lock: health ${h.health!=null?(+h.health).toFixed(0):"–"}/100 (locks below 40)${h.driver&&HDRV[h.driver]?`, mostly ${HDRV[h.driver]}`:""}. No new entries until the trader re-arms; exits stay allowed. The budget rule alone would say ${alone}.`}
 function spStaleWhy(o){const q=o.stale_quotes;return `quotes are ${Math.round(q.age_s/60)} min old (limit ${Math.round(q.max_age_s/60)} min): no new risk on stale prices; reduce-only exits stay allowed`}
 const spFreshBtn='<button class="act pri" data-fresh style="padding:3px 9px;font-size:12px;margin-top:6px">Load fresh quotes</button>';
 async function spFresh(pre){try{const d=pre||await J("/api/sup/presets");const ps=d.presets.filter(p=>!p.error);if(ps.length){SP.presets=ps;SP.liveErr=(d.presets.find(p=>p.error)||{}).error}}catch(e){}
@@ -1151,13 +1154,16 @@ async function spAuto(){
   spEval();spAutoNote(`Auto re-check every ${SP_AUTO_S} s · ${at}: no newer quotes yet (Delta quotes are recorded every 5 min); rules check re-run.`)}
 setInterval(spAuto,SP_AUTO_S*1000);
 document.addEventListener("click",e=>{if(e.target.closest("[data-fresh]"))spFresh()});
+function aiVerdictLine(t){const below=t.implied_vol<t.forecast_vol;
+  if(t.decision==="SKIP")return t.reason&&/unreliable/.test(t.reason)?"No verdict on unreliable data, so it does not approve.":below?"The premium does not pay for the volatility the model forecasts.":"Implied vol is above the forecast, but the simulated paths, after the bot's stop and costs, still lose on average.";
+  return below?"Implied vol is below the forecast, but the simulated paths, after the bot's stop and costs, still make money on average.":"The premium pays for the volatility the model forecasts."}
 function spAIRow(o,F){
   const m=SP.ml||{},D=MLD(o),iv=+SP.st.iv;
   if(m.loading)return `<div class="aichk"><span class="pill paper">AI check</span> <span class="small">Running the frozen v3 model and 10,000 simulated paths${iv?` with implied vol ${iv>0?"+":""}${iv} pts`:""}…</span></div>`;
   if(m.err)return `<div class="aichk"><span class="pill paper">AI check unavailable</span> <span class="small">${esc(m.err)}. The rules-only decision stands; nothing is substituted.</span></div>`;
   if(!m.tq)return "";
   const t=m.tq,skip=t.decision==="SKIP";
-  return `<div class="aichk ${skip&&F.use?"skip":""}"><div class="row" style="justify-content:space-between"><span><span class="pill ${skip?"bad":"ok"}">AI check: ${skip?"SKIP":"APPROVE"}</span> <b>${skip?"The premium does not pay for the volatility the model forecasts.":"The premium pays for the volatility the model forecasts."}</b></span>
+  return `<div class="aichk ${skip&&F.use?"skip":""}"><div class="row" style="justify-content:space-between"><span><span class="pill ${skip?"bad":"ok"}">AI check: ${skip?"SKIP":"APPROVE"}</span> <b>${aiVerdictLine(t)}</b></span>
     <label class="small"><input type="checkbox" id="sp-usem" ${SP.useModel!==false?"checked":""}> use the AI check</label></div>
     <div class="small" style="margin-top:4px">Implied vol ${(t.implied_vol*100).toFixed(1)}% vs the model's forecast ${(t.forecast_vol*100).toFixed(1)}% over ${t.horizon} h · expected P&amp;L after costs ${susd(t.expected_pnl)} per BTC · loss probability ${(t.p_loss*100).toFixed(0)}%${m.h&&m.h.locked?" · market health locked":""}${m.hist?" · logged at that hour":""}</div>
     <div class="small muted" style="margin-top:2px">Rules alone: <b>${D(F.rules)}</b> · rules + AI: <b>${D(F.ml)}</b>${F.use?"":" · AI check off: the rules decide"}${m.hist?"":" · The model reads Delta's BTC price history and these option prices; try a lower implied vol."}</div>
@@ -1176,7 +1182,7 @@ function spML(){
    <span class="muted">Gap (IV − forecast)</span><b>${((tq.implied_vol-tq.forecast_vol)*100).toFixed(1)} pts</b><span class="muted">Expected P&amp;L after costs, 1 BTC, 10,000 paths</span><b class="${tq.expected_pnl<0?"neg":"pos"}">${susd(tq.expected_pnl)}</b>
    <span class="muted">Loss probability</span><b>${(tq.p_loss*100).toFixed(0)}%</b><span class="muted">Average of the worst 5% of paths (1 BTC, held to expiry or the stop)</span><b class="neg">${susd(tq.es5)}</b><span class="muted">Chance the bot's stop is hit</span><b>${(tq.stop_prob*100).toFixed(0)}%</b>
    <span class="muted">Market health</span><b>${h?h.health+"/100"+(h.locked?" · locked":""):"–"}</b></div>
-   <div class="small" style="margin-top:8px">${tq.decision==="SKIP"?`The model says the premium does not pay for the volatility it forecasts, so it blocks an order the rules would allow.`:`The model approves (expected P&amp;L above zero), so the size is set by your budget, as with rules only.`} The worst-5% figure is a different measure from the budget: it follows 1 BTC to expiry along simulated paths, while your budget is enforced on the instant stress test (BTC ±5% with IV +10 pts) that sets Sentinel's size. Model estimates, not guarantees. The forecast beat a simple EWMA forecast on a validation slice that was also used to choose it (the 95% interval includes zero), but it has <b>not</b> been shown to pick profitable trades.${m.iv?` With the implied-vol slider moved, each option is repriced at its own implied vol ${m.iv>0?"+":""}${m.iv} pts before the model runs; the model and its history are unchanged.`:""}</div>
+   <div class="small" style="margin-top:8px">${tq.decision==="SKIP"?`${aiVerdictLine(tq)} So it blocks an order the rules would allow.`:`The model approves (average simulated P&amp;L after costs above zero), so the size is set by your budget, as with rules only.`} The worst-5% figure is a different measure from the budget: it follows 1 BTC to expiry along simulated paths, while your budget is enforced on the instant stress test (BTC ±5% with IV +10 pts) that sets Sentinel's size. Model estimates, not guarantees. The forecast beat a simple EWMA forecast on a validation slice that was also used to choose it (the 95% interval includes zero), but it has <b>not</b> been shown to pick profitable trades.${m.iv?` With the implied-vol slider moved, each option is repriced at its own implied vol ${m.iv>0?"+":""}${m.iv} pts before the model runs; the model and its history are unchanged.`:""}</div>
    <div class="small dim" style="margin-top:4px">Source: ${esc(m.src||"")}.</div>`}
 // "Explain in plain words": sends only the numbers already on screen; the server words them (Gemini) or uses a fixed template
 const r0=x=>Math.round(+x),r1=x=>Math.round(+x*10)/10,r2=x=>Math.round(+x*100)/100;
@@ -1255,7 +1261,7 @@ async function conn(){let c;try{c=await J("/api/conn")}catch(e){$("#conn").inner
   const head=ok?"Delta testnet connected":bad?"Delta testnet: login failed ("+esc(t.error_kind||"error")+")":c.hosted?"Delta testnet: not connected on this hosted copy":"Delta testnet: no key on this server";
   const qs=q.age_s==null?"BTC option quotes: unavailable":`BTC option quotes ${ago(q.age_s)} · ${q.source==="direct"?"read live from Delta's public API":q.source==="recorded"?"recorded from Delta every 5 min":"last recording (live read failed)"}`;
   if(c.hosted&&!ok&&!bad){const live=q.age_s!=null&&q.age_s<1800,gd=`<span class="cd" style="background:var(${live?"--good":"--warn"})"></span>`;
-    $("#conn").innerHTML=`<span>${gd}<b>${q.age_s==null?"Delta quotes unavailable":"Live Delta India BTC option quotes"}</b>${q.age_s==null?"":` · ${ago(q.age_s)} · ${q.source==="direct"?"read from Delta's public API":q.source==="recorded"?"recorded from Delta every 5 min":"last recording"}`}</span><span>Delta testnet: <b>order 2182418438 placed, resized and cancelled</b> on 17 Dec, 11:37 IST, from the team laptop</span><span>This public copy runs in <b>paper mode</b>: the API key never leaves the laptop</span>`;
+    $("#conn").innerHTML=`<span>${gd}<b>${q.age_s==null?"Delta quotes unavailable":"Live Delta India BTC option quotes"}</b>${q.age_s==null?"":` · ${ago(q.age_s)} · ${q.source==="direct"?"read from Delta's public API":q.source==="recorded"?"recorded from Delta every 5 min":"last recording"}`}</span><span>Delta testnet: <b>BTCUSD perpetual order 2182418438 placed, resized and cancelled</b> on 17 Dec, 11:37 IST, from the team laptop (option orders are previewed, not sent)</span><span>This public copy runs in <b>paper mode</b>: the API key never leaves the laptop</span>`;
     document.body.dataset.conn="paper";return}
   $("#conn").innerHTML=`<span>${dot}<b>${head}</b></span><span>Authentication: <b>${ok?"signed request accepted":bad?"rejected":"not attempted"}</b></span><span>Last successful sync: <b>${t.last_ok?ago(c.now-t.last_ok):"never"}</b></span><span>${qs}</span><span>Environment: <b>${esc(c.environment)}</b></span>`;
   document.body.dataset.conn=ok?"testnet":"paper"}

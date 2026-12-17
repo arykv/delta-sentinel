@@ -29,7 +29,8 @@ for wid, t0, t1 in wins:
                                                                   "no_listing": "no listed expiry, skipped"}[d["action"]]}
                         for d in res[p]["decisions"] if not (d["action"] == "enter" and p != "C_sentinel" and False)]
                       + [{"t": iv["t"], "sentinel": True,
-                           "text": (f"{iv['bot']}: entry {'held' if not iv['allowed'] else f'cut to {iv['allowed']:.1f} BTC'} ({iv['text']})"
+                           "text": (f"{iv['bot']}: entry " + ("held" if not iv["allowed"] else "cut to %.1f BTC" % iv["allowed"])
+                                    + f" ({iv['text']})"
                                     if iv["kind"] == "entry" else iv["text"])} for iv in res[p]["interventions"]], key=lambda x: x["t"])
             for p in res}
     summ = {p: {"pnl": r["pnl"], "mdd": r["mdd"], "peak_stress": r["peak_stress"], "worst24h": r["worst24h"]} for p, r in res.items()}

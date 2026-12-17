@@ -8,7 +8,9 @@ http://localhost:8800 (paper mode, plus Delta testnet orders with your own key, 
 ## The problem
 A trader on AlgoHub often runs several bots. Each one may size itself sensibly, but in the controls we could see, nothing checks the
 bots against each other. Two option sellers can be exposed to the same BTC move, so together they break a loss limit that neither
-breaks alone. Stops and margin act one position at a time, or only at the exchange's limit.
+breaks alone. Stops act one position at a time. Margin, portfolio margin included, asks whether there is enough
+collateral for the exchange; Sentinel asks whether the book fits the loss budget the trader chose, and answers with a
+smaller size or reduce-only fixes.
 Delta's own Algo Marketplace help page describes the design: "Subscriptions are isolated, so you can copy multiple
 strategies independently at once", and it recommends subscribing to several. The risk controls it lists (a trailing
 stop loss, force exit, immediate exit) all work per subscription
@@ -58,9 +60,9 @@ book, quotes over 30 minutes old make the server hold new orders (HOLD) until fr
 | Part | Status |
 |---|---|
 | Market data | **Live** from Delta India's public API: option quotes recorded every 5 min; read directly when the recording is over 15 min old (always, on the hosted copy). |
-| Delta testnet | **Login verified 17 Dec:** signed read-only requests (position, orders, demo wallet) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop. **Real testnet order 17 Dec from the venue:** a 2-contract limit buy was placed, resized to 1 and cancelled on Delta (`research/testnet/`); hedge is tested against a signature-checking mock. Production hosts are refused in code. |
-| Hosted copy | Paper only: Delta accepts a trading key only from whitelisted Indian IPs, and Vercel's IPs change. |
-| Portfolio supervisor | **New on 17 Dec, paper only.** Unit-tested; historical books reproduce the audit's logged stress to the cent; **no historical performance validation**. |
+| Delta testnet | **Login verified 17 Dec:** signed read-only requests (position, orders, demo wallet) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop. **Real testnet order 17 Dec from the venue:** a 2-contract BTCUSD perpetual limit buy was placed, resized to 1 and cancelled on Delta (`research/testnet/`); no option order has been sent to testnet (option order bodies are preview only); hedge is tested against a signature-checking mock. Production hosts are refused in code. |
+| Hosted copy | Paper only: our testnet key is used only from whitelisted IPs (Delta's Demo key page says only IP addresses located in India can be whitelisted), and Vercel's IPs change. |
+| Portfolio supervisor | **New on 17 Dec, paper only.** Unit-tested; historical books reproduce the audit's logged stress to its logged precision (30 Oct: $5,663.65 vs $5,663.6 logged); **no historical performance validation**. |
 | 12-week results | Historical simulation on Delta's recorded hourly option marks, 1.5% cost per fill. |
 | Retention and business figures | Hypothetical inputs in the calculator. |
 
@@ -72,6 +74,9 @@ book, quotes over 30 minutes old make the server hold new orders (HOLD) until fr
 | **Sentinel v3 (rules + model)** | **−4.46%** | −11.2% | $97 |
 | Fixed 0.05 BTC + stops (chosen in hindsight) | −0.78% | −1.6% | $34 |
 
+- **v3's −4.46% leans on the health lock:** new risk was locked in 59% of hours, because the replay re-arms the lock only
+  at week boundaries. In the v1 study, re-arming after 24 healthy hours cut the gain over stops from +1.9 to +1.0 pp a
+  week (`RESULTS.md`); v3 has not been re-run that way.
 - **v3 protected the account by trading less, not by picking trades:** exposure-matched fixed sizes did as well.
 - **Our earlier +9.1% is retracted:** it summed 12 one-week runs, which cut off two losing trades.
 - **v3 checked risk only at entry** and then spent 119 hours over its budget; the supervisor closes that gap.
@@ -104,7 +109,7 @@ limits: [docs/PRECHECK_API.md](docs/PRECHECK_API.md). The How it works tab sends
 
 ## Run and test
 ```
-python3 -m venv .venv && .venv/bin/pip install numpy scipy requests
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.9 or newer (tests pass on 3.9.6 with numpy 2.0 and on 3.14)
 .venv/bin/python server.py                      # http://localhost:8800
 .venv/bin/python -m unittest discover -s tests  # 147 tests
 ```
@@ -118,3 +123,7 @@ Files: `supervisor.py` (portfolio supervisor) · `gate.py`, `delta_testnet.py` (
 `tqe.py`, `health.py` (model, market health) · `server.py`, `web/index.html` (API, dashboard) · `research/` (audits).
 Team-internal prep notes (scorecards, Q&A prep, briefings) are not in the public repository; a few audit files
 refer to them by name.
+
+**History:** the public repository is a snapshot of the team's private repository, so commit hashes cited in the docs
+(`6c6995b`, the v3 freeze, and others in `STUDY_V3.md`) are not in its history. To check the frozen model files, compare
+the SHA-256 of `tqe.py` and `data/tqe_model.json` with the values in `FORWARD_PREREG.md`.

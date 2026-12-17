@@ -243,7 +243,7 @@ class Secrets(unittest.TestCase):
         self.assertEqual(self.m.requests, [])
 
     def _check_error(self, e, extra=()):
-        tb = "".join(traceback.format_exception(e))
+        tb = "".join(traceback.format_exception(type(e), e, e.__traceback__))
         for text in (str(e), repr(e), json.dumps(e.to_dict()), tb, repr(e.args)):
             assert_no_secret(self, text, extra)
         self.assertIsNone(e.__cause__)

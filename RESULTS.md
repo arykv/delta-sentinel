@@ -22,10 +22,13 @@ week's end. Fresh data so far is 3.3 days.
 
 | Same 12 weeks | No controls | Per-bot stops | Fixed 0.22 BTC + stops | v2 rules | v3 |
 |---|---|---|---|---|---|
-| Net, sum of 12 one-week runs | −35.10% | −32.47% | −9.05% | −7.91% | +9.06% |
-| Worst week | −28.18% | −16.81% | −7.52% | −9.51% | 0.00% |
+| Net, sum of 12 one-week runs | −35.10% | −32.47% | −9.05% | −7.91% | ~~+9.06%~~ [retracted] |
+| Worst week | −28.18% | −16.81% | −7.52% | −9.51% | ~~0.00%~~ [retracted] |
 | Share of hours in the market | 92% | 64% | 92% | 54% | 24% |
 | Admitted trades, each run to settlement | −$42,821 | −$21,665 | −$9,924 | −$9,226 | −$635 |
+
+v3's +9.06% and 0.00% worst week ("no losing week"): Retracted 17 Dec: summed one-week runs that cut off open trades;
+see `FINAL_EVIDENCE.md` §3.
 
 **Honest reading:**
 - v3 mostly sat out: it approved 9 of 51 entries. Run to settlement, the 9 averaged −$11 each (1 BTC) and the 42 it
