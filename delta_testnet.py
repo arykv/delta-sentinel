@@ -45,7 +45,7 @@ SYMBOL_RE = re.compile(r"[A-Za-z0-9_\-]{1,40}")
 DECISIONS = ("allowed", "partial", "blocked", "hold", "rejected", "no_order")
 _LEG_TAG = {"reduce_only": "r", "opening": "o", "hedge": "h"}
 _ORDER_FIELDS = ("id", "client_order_id", "product_id", "product_symbol", "side", "size", "unfilled_size",
-                 "order_type", "limit_price", "reduce_only", "state", "average_fill_price", "created_at")
+                 "order_type", "limit_price", "reduce_only", "post_only", "state", "average_fill_price", "created_at")
 
 
 class DeltaError(Exception):
@@ -135,8 +135,12 @@ def _price(x):
     return format(d.normalize(), "f")
 
 
-def validate_order(product, side, size, order_type, limit_price=None, reduce_only=False, client_order_id=None):
-    """Check one order against the hard rails; return the exact JSON body for POST /v2/orders. Raises DeltaError."""
+def validate_order(product, side, size, order_type, limit_price=None, reduce_only=False, client_order_id=None,
+                   post_only=False):
+    """Check one order against the hard rails; return the exact JSON body for POST /v2/orders. Raises DeltaError.
+
+    post_only=True (limit orders only) adds Delta's "post_only": true: the order may only rest on the book as a maker;
+    the exchange rejects or cancels it instead of letting it cross the spread. Not sent at all when False."""
     body = {}
     if isinstance(product, str):
         if not SYMBOL_RE.fullmatch(product):
@@ -154,6 +158,10 @@ def validate_order(product, side, size, order_type, limit_price=None, reduce_onl
         raise DeltaError("size_cap", f"size {size} exceeds the per-order cap of {MAX_ORDER_CONTRACTS} contracts")
     if type(reduce_only) is not bool:
         raise DeltaError("invalid_order", "reduce_only must be True or False")
+    if type(post_only) is not bool:
+        raise DeltaError("invalid_order", "post_only must be True or False")
+    if post_only and order_type != "limit_order":
+        raise DeltaError("invalid_order", "post_only is only allowed with limit_order")
     if not (isinstance(client_order_id, str) and CID_RE.fullmatch(client_order_id)):
         raise DeltaError("invalid_order", "client_order_id is required: 1-32 chars of [A-Za-z0-9_]")
     body.update(size=size, side=side, order_type=order_type)
@@ -164,6 +172,8 @@ def validate_order(product, side, size, order_type, limit_price=None, reduce_onl
     elif limit_price is not None:
         raise DeltaError("invalid_order", "market_order must not carry a limit_price")
     body["reduce_only"] = reduce_only
+    if post_only:
+        body["post_only"] = True
     body["client_order_id"] = client_order_id
     return body
 
@@ -326,10 +336,12 @@ class TestnetClient:
         return _order_summary(self._request("GET", f"/v2/orders/client_order_id/{client_order_id}").get("result"))
 
     # ---- signed writes (never retried) --------------------------------------------------------------------------
-    def place_order(self, product, side, size, order_type, limit_price=None, reduce_only=False, client_order_id=None):
+    def place_order(self, product, side, size, order_type, limit_price=None, reduce_only=False, client_order_id=None,
+                    post_only=False):
         """POST /v2/orders. product: int -> product_id, str -> product_symbol (docs: send exactly one).
+        post_only=True (limit orders only): maker-only, never crosses the spread.
         Returns the order summary plus "warnings" if the exchange echo differs from what was asked."""
-        body = validate_order(product, side, size, order_type, limit_price, reduce_only, client_order_id)
+        body = validate_order(product, side, size, order_type, limit_price, reduce_only, client_order_id, post_only)
         if client_order_id in self._sent_cids:
             raise DeltaError("duplicate_client_order_id", f"{client_order_id} was already sent by this client; look it "
                              "up with order_by_client_id instead of resending")
@@ -342,6 +354,8 @@ class TestnetClient:
             warnings.append(f"exchange echoed size {o.get('size')}, asked {size}")
         if reduce_only and o.get("reduce_only") not in (None, True, "true"):
             warnings.append("asked reduce_only but the exchange echo does not show it")
+        if post_only and o.get("post_only") not in (None, True, "true"):
+            warnings.append("asked post_only but the exchange echo does not show it")
         o["warnings"] = warnings
         return o
 

@@ -371,6 +371,32 @@ class SignedCallsAgainstMock(unittest.TestCase):
                 self.c.edit_order(**args)
         self.assertEqual(self.m.requests, [])
 
+    def test_post_only_limit_order_sends_the_flag(self):
+        self.m.route("POST", "/v2/orders", lambda r: (200, order(id=1003, size=r["json"]["size"], side="sell",
+                                                                  state="open", cid=r["json"]["client_order_id"],
+                                                                  order_type="limit_order", post_only=True)))
+        o = self.c.place_order(84, "sell", 5, "limit_order", limit_price="1234.5", client_order_id="snt_po1",
+                               post_only=True)
+        self.assertEqual((o["id"], o["state"], o["post_only"], o["warnings"]), (1003, "open", True, []))
+        r = self.m.requests[0]
+        self.assertTrue(r["sig_ok"])                           # the flag is inside the signed body
+        self.assertEqual(r["json"], {"product_id": 84, "size": 5, "side": "sell", "order_type": "limit_order",
+                                     "limit_price": "1234.5", "reduce_only": False, "post_only": True,
+                                     "client_order_id": "snt_po1"})
+        self.assertNotIn("post_only", dt.validate_order(84, "sell", 5, "limit_order", "1234.5",
+                                                        client_order_id="snt_po2"))      # default: field not sent
+
+    def test_post_only_refused_on_market_orders_and_non_bool(self):
+        for kw in (dict(order_type="market_order", post_only=True),
+                   dict(order_type="limit_order", limit_price="100", post_only="true"),
+                   dict(order_type="limit_order", limit_price="100", post_only=1)):
+            args = dict(product=84, side="sell", size=1, client_order_id="snt_po3")
+            args.update(kw)
+            with self.subTest(kw=kw), self.assertRaises(dt.DeltaError) as cm:
+                self.c.place_order(**args)
+            self.assertEqual(cm.exception.code, "invalid_order")
+        self.assertEqual(self.m.requests, [])
+
     def test_same_client_order_id_never_sent_twice(self):
         self.m.route("POST", "/v2/orders", echo_order)
         self.c.place_order("BTCUSD", "buy", 1, "market_order", client_order_id="dup1")

@@ -29,6 +29,7 @@ FEED = {"stale": False}                                 # presenter's "make feed
 ALLOWED_HOSTS = {"localhost", "127.0.0.1"} | {h.strip().lower() for h in (os.environ.get("SENTINEL_PUBLIC_HOSTS") or "").split(",") if h.strip()} \
     | {(os.environ.get(k) or "").split(":")[0].lower() for k in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL", "VERCEL_BRANCH_URL") if os.environ.get(k)}
 WRITE_TOKEN = os.environ.get("SENTINEL_WRITE_TOKEN") or None     # hosted copy: testnet writes need this passcode
+PRECHECK_KEY = os.environ.get("SENTINEL_PRECHECK_KEY") or None  # set it and POST /api/v1/precheck needs header X-Sentinel-Key (fails closed)
 
 
 def tick():
@@ -169,6 +170,49 @@ def live_health(und, t):
         out.update(locked_since=below[0], unlocks_at=below[-1] + LOCK_HOURS * 3600,
                    low=round(min(v for x, v in hist if x >= below[0]), 1))
     return out
+
+
+PC_HEALTH_LOCK, PC_HEALTH = threading.Lock(), {"entry": None}    # entry: (hour, reading, reuse_until or None)
+PC_HEALTH_RETRY_S = 60      # a failed lookup is retried at most once a minute, never on every request
+PC_HEALTH_LATE_S = 300      # the hour's candle was not published yet: use the previous bar, look again after 5 minutes
+
+
+def _pc_health_source(hour):
+    """The live check's market health (live_health) on Delta's hourly BTC mark, at the latest bar at or before `hour`.
+    The same inputs as the model check: forward.market(bar), under FWD_LOCK. Takes seconds, so precheck_health caches it."""
+    import forward
+    with FWD_LOCK:
+        und = forward.market(hour)
+        bar = max(x for x in und if x <= hour)
+        return dict(live_health(und, bar), bar=bar)
+
+
+PC_HEALTH_SOURCE = _pc_health_source    # tests replace this; it is called only by precheck_health
+
+
+def precheck_health(now=None):
+    """Market health for POST /api/v1/precheck: computed at most once per hourly bar, under a lock, and cached. The
+    first precheck of a bar pays for it; every other call reads the cache. A failed lookup is cached as
+    {"error": ...} for PC_HEALTH_RETRY_S, and precheck reports the layer as unavailable instead of blocking on it."""
+    now = time.time() if now is None else now
+    hour = int(now) - int(now) % 3600
+    e = PC_HEALTH["entry"]
+    if e and e[0] == hour and (e[2] is None or now < e[2]):
+        return e[1]
+    with PC_HEALTH_LOCK:
+        e = PC_HEALTH["entry"]
+        if e and e[0] == hour and (e[2] is None or now < e[2]):      # another thread computed it while we waited
+            return e[1]
+        t = time.perf_counter()
+        try:
+            h = dict(PC_HEALTH_SOURCE(hour))
+            h.update(computed_utc=round(time.time()), compute_ms=round((time.perf_counter() - t) * 1000))
+            e = (hour, h, now + PC_HEALTH_LATE_S if h.get("bar") is not None and h["bar"] < hour else None)
+        except Exception as ex:
+            e = (hour, {"error": f"market-health lookup failed ({type(ex).__name__}: {str(ex)[:160]})",
+                        "failed_utc": round(time.time())}, now + PC_HEALTH_RETRY_S)
+        PC_HEALTH["entry"] = e
+        return e[1]
 
 
 def paper_order(bot):
@@ -804,13 +848,34 @@ class H(SimpleHTTPRequestHandler):
                 return self._json(json.loads((HERE / "research/audit2/out" / name).read_text()))
             except (OSError, ValueError):
                 return self._json({"error": "study not generated on this server"})
+        if u.path == "/api/v1/benchmark":                      # N synthetic signals through the real precheck: outside LOCK
+            import benchmark
+            try:
+                return self._json(benchmark.run((q.get("n") or ["1000"])[0], (q.get("seed") or ["7"])[0]))
+            except benchmark.Busy as e:
+                return self._json({"ok": False, "error": str(e)}, 429)
+            except ValueError as e:
+                return self._json({"ok": False, "error": str(e)}, 400)
         if u.path == "/api/v1/precheck":                       # GET: what the POST does, plus the measured load test
             lt = None
             try:
                 lt = json.loads((HERE / "research/audit2/out/precheck_load.json").read_text())
             except (OSError, ValueError):
                 pass
-            return self._json({"api": "sentinel.precheck.v1", "method": "POST", "doc": "docs/PRECHECK_API.md", "load_test": lt})
+            e = PC_HEALTH["entry"]                     # the cached reading only: a GET never computes it
+            return self._json({
+                "api": "sentinel.precheck.v1", "method": "POST", "doc": "docs/PRECHECK_API.md",
+                "layers": {
+                    "budget_rule": "every call: reprices the book and the order under the stress scenarios and keeps "
+                                   "the largest size that fits the budget",
+                    "market_health_lock": "every call, from a reading computed at most once per hourly bar and cached; "
+                                          "locked and the order adds risk: BLOCK, with allowed_if_unlocked. If the "
+                                          "lookup fails the layer reads 'unavailable' with the error and does not block",
+                    "ai_trade_quality": "not in v1: the forecast and its 10,000 simulated paths take seconds per order"},
+                "reasons": ["MARKET_HEALTH_LOCK", "OVER_BUDGET", "STALE_QUOTES", "STALE_SIGNAL", "BAD_REQUEST",
+                            "SIGNAL_ID_CONFLICT"],
+                "market_health_cached": dict(e[1], hour=e[0]) if e else None,
+                "load_test": lt})
         if u.path == "/api/sup/presets":
             return self._json(sup_presets())
         if u.path == "/api/sup/orders":
@@ -899,10 +964,12 @@ class H(SimpleHTTPRequestHandler):
         if u.path == "/api/v1/precheck":                   # pre-trade check for an algo platform: pure, outside the gate lock
             import precheck
             import supervisor
-            try:
-                return self._json(precheck.precheck(body))
+            if PRECHECK_KEY and not secrets.compare_digest(self.headers.get("X-Sentinel-Key") or "", PRECHECK_KEY):
+                return self._json(precheck.refusal("API key missing or wrong (header X-Sentinel-Key)", "UNAUTHORIZED"), 401)
+            try:                                         # health: the hourly cached lookup, read only if the budget rule runs
+                return self._json(precheck.precheck(body, health=precheck_health))
             except precheck.Conflict as e:               # same signal_id, different body: never decide it twice
-                return self._json(precheck.refusal(str(e)), 409)
+                return self._json(precheck.refusal(str(e), "SIGNAL_ID_CONFLICT"), 409)
             except supervisor.Invalid as e:
                 return self._json(precheck.refusal(str(e)), 400)
             except Exception as e:                       # malformed shapes: refuse (BLOCK), never drop the connection

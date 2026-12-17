@@ -28,6 +28,12 @@ os.environ["SENTINEL_GOOGLE_ENV_FILE"] = os.path.join(TMP, "none.env")
 os.environ.pop("DELTA_TESTNET_API_KEY", None); os.environ.pop("DELTA_TESTNET_API_SECRET", None)
 import server  # noqa: E402
 
+# The market-health layer reads the server's hourly cache. Fill it from a fixed unlocked reading (no network, nothing
+# written to data/raw), so these numbers are the per-call path; the once-per-bar computation is not in them.
+server.PC_HEALTH_SOURCE = lambda hour: {"health": 90.0, "driver": "fixed reading for the load test", "watch": 0,
+                                        "locked": False, "lock_rule": "load test: not a market reading", "bar": hour}
+server.PC_HEALTH["entry"] = None
+
 BOOKS = []
 for p in json.loads((ROOT / "data/supervisor_presets.json").read_text()):
     if p.get("order"):
@@ -75,8 +81,10 @@ def main():
            "sequential_round_trip": summary([x[0] for x in seq], w1),
            "sequential_compute_only": summary([x[1] for x in seq], w1),
            "four_clients_round_trip": summary([x[0] for x in par], w2),
-           "note": "Localhost round trips on a laptop, Python's built-in HTTP server, the budget rule only (no health lock, "
-                   "no AI check). A production service would run several workers; this is a floor for what one process does."}
+           "note": "Localhost round trips on a laptop, Python's built-in HTTP server: the budget rule and the market-health "
+                   "lock read from the server's hourly cache (filled once from a fixed unlocked reading, no network; the "
+                   "once-per-bar health computation is not in these numbers), no AI check. A production service would run "
+                   "several workers; this is a floor for what one process does."}
     (ROOT / "research/audit2/out/precheck_load.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

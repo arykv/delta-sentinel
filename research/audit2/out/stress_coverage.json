@@ -1,0 +1,720 @@
+{
+ "script": "research/audit2/stress_coverage.py",
+ "stress_set": [
+  [
+   -0.05,
+   0.1
+  ],
+  [
+   0.05,
+   0.1
+  ]
+ ],
+ "model": "supervisor.Book + unit_pnl(ADMISSION) + stress_of (Black-Scholes at each leg's own IV)",
+ "realised": "frozen book, recorded Delta marks at t and t+h; settled legs at intrinsic on the recorded BTC mark",
+ "bootstrap": {
+  "draws": 10000,
+  "seed": 20261217
+ },
+ "data_end_utc": "2026-12-15 20:07",
+ "cache_dirs": [
+  ".claude/worktrees/agent-aad97cafe56bac08e/data/raw",
+  "data/raw",
+  "research/cache/raw"
+ ],
+ "deviations": [
+  "Added after the first run, validation only (no metric changed): cross_check_realised_vs_audit_equity compares the frozen book's realised loss with the audit's own equity change in windows with no fill, exit or settlement."
+ ],
+ "caveats": [
+  "The book is frozen: later stops, which would have cut some losses, are ignored.",
+  "Hours overlap and one trade spans many hours: the effective sample is the trade count.",
+  "Leg IV changes near expiry are unstable (short T), so the IV figures are indicative.",
+  "The stress set is an instant shock with no stated probability; there is no nominal coverage."
+ ],
+ "samples": {
+  "E_v3_tqe": {
+   "role": "primary",
+   "source": "research/audit/out/modes_E_v3_tqe.json (continuous)",
+   "trades_in_run": 8,
+   "held_hours": 475,
+   "horizons": {
+    "24h": {
+     "n_hours": 475,
+     "skipped": {},
+     "n_trades": 8,
+     "period_utc": [
+      "2026-09-28 13:00",
+      "2026-12-03 10:00"
+     ],
+     "covered_hours": 449,
+     "coverage_pct": 94.53,
+     "ci_day_blocks": {
+      "block_days": 1,
+      "blocks": 24,
+      "ci95": [
+       86.02,
+       100.0
+      ]
+     },
+     "ci_3day_blocks": {
+      "block_days": 3,
+      "blocks": 10,
+      "ci95": [
+       86.03,
+       100.0
+      ]
+     },
+     "breaches": 26,
+     "breach_episodes": 1,
+     "loss_over_stress_all_hours": {
+      "median": -0.0604,
+      "p90": 0.1454,
+      "p99": 3.4661,
+      "max": 4.8881
+     },
+     "breach_loss_over_stress": {
+      "median": 3.1097,
+      "max": 4.8881
+     },
+     "breach_loss_minus_stress_usd": {
+      "median": 4669.2575,
+      "max": 7297.2017
+     },
+     "breach_market": {
+      "n": 26,
+      "abs_btc_move_pct_median": 11.2426,
+      "abs_btc_move_pct_p90": 12.6222,
+      "share_abs_btc_move_over_5pct": 1.0,
+      "btc_max_abs_move_pct_median": 13.2998,
+      "max_leg_iv_change_pts_median": 116.825,
+      "max_leg_iv_change_pts_p90": 206.91,
+      "share_max_leg_iv_rise_over_10pts": 1.0
+     },
+     "covered_market": {
+      "n": 449,
+      "abs_btc_move_pct_median": 0.9259,
+      "abs_btc_move_pct_p90": 2.8713,
+      "share_abs_btc_move_over_5pct": 0.0067,
+      "btc_max_abs_move_pct_median": 1.7665,
+      "max_leg_iv_change_pts_median": 3.32,
+      "max_leg_iv_change_pts_p90": 28.235,
+      "share_max_leg_iv_rise_over_10pts": 0.1489
+     },
+     "fallback_iv_hours": 14,
+     "coverage_pct_without_fallback_iv_hours": 94.36,
+     "in_range_check": {
+      "n_hours": 391,
+      "breaches": 0,
+      "coverage_pct": 100.0
+     },
+     "cross_check_vs_logged_stress": {
+      "hours_compared": 475,
+      "max_abs_diff_usd": 0.05,
+      "hours_diff_over_1usd": 0
+     },
+     "episodes": [
+      {
+       "start_utc": "2026-12-02 08:00",
+       "end_utc": "2026-12-03 09:00",
+       "hours": 26,
+       "trades": [
+        7,
+        8
+       ],
+       "worst_t_utc": "2026-12-02 13:00",
+       "worst_stress_usd": 1876.8,
+       "worst_loss_usd": 9174.0,
+       "worst_loss_over_stress": 4.888,
+       "btc_move_pct": -14.33,
+       "btc_max_abs_move_pct": 14.33,
+       "leg_iv_change_pts": [
+        106.17,
+        107.76,
+        79.6
+       ],
+       "fallback_iv": false
+      }
+     ],
+     "cross_check_realised_vs_audit_equity": {
+      "windows_without_trade_events": 279,
+      "max_abs_diff_usd": 0.0091
+     }
+    },
+    "4h": {
+     "n_hours": 475,
+     "skipped": {},
+     "n_trades": 8,
+     "period_utc": [
+      "2026-09-28 13:00",
+      "2026-12-03 10:00"
+     ],
+     "covered_hours": 470,
+     "coverage_pct": 98.95,
+     "ci_day_blocks": {
+      "block_days": 1,
+      "blocks": 24,
+      "ci95": [
+       96.55,
+       100.0
+      ]
+     },
+     "ci_3day_blocks": {
+      "block_days": 3,
+      "blocks": 10,
+      "ci95": [
+       95.77,
+       100.0
+      ]
+     },
+     "breaches": 5,
+     "breach_episodes": 2,
+     "loss_over_stress_all_hours": {
+      "median": -0.0108,
+      "p90": 0.0679,
+      "p99": 0.9687,
+      "max": 1.8627
+     },
+     "breach_loss_over_stress": {
+      "median": 1.4906,
+      "max": 1.8627
+     },
+     "breach_loss_minus_stress_usd": {
+      "median": 1312.5922,
+      "max": 1785.6602
+     },
+     "breach_market": {
+      "n": 5,
+      "abs_btc_move_pct_median": 6.6739,
+      "abs_btc_move_pct_p90": 7.6686,
+      "share_abs_btc_move_over_5pct": 1.0,
+      "btc_max_abs_move_pct_median": 6.6739,
+      "max_leg_iv_change_pts_median": 54.86,
+      "max_leg_iv_change_pts_p90": 65.384,
+      "share_max_leg_iv_rise_over_10pts": 1.0
+     },
+     "covered_market": {
+      "n": 470,
+      "abs_btc_move_pct_median": 0.4466,
+      "abs_btc_move_pct_p90": 1.4082,
+      "share_abs_btc_move_over_5pct": 0.0,
+      "btc_max_abs_move_pct_median": 0.5829,
+      "max_leg_iv_change_pts_median": 1.405,
+      "max_leg_iv_change_pts_p90": 9.137,
+      "share_max_leg_iv_rise_over_10pts": 0.0939
+     },
+     "fallback_iv_hours": 14,
+     "coverage_pct_without_fallback_iv_hours": 98.92,
+     "in_range_check": {
+      "n_hours": 427,
+      "breaches": 0,
+      "coverage_pct": 100.0
+     },
+     "cross_check_vs_logged_stress": {
+      "hours_compared": 475,
+      "max_abs_diff_usd": 0.05,
+      "hours_diff_over_1usd": 0
+     },
+     "episodes": [
+      {
+       "start_utc": "2026-12-03 04:00",
+       "end_utc": "2026-12-03 04:00",
+       "hours": 1,
+       "trades": [
+        7,
+        8
+       ],
+       "worst_t_utc": "2026-12-03 04:00",
+       "worst_stress_usd": 2367.18,
+       "worst_loss_usd": 2597.21,
+       "worst_loss_over_stress": 1.097,
+       "btc_move_pct": -5.41,
+       "btc_max_abs_move_pct": 5.41,
+       "leg_iv_change_pts": [
+        38.87,
+        37.75,
+        9.82
+       ],
+       "fallback_iv": false
+      },
+      {
+       "start_utc": "2026-12-03 06:00",
+       "end_utc": "2026-12-03 09:00",
+       "hours": 4,
+       "trades": [
+        7,
+        8
+       ],
+       "worst_t_utc": "2026-12-03 09:00",
+       "worst_stress_usd": 2069.83,
+       "worst_loss_usd": 3855.49,
+       "worst_loss_over_stress": 1.863,
+       "btc_move_pct": -8.01,
+       "btc_max_abs_move_pct": 8.01,
+       "leg_iv_change_pts": [
+        69.11,
+        72.02
+       ],
+       "fallback_iv": false
+      }
+     ],
+     "cross_check_realised_vs_audit_equity": {
+      "windows_without_trade_events": 438,
+      "max_abs_diff_usd": 0.0097
+     }
+    }
+   }
+  },
+  "A_unmanaged": {
+   "role": "secondary",
+   "source": "research/audit/out/modes_A_unmanaged.json (continuous)",
+   "trades_in_run": 46,
+   "held_hours": 2026,
+   "horizons": {
+    "24h": {
+     "n_hours": 2026,
+     "skipped": {},
+     "n_trades": 46,
+     "period_utc": [
+      "2026-09-17 13:00",
+      "2026-12-11 11:00"
+     ],
+     "covered_hours": 1943,
+     "coverage_pct": 95.9,
+     "ci_day_blocks": {
+      "block_days": 1,
+      "blocks": 86,
+      "ci95": [
+       92.98,
+       98.43
+      ]
+     },
+     "ci_3day_blocks": {
+      "block_days": 3,
+      "blocks": 29,
+      "ci95": [
+       92.24,
+       98.92
+      ]
+     },
+     "breaches": 83,
+     "breach_episodes": 8,
+     "loss_over_stress_all_hours": {
+      "median": -0.066,
+      "p90": 0.3978,
+      "p99": 2.502,
+      "max": 6.3225
+     },
+     "breach_loss_over_stress": {
+      "median": 1.416,
+      "max": 6.3225
+     },
+     "breach_loss_minus_stress_usd": {
+      "median": 2094.8575,
+      "max": 10677.4086
+     },
+     "breach_market": {
+      "n": 83,
+      "abs_btc_move_pct_median": 6.8962,
+      "abs_btc_move_pct_p90": 12.5051,
+      "share_abs_btc_move_over_5pct": 1.0,
+      "btc_max_abs_move_pct_median": 7.408,
+      "max_leg_iv_change_pts_median": 76.81,
+      "max_leg_iv_change_pts_p90": 203.9,
+      "share_max_leg_iv_rise_over_10pts": 1.0
+     },
+     "covered_market": {
+      "n": 1943,
+      "abs_btc_move_pct_median": 1.1059,
+      "abs_btc_move_pct_p90": 3.921,
+      "share_abs_btc_move_over_5pct": 0.0551,
+      "btc_max_abs_move_pct_median": 1.899,
+      "max_leg_iv_change_pts_median": 4.6,
+      "max_leg_iv_change_pts_p90": 27.91,
+      "share_max_leg_iv_rise_over_10pts": 0.2343
+     },
+     "fallback_iv_hours": 396,
+     "coverage_pct_without_fallback_iv_hours": 95.21,
+     "in_range_check": {
+      "n_hours": 1483,
+      "breaches": 0,
+      "coverage_pct": 100.0
+     },
+     "cross_check_vs_logged_stress": {
+      "hours_compared": 2026,
+      "max_abs_diff_usd": 0.05,
+      "hours_diff_over_1usd": 0
+     },
+     "episodes": [
+      {
+       "start_utc": "2026-09-17 15:00",
+       "end_utc": "2026-09-18 03:00",
+       "hours": 13,
+       "trades": [
+        1,
+        2
+       ],
+       "worst_t_utc": "2026-09-18 01:00",
+       "worst_stress_usd": 6247.91,
+       "worst_loss_usd": 8615.26,
+       "worst_loss_over_stress": 1.379,
+       "btc_move_pct": 6.64,
+       "btc_max_abs_move_pct": 6.64,
+       "leg_iv_change_pts": [
+        72.98,
+        38.71,
+        15.51,
+        10.68
+       ],
+       "fallback_iv": false
+      },
+      {
+       "start_utc": "2026-09-20 10:00",
+       "end_utc": "2026-09-21 00:00",
+       "hours": 15,
+       "trades": [
+        2,
+        3
+       ],
+       "worst_t_utc": "2026-09-20 21:00",
+       "worst_stress_usd": 6994.55,
+       "worst_loss_usd": 8582.13,
+       "worst_loss_over_stress": 1.227,
+       "btc_move_pct": 7.29,
+       "btc_max_abs_move_pct": 7.29,
+       "leg_iv_change_pts": [
+        28.82,
+        14.57
+       ],
+       "fallback_iv": false
+      },
+      {
+       "start_utc": "2026-09-21 02:00",
+       "end_utc": "2026-09-21 02:00",
+       "hours": 1,
+       "trades": [
+        2,
+        3
+       ],
+       "worst_t_utc": "2026-09-21 02:00",
+       "worst_stress_usd": 6939.24,
+       "worst_loss_usd": 7327.42,
+       "worst_loss_over_stress": 1.056,
+       "btc_move_pct": 5.71,
+       "btc_max_abs_move_pct": 7.41,
+       "leg_iv_change_pts": [
+        22.21,
+        10.14
+       ],
+       "fallback_iv": false
+      },
+      {
+       "start_utc": "2026-11-12 04:00",
+       "end_utc": "2026-11-12 11:00",
+       "hours": 8,
+       "trades": [
+        31,
+        33
+       ],
+       "worst_t_utc": "2026-11-12 06:00",
+       "worst_stress_usd": 5387.25,
+       "worst_loss_usd": 8754.83,
+       "worst_loss_over_stress": 1.625,
+       "btc_move_pct": -7.4,
+       "btc_max_abs_move_pct": 7.4,
+       "leg_iv_change_pts": [
+        76.32,
+        116.12
+       ],
+       "fallback_iv": false
+      },
+      {
+       "start_utc": "2026-11-13 21:00",
+       "end_utc": "2026-11-14 02:00",
+       "hours": 6,
+       "trades": [
+        34,
+        35
+       ],
+       "worst_t_utc": "2026-11-14 02:00",
+       "worst_stress_usd": 4999.83,
+       "worst_loss_usd": 8971.63,
+       "worst_loss_over_stress": 1.794,
+       "btc_move_pct": -8.31,
+       "btc_max_abs_move_pct": 8.31,
+       "leg_iv_change_pts": [
+        84.39,
+        25.7,
+        22.81
+       ],
+       "fallback_iv": false
+      },
+      {
+       "start_utc": "2026-12-02 08:00",
+       "end_utc": "2026-12-03 09:00",
+       "hours": 26,
+       "trades": [
+        42,
+        43
+       ],
+       "worst_t_utc": "2026-12-02 13:00",
+       "worst_stress_usd": 3805.28,
+       "worst_loss_usd": 14482.69,
+       "worst_loss_over_stress": 3.806,
+       "btc_move_pct": -14.33,
+       "btc_max_abs_move_pct": 14.33,
+       "leg_iv_change_pts": [
+        117.34,
+        87.81,
+        106.17
+       ],
+       "fallback_iv": false
+      },
+      {
+       "start_utc": "2026-12-03 16:00",
+       "end_utc": "2026-12-03 17:00",
+       "hours": 2,
+       "trades": [
+        42,
+        43
+       ],
+       "worst_t_utc": "2026-12-03 16:00",
+       "worst_stress_usd": 5427.88,
+       "worst_loss_usd": 7149.41,
+       "worst_loss_over_stress": 1.317,
+       "btc_move_pct": -6.46,
+       "btc_max_abs_move_pct": 7.65,
+       "leg_iv_change_pts": [],
+       "fallback_iv": true
+      },
+      {
+       "start_utc": "2026-12-04 13:00",
+       "end_utc": "2026-12-05 00:00",
+       "hours": 12,
+       "trades": [
+        44
+       ],
+       "worst_t_utc": "2026-12-04 16:00",
+       "worst_stress_usd": 1044.52,
+       "worst_loss_usd": 6604.01,
+       "worst_loss_over_stress": 6.323,
+       "btc_move_pct": -17.36,
+       "btc_max_abs_move_pct": 19.22,
+       "leg_iv_change_pts": [
+        87.58,
+        87.12
+       ],
+       "fallback_iv": false
+      }
+     ],
+     "cross_check_realised_vs_audit_equity": {
+      "windows_without_trade_events": 1137,
+      "max_abs_diff_usd": 0.0096
+     }
+    },
+    "4h": {
+     "n_hours": 2026,
+     "skipped": {},
+     "n_trades": 46,
+     "period_utc": [
+      "2026-09-17 13:00",
+      "2026-12-11 11:00"
+     ],
+     "covered_hours": 2014,
+     "coverage_pct": 99.41,
+     "ci_day_blocks": {
+      "block_days": 1,
+      "blocks": 86,
+      "ci95": [
+       98.62,
+       99.95
+      ]
+     },
+     "ci_3day_blocks": {
+      "block_days": 3,
+      "blocks": 29,
+      "ci95": [
+       98.59,
+       100.0
+      ]
+     },
+     "breaches": 12,
+     "breach_episodes": 6,
+     "loss_over_stress_all_hours": {
+      "median": -0.0136,
+      "p90": 0.1382,
+      "p99": 0.7741,
+      "max": 2.1458
+     },
+     "breach_loss_over_stress": {
+      "median": 1.4231,
+      "max": 2.1458
+     },
+     "breach_loss_minus_stress_usd": {
+      "median": 1681.1385,
+      "max": 3443.4914
+     },
+     "breach_market": {
+      "n": 12,
+      "abs_btc_move_pct_median": 6.7211,
+      "abs_btc_move_pct_p90": 9.6445,
+      "share_abs_btc_move_over_5pct": 1.0,
+      "btc_max_abs_move_pct_median": 6.7211,
+      "max_leg_iv_change_pts_median": 51.865,
+      "max_leg_iv_change_pts_p90": 63.81,
+      "share_max_leg_iv_rise_over_10pts": 1.0
+     },
+     "covered_market": {
+      "n": 2014,
+      "abs_btc_move_pct_median": 0.4185,
+      "abs_btc_move_pct_p90": 1.7153,
+      "share_abs_btc_move_over_5pct": 0.0025,
+      "btc_max_abs_move_pct_median": 0.5821,
+      "max_leg_iv_change_pts_median": 1.74,
+      "max_leg_iv_change_pts_p90": 16.566,
+      "share_max_leg_iv_rise_over_10pts": 0.1435
+     },
+     "fallback_iv_hours": 396,
+     "coverage_pct_without_fallback_iv_hours": 99.57,
+     "in_range_check": {
+      "n_hours": 1729,
+      "breaches": 0,
+      "coverage_pct": 100.0
+     },
+     "cross_check_vs_logged_stress": {
+      "hours_compared": 2026,
+      "max_abs_diff_usd": 0.05,
+      "hours_diff_over_1usd": 0
+     },
+     "episodes": [
+      {
+       "start_utc": "2026-11-21 02:00",
+       "end_utc": "2026-11-21 02:00",
+       "hours": 1,
+       "trades": [
+        38,
+        39
+       ],
+       "worst_t_utc": "2026-11-21 02:00",
+       "worst_stress_usd": 4982.21,
+       "worst_loss_usd": 6167.16,
+       "worst_loss_over_stress": 1.238,
+       "btc_move_pct": -5.46,
+       "btc_max_abs_move_pct": 5.46,
+       "leg_iv_change_pts": [
+        53.05,
+        31.9,
+        30.08
+       ],
+       "fallback_iv": true
+      },
+      {
+       "start_utc": "2026-12-03 04:00",
+       "end_utc": "2026-12-03 04:00",
+       "hours": 1,
+       "trades": [
+        42,
+        43
+       ],
+       "worst_t_utc": "2026-12-03 04:00",
+       "worst_stress_usd": 4653.22,
+       "worst_loss_usd": 5202.1,
+       "worst_loss_over_stress": 1.118,
+       "btc_move_pct": -5.41,
+       "btc_max_abs_move_pct": 5.41,
+       "leg_iv_change_pts": [
+        39.42,
+        21.16,
+        38.87
+       ],
+       "fallback_iv": false
+      },
+      {
+       "start_utc": "2026-12-03 06:00",
+       "end_utc": "2026-12-03 09:00",
+       "hours": 4,
+       "trades": [
+        42,
+        43
+       ],
+       "worst_t_utc": "2026-12-03 09:00",
+       "worst_stress_usd": 5447.09,
+       "worst_loss_usd": 8890.58,
+       "worst_loss_over_stress": 1.632,
+       "btc_move_pct": -8.01,
+       "btc_max_abs_move_pct": 8.01,
+       "leg_iv_change_pts": [
+        78.59,
+        72.65,
+        72.14
+       ],
+       "fallback_iv": true
+      },
+      {
+       "start_utc": "2026-12-03 16:00",
+       "end_utc": "2026-12-03 16:00",
+       "hours": 1,
+       "trades": [
+        42,
+        43
+       ],
+       "worst_t_utc": "2026-12-03 16:00",
+       "worst_stress_usd": 5427.88,
+       "worst_loss_usd": 6642.96,
+       "worst_loss_over_stress": 1.224,
+       "btc_move_pct": -6.08,
+       "btc_max_abs_move_pct": 6.08,
+       "leg_iv_change_pts": [
+        63.09,
+        48.27
+       ],
+       "fallback_iv": true
+      },
+      {
+       "start_utc": "2026-12-04 19:00",
+       "end_utc": "2026-12-04 22:00",
+       "hours": 4,
+       "trades": [
+        44
+       ],
+       "worst_t_utc": "2026-12-04 21:00",
+       "worst_stress_usd": 1976.62,
+       "worst_loss_usd": 4241.51,
+       "worst_loss_over_stress": 2.146,
+       "btc_move_pct": -9.82,
+       "btc_max_abs_move_pct": 9.82,
+       "leg_iv_change_pts": [
+        37.09,
+        36.78
+       ],
+       "fallback_iv": false
+      },
+      {
+       "start_utc": "2026-12-05 09:00",
+       "end_utc": "2026-12-05 09:00",
+       "hours": 1,
+       "trades": [
+        44
+       ],
+       "worst_t_utc": "2026-12-05 09:00",
+       "worst_stress_usd": 2246.7,
+       "worst_loss_usd": 3862.95,
+       "worst_loss_over_stress": 1.719,
+       "btc_move_pct": -8.6,
+       "btc_max_abs_move_pct": 8.6,
+       "leg_iv_change_pts": [
+        57.12
+       ],
+       "fallback_iv": false
+      }
+     ],
+     "cross_check_realised_vs_audit_equity": {
+      "windows_without_trade_events": 1857,
+      "max_abs_diff_usd": 0.0098
+     }
+    }
+   }
+  }
+ },
+ "runtime_s": 6.7,
+ "run_utc": "2026-12-17T11:05:13Z"
+}
