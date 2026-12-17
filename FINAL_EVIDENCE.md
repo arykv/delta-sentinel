@@ -36,7 +36,7 @@ Every number here was recomputed from repository data on 17 Dec.
 | 12-week policy comparison | **Historical replay** |
 | Pre-registered forward test, 16–31 Dec | Running. The first decision was missed (laptop asleep) and is logged as missed. No decisions yet. |
 | Counterfactual "with vs without" | Partly built: each alternative shows stress before and after and its cost. Opportunity cost is not computed. |
-| Network-loss recovery | Partly built: historical books work offline, live quotes are marked stale after 30 minutes, and the UI shows an error panel when the server is unreachable. Not tested by pulling the network. |
+| Network-loss recovery | Partly built: historical books work offline, on the live book, quotes over 30 minutes old make the server hold new orders (HOLD, 0 BTC; reduce-only fixes are flagged as computed on stale prices) until fresh quotes are loaded, and the UI shows an error panel when the server is unreachable. Not tested by pulling the network. |
 
 ## 3. Account results, same end time for every policy
 The test: one continuous $40,000 account, two option bots (a 3-day straddle and a 7-day strangle, $20k each), from
@@ -131,7 +131,7 @@ The frozen v3 and its forward test must not change, so these defects stay. Each 
 
 ## 8. Reproduce
 ```
-.venv/bin/python -m unittest discover -s tests          # 136 tests, ~2 s
+.venv/bin/python -m unittest discover -s tests          # 140 tests, ~3 s
 .venv/bin/python research/audit2/build_evidence.py      # rebuilds data/corrected_evidence.json
 .venv/bin/python build_supervisor_presets.py            # rebuilds the 3 historical books; prints logged vs recomputed stress
 ```

@@ -30,7 +30,8 @@ breaks alone. Stops and margin act one position at a time, or only at the exchan
    fixes), built by the same validator the testnet client sends with; bodies above this demo's 50-contract cap are
    marked preview-only.
 
-A strip under the header shows the real connection state (testnet login, last sync, quote age, environment). The
+A strip under the header shows the real connection state (testnet login, last sync, quote age, environment). On the live
+book, quotes over 30 minutes old make the server hold new orders (HOLD) until fresh quotes are loaded. The
 **Order gate** tab sends testnet orders: place, resize, hedge, cancel. Other tabs hold the replay and the evidence.
 
 ## The AI (the decisions all run in this repo)
@@ -81,7 +82,7 @@ measuring retention, margin calls and net fees per trader against the control gr
 ```
 python3 -m venv .venv && .venv/bin/pip install numpy scipy requests
 .venv/bin/python server.py                      # http://localhost:8800
-.venv/bin/python -m unittest discover -s tests  # 136 tests
+.venv/bin/python -m unittest discover -s tests  # 140 tests
 ```
 **Testnet key:** create it yourself on Delta India's Demo account (Read + Trading, your own IP whitelisted). Either
 export `DELTA_TESTNET_API_KEY` and `DELTA_TESTNET_API_SECRET` before starting the server, or put those two

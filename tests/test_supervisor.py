@@ -195,6 +195,42 @@ class ReviewFixes(unittest.TestCase):
         self.assertIn("alternatives", r["order"])
 
 
+class StaleQuotes(unittest.TestCase):
+    """Live books fail closed: quotes older than the limit hold new risk; reduce-only exits stay allowed."""
+    def setUp(self):
+        self.r = req("admit_27oct")
+        self.fresh = S.evaluate(self.r)["order"]
+
+    def test_fresh_quotes_unchanged(self):
+        r = dict(self.r, quotes_max_age_s=1800)
+        o = S.evaluate(r, now=self.r["t0"] + 600)["order"]
+        self.assertEqual((o["decision"], o["allowed"]), (self.fresh["decision"], self.fresh["allowed"]))
+        self.assertNotIn("stale_quotes", o)
+
+    def test_stale_quotes_hold_new_risk(self):
+        r = dict(self.r, quotes_max_age_s=1800)
+        d = S.evaluate(r, now=self.r["t0"] + 3600)
+        o = d["order"]
+        self.assertEqual((o["decision"], o["allowed"]), ("HOLD", 0.0))
+        self.assertEqual(o["stale_quotes"]["decision_if_fresh"], self.fresh["decision"])
+        self.assertEqual(o["stale_quotes"]["allowed_if_fresh"], self.fresh["allowed"])
+        self.assertEqual(o["stale_quotes"]["age_s"], 3600)
+        self.assertIn("60 min old", o["why"][0])
+        self.assertTrue(all(a.get("held") for a in o["alternatives"] if a["size"] > 0))
+        self.assertFalse(any(a.get("held") for a in o["alternatives"] if a["size"] == 0))
+        self.assertTrue(any("stale" in f for f in d["flags"]))
+        self.assertEqual(d["quotes_age_s"], 3600)
+
+    def test_no_limit_means_no_check(self):
+        o = S.evaluate(self.r, now=self.r["t0"] + 10 * 86400)["order"]
+        self.assertEqual(o["decision"], self.fresh["decision"])
+
+    def test_bad_limit_rejected(self):
+        for bad in (0, -5, "x", 10 ** 9):
+            with self.assertRaises(S.Invalid):
+                S.evaluate(dict(self.r, quotes_max_age_s=bad))
+
+
 class Breakeven(unittest.TestCase):
     def test_math(self):
         r = S.breakeven(254.0, 35.0, 6, 12, 1000)

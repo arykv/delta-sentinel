@@ -24,6 +24,7 @@ loss limit, and markets can move more than any grid tests.
 from __future__ import annotations
 
 import math
+import time
 
 import numpy as np
 from scipy.optimize import linprog
@@ -319,9 +320,11 @@ def proposals(book, U, Ug, B):
 
 
 # ---- the main entry point -----------------------------------------------------------------------------------------
-def evaluate(req):
+def evaluate(req, now=None):
     """req: {positions, S0, t0, market:{move_pct, iv_pts, hours}, budget, stress:{set, dS_pct, dv_pts},
-             order:{bot, qty, legs:[{kind,K,settle,mark,bid,ask,sym, side}]}}"""
+             order:{bot, qty, legs:[{kind,K,settle,mark,bid,ask,sym, side}]}, quotes_max_age_s (optional)}
+    With quotes_max_age_s, a book whose snapshot is older than that fails closed: a new order is held (HOLD, 0 BTC)
+    and reduce-only proposals are flagged as computed on stale prices. `now` is for tests; default: the clock."""
     if not isinstance(req, dict):
         raise Invalid("request must be a JSON object")
     for k in ("market", "stress", "order"):
@@ -390,6 +393,24 @@ def evaluate(req):
     if od:
         res["order"] = admit(book, U, Ug, B, od, scen)
         res["flags"] += ["New order, " + x for x in res["order"]["flags"]]
+    lim = req.get("quotes_max_age_s")
+    if lim not in (None, ""):
+        lim = _num(lim, "quote age limit (s)", 60, 7 * 86400)
+        age = (time.time() if now is None else now) - book.t0
+        res["quotes_age_s"] = round(age)
+        if age > lim:
+            res["flags"].append(f"Quotes are {age / 60:.0f} min old (limit {lim / 60:.0f} min): any fix below is computed "
+                                "on stale prices; refresh the quotes before acting.")
+            if od:
+                o = res["order"]
+                o["stale_quotes"] = {"age_s": round(age), "max_age_s": lim, "allowed_if_fresh": o["allowed"],
+                                     "decision_if_fresh": o["decision"]}
+                o["allowed"], o["decision"] = 0.0, "HOLD"
+                o["why"].insert(0, f"Quotes are {age / 60:.0f} min old, over the {lim / 60:.0f}-minute limit: Sentinel holds "
+                                   "new risk until prices are refreshed. Reduce-only exits stay allowed.")
+                for a in o["alternatives"]:
+                    if a["size"] > 0:
+                        a["held"] = True
     if st > B + 1e-6:
         props, pick, hedges = proposals(book, U, Ug, B)
         res["proposals"], res["recommended"] = props, (pick["name"] if pick else None)
