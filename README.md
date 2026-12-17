@@ -42,8 +42,9 @@ book, quotes over 30 minutes old make the server hold new orders (HOLD) until fr
 **Order gate** tab sends testnet orders: place, resize, hedge, cancel. Other tabs hold the replay and the evidence.
 
 ## The AI (the decisions all run in this repo)
-- **Volatility forecast** (`tqe.py`, frozen 16 Dec): ridge regression on 5 realised-vol features from Delta's hourly
-  BTC marks. It drives 10,000 block-bootstrap paths; enter only if expected P&L after costs and stops is above 0.
+- **Volatility forecast** (`tqe.py`, frozen 16 Dec): ridge regression on 5 realised-vol features from Delta India's hourly
+  BTCUSD candles (in use it reads the MARK:BTCUSD price). It drives 10,000 block-bootstrap paths; enter only if
+  expected P&L after costs and stops is above 0.
 - **Market health** (`health.py`): a Bayesian change-point detector plus anomaly scores, which can lock new entries.
   Tested out of sample (pre-registered, 7,816 hours): it fires on 1.2% of hours as designed, and the next 24 h after a
   lock are 1.18x as volatile as normal (95% CI 1.01 to 1.33), but a plain big-candle rule does as well and it gives
