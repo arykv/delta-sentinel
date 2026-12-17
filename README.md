@@ -1,8 +1,8 @@
 # Delta Sentinel
 
-One pre-trade risk check across all of a trader's bots on Delta's Algo Marketplace.
+**by Team Claudus** · Masters' Union · Techfest IIT Bombay 2026 × Delta Exchange, Algo Trading Innovation Challenge
 
-Team Claudus (Masters' Union) · Techfest IIT Bombay 2026 × Delta Exchange, Algo Trading Innovation Challenge
+One pre-trade risk check across all of a trader's bots on Delta's Algo Marketplace.
 
 **The problem.** Many traders run several bots at once. Delta's help page says "Subscriptions are isolated", and risk
 controls work per subscription ([source](https://www.delta.exchange/support/solutions/articles/80001185498-how-algo-marketplace-works-on-delta-exchange), checked 17 Dec).
