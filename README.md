@@ -29,18 +29,22 @@ breaks alone. Stops and margin act one position at a time, or only at the exchan
 A strip under the header shows the real connection state (testnet login, last sync, quote age, environment). The
 **Order gate** tab sends testnet orders: place, resize, hedge, cancel. Other tabs hold the replay and the evidence.
 
-## The AI (no language model; all of it runs in this repo)
+## The AI (the decisions all run in this repo)
 - **Volatility forecast** (`tqe.py`, frozen 16 Dec): ridge regression on 5 realised-vol features from Delta's hourly
   BTC marks. It drives 10,000 block-bootstrap paths; enter only if expected P&L after costs and stops is above 0.
 - **Market health** (`health.py`): a Bayesian change-point detector plus anomaly scores, which can lock new entries.
 - **Supervisor** (`supervisor.py`): Black-Scholes repricing of every leg at its own implied vol, and a linear
   programme for the reduce-only fixes.
+- **"Explain in plain words"** (`explain.py`, optional): Google Gemini turns the numbers already on screen into a short
+  explanation. It never makes or changes a decision. An answer containing any number not in Sentinel's calculation
+  is discarded for a fixed template, which is also shown when no key is set (key: `GEMINI_API_KEY` or
+  `~/.sentinel/google.env`, `chmod 600`).
 
 ## What is real, simulated or hypothetical
 | Part | Status |
 |---|---|
 | Market data | **Live** from Delta India's public API: option quotes recorded every 5 min; read directly when the recording is over 15 min old (always, on the hosted copy). |
-| Delta testnet | **Login verified 17 Dec:** signed read-only requests (position, orders, demo wallet) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop. Place / resize / hedge / cancel are tested against a signature-checking mock; a real testnet order needs the trader's click. Production hosts are refused in code. |
+| Delta testnet | **Login verified 17 Dec:** signed read-only requests (position, orders, demo wallet) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop. **Real testnet order 17 Dec from the venue:** a 2-contract limit buy was placed, resized to 1 and cancelled on Delta (`research/testnet/`); hedge is tested against a signature-checking mock. Production hosts are refused in code. |
 | Hosted copy | Paper only: Delta accepts a trading key only from whitelisted Indian IPs, and Vercel's IPs change. |
 | Portfolio supervisor | **New on 17 Dec, paper only.** Unit-tested; historical books reproduce the audit's logged stress to the cent; **no historical performance validation**. |
 | 12-week results | Historical simulation on Delta's recorded hourly option marks, 1.5% cost per fill. |
@@ -69,7 +73,7 @@ measuring retention, margin calls and net fees per trader against the control gr
 ```
 python3 -m venv .venv && .venv/bin/pip install numpy scipy requests
 .venv/bin/python server.py                      # http://localhost:8800
-.venv/bin/python -m unittest discover -s tests  # 119 tests
+.venv/bin/python -m unittest discover -s tests  # 135 tests
 ```
 **Testnet key:** create it yourself on Delta India's Demo account (Read + Trading, your own IP whitelisted). Either
 export `DELTA_TESTNET_API_KEY` and `DELTA_TESTNET_API_SECRET` before starting the server, or put those two

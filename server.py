@@ -770,6 +770,12 @@ class H(SimpleHTTPRequestHandler):
                                    "SENTINEL_WRITE_TOKEN passcode"}, 403)
             if WRITE_TOKEN and not secrets.compare_digest(self.headers.get("X-Sentinel-Token") or "", WRITE_TOKEN):
                 return self._json({"ok": False, "error": "testnet passcode missing or wrong", "need_token": True}, 403)
+        if u.path == "/api/explain":                       # words Sentinel's own numbers; never changes a decision
+            import explain
+            try:
+                return self._json(explain.explain(body.get("facts") if isinstance(body, dict) else None))
+            except explain.Invalid as e:
+                return self._json({"ok": False, "error": str(e)}, 400)
         if u.path == "/api/testnet/hedge":                 # reads live data (slow): outside the gate lock
             return self._json(tn_hedge(body.get("size_btc") if isinstance(body, dict) else None))
         with LOCK:

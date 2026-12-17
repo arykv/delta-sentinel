@@ -21,6 +21,8 @@ TMP = tempfile.mkdtemp(prefix="sentinel-test-")
 os.environ["SENTINEL_STATE_DIR"], os.environ["SENTINEL_DB"] = TMP, os.path.join(TMP, "ledger.sqlite")
 os.environ.pop("DELTA_TESTNET_API_KEY", None); os.environ.pop("DELTA_TESTNET_API_SECRET", None)
 os.environ["SENTINEL_TESTNET_ENV_FILE"] = os.path.join(TMP, "no-such-testnet.env")   # never the real file
+os.environ["SENTINEL_GOOGLE_ENV_FILE"] = os.path.join(TMP, "no-such-google.env")     # never the real Gemini key
+os.environ.pop("GEMINI_API_KEY", None); os.environ.pop("GOOGLE_API_KEY", None)
 
 import delta_testnet as dt  # noqa: E402
 import server  # noqa: E402
@@ -130,6 +132,13 @@ class ServerTestnet(unittest.TestCase):
         txt = json.dumps(c)
         for leak in ("balances", "key_tail", "position", "net_equity", TEST_KEY, TEST_SECRET):
             self.assertNotIn(leak, txt)                                       # the strip is shown to every visitor
+
+    def test_explain_endpoint(self):
+        st, d = self.call("/api/explain", {"facts": {"budget": 1500, "stress": 875, "stress_set": "BTC -5%/+5%"}})
+        self.assertEqual(st, 200); self.assertTrue(d["ok"]); self.assertEqual(d["source"], "template")
+        self.assertIn("$1,500", d["text"])
+        st, d = self.call("/api/explain", {"facts": {"budget": "x"}})
+        self.assertEqual(st, 400); self.assertFalse(d["ok"])
 
     def test_model_whatif_input_checked(self):
         for q in ("iv=abc", "iv=99", "iv=-21", "iv=nan"):

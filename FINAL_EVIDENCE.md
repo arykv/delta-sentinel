@@ -9,7 +9,7 @@ Every number here was recomputed from repository data on 17 Dec.
 |---|---|---|
 | Web app a judge can open | **Local: yes. Hosted: stale.** | https://sentinel-flax-psi.vercel.app serves the 16 Dec build. The Portfolio tab is missing there (`/api/sup/presets` returns 404). Redeploying needs Aryan's OK. |
 | Real Delta APIs | **Public data: yes.** | Candles, tickers and the option chain come from `api.india.delta.exchange`. Option quotes have been recorded every 5 minutes since 16 Dec (`record_quotes.py`, still running). |
-| "With your own API key" | **Login verified 17 Dec (testnet).** | Aryan created a Delta India Demo-account key. Signed read-only requests (position, open orders, demo wallet: $100) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop, with no IP-whitelist error. Sentinel then approved a 5-contract buy and built the exact order payload, and blocked a 30-contract buy over budget; nothing was sent. Place / resize / cancel are tested only against the signature-checking mock until Aryan approves a real testnet order. Whether a Demo key satisfies "your own API key" is still to be confirmed by the organisers. |
+| "With your own API key" | **Login verified 17 Dec (testnet).** | Aryan created a Delta India Demo-account key. Signed read-only requests (position, open orders, demo wallet: $100) to `cdn-ind.testnet.deltaex.org` succeeded from the team laptop, with no IP-whitelist error. Sentinel then approved a 5-contract buy and built the exact order payload, and blocked a 30-contract buy over budget; nothing was sent. **Then, at 11:37 IST from the venue (Aryan approved):** a 2-contract limit buy at 1% below mark was placed (order 2182418438, state open), resized to 1 and cancelled on Delta's testnet; position and wallet were unchanged afterwards (`research/testnet/venue_order_test_17dec.md`). Whether a Demo key satisfies "your own API key" is still to be confirmed by the organisers. |
 | Shows place / resize / hedge / block | **Block and resize: yes (paper). Place / hedge on testnet: code ready, unverified.** | Gate decisions and supervisor sizing are computed live. Testnet writes wait for the key and Aryan's confirmation. |
 | One complete journey | **Yes (local).** | Portfolio tab: order → cross-bot check → REDUCE → alternatives → apply → market shock → reduce-only proposal → apply → receipt. Browser-tested at 1440×900 and 1280×720. |
 | AI really works, nothing scripted | **Yes.** | Every number comes from a server call (`/api/sup/eval`, `/api/paper_order`, `/api/breakeven`). The historical books are rebuilt from the audit run, not typed in. |
@@ -130,7 +130,7 @@ The frozen v3 and its forward test must not change, so these defects stay. Each 
 
 ## 8. Reproduce
 ```
-.venv/bin/python -m unittest discover -s tests          # 119 tests, ~2 s
+.venv/bin/python -m unittest discover -s tests          # 135 tests, ~2 s
 .venv/bin/python research/audit2/build_evidence.py      # rebuilds data/corrected_evidence.json
 .venv/bin/python build_supervisor_presets.py            # rebuilds the 3 historical books; prints logged vs recomputed stress
 ```

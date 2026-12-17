@@ -21,6 +21,7 @@ nav button.on{background:#1f2a3b;color:var(--ink)}
 .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 main{padding:14px 18px;max-width:1520px;margin:0 auto}
 .aichk{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#0f141c}.aichk.skip{border-color:#5b2523;background:#1d1112}
+.exbox{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0f141c;line-height:1.5}
 .conn{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;padding:6px 18px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);background:#0b0f15}.conn b{color:var(--ink);font-weight:650}.conn .cd{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:14px}
@@ -804,8 +805,9 @@ function spRender(){
     <div class="card"><div class="k">P&amp;L since snapshot</div><div class="v ${d.pnl_since_snapshot<0?"neg":"pos"}">${susd(d.pnl_since_snapshot)}</div></div>
     <div class="card"><div class="k">Net BTC exposure (delta)</div><div class="v">${(d.delta_btc>=0?"+":"")+d.delta_btc.toFixed(3)}</div></div></div>
    <ul class="tight" style="margin-top:10px">${d.explain.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-   ${d.flags.length?`<div style="margin-top:6px">${d.flags.map(f=>`<div class="small"><span class="pill paper">degraded input</span> ${esc(f)}</div>`).join("")}</div>`:""}`;
-  spModel();spOrder();spFix();spPos();spBots();spGrid();spML();spLog();
+   ${d.flags.length?`<div style="margin-top:6px">${d.flags.map(f=>`<div class="small"><span class="pill paper">degraded input</span> ${esc(f)}</div>`).join("")}</div>`:""}
+   <div id="sp-ex"></div>`;
+  spModel();spOrder();spFix();spPos();spBots();spGrid();spML();spLog();spExRender();
 }
 function spOrder(){
   const o=SP.res.order,s=SP.st,el=$("#sp-order");
@@ -824,7 +826,7 @@ function spOrder(){
    <div class="small dim" style="margin-top:6px">Costs: half the recorded bid/ask spread where Delta quotes exist (else the study's 1.5% assumption) plus Delta's option fee fields. Estimates, not fills.</div>`;
   $("#sp-oq").onchange=e=>{const v=+e.target.value;if(v>=0.001&&v<=50){s.order.qty=v;spEval()}else{e.target.value=s.order.qty;e.target.title="Enter 0.001 to 50 BTC";e.target.style.outline="1px solid var(--bad)";setTimeout(()=>e.target.style.outline="",1500)}};
   el.querySelectorAll("[data-alt]").forEach(b=>b.onclick=()=>spApplyAlt(o.alternatives[+b.dataset.alt]));
-  const u=$("#sp-usem");if(u)u.onchange=e=>{SP.useModel=e.target.checked;spOrder();spML()};
+  const u=$("#sp-usem");if(u)u.onchange=e=>{SP.useModel=e.target.checked;spOrder();spML();spExRender()};
 }
 function spAddOrder(size){const s=SP.st;for(const L of s.order.legs){const sg=(L.side||s.order.side||"sell")==="buy"?1:-1;s.positions.push({...L,id:L.sym+"#"+s.order.bot,bot:s.order.bot,type:"option",qty:sg*Math.round(size*1000)/1000,reducible:true})}}
 function spApplyAlt(a){
@@ -887,7 +889,7 @@ async function spModel(){
     if(!r.ok||!r.tqe)throw new Error(r.error||"no assessment");
     SP.ml={key,tq:r.tqe,h:r.health,iv:r.iv_pts,src:r.source+(r.computed_utc?" · computed "+utc(r.computed_utc):"")}}
   catch(e){if(SP.ml&&SP.ml.key===key)SP.ml={key,err:e.message}}
-  if(SP.res&&SP.res.order&&SP.st.order&&SP.ml&&SP.ml.key===key){spOrder();spML()}
+  if(SP.res&&SP.res.order&&SP.st.order&&SP.ml&&SP.ml.key===key){spOrder();spML();spExRender()}
 }
 function spFinal(o){
   const m=SP.ml||{},lock=!!(m.h&&m.h.locked),rules=lock?0:o.allowed,use=SP.useModel!==false&&!!m.tq,
@@ -918,6 +920,34 @@ function spML(){
    <span class="muted">Market health</span><b>${h?h.health+"/100"+(h.locked?" · locked":""):"–"}</b></div>
    <div class="small" style="margin-top:8px">${tq.decision==="SKIP"?`The model says the premium does not pay for the volatility it forecasts, so it blocks an order the rules would allow.`:`The model approves (expected P&amp;L above zero), so the size is set by your budget, as with rules only.`} Model estimates, not guarantees. The forecast beat a simple EWMA forecast on held-out data, but it has <b>not</b> been shown to pick profitable trades.${m.iv?` With the implied-vol slider moved, each option is repriced at its own implied vol ${m.iv>0?"+":""}${m.iv} pts before the model runs; the model and its history are unchanged.`:""}</div>
    <div class="small dim" style="margin-top:4px">Source: ${esc(m.src||"")}.</div>`}
+// "Explain in plain words": sends only the numbers already on screen; the server words them (Gemini) or uses a fixed template
+const r0=x=>Math.round(+x),r1=x=>Math.round(+x*10)/10,r2=x=>Math.round(+x*100)/100;
+function spFacts(){
+  const d=SP.res,s=SP.st,p=spPreset();
+  const f={book:p.id==="live"?"live Delta quotes, hypothetical book":"historical replay hour",book_title:p.title||"",budget:r0(d.budget),stress:r0(d.stress),
+    stress_set:d.stress_set,over_budget:d.stress>d.budget+1e-6,sum_alone:r0(d.sum_standalone),
+    bots:d.bots.slice(0,6).map(b=>({bot:b.bot,alone:r0(b.standalone_stress),share_pct:r0(b.share_of_loss*100)})),
+    market:{btc_move_pct:+s.move,iv_pts:+s.iv,hours:+s.h}};
+  if(d.order&&s.order){const o=d.order,F=spFinal(o),m=SP.ml||{};
+    f.order={bot:o.bot,requested_btc:+btc(o.requested),rules_btc:+btc(F.rules),final_btc:+btc(F.fin),decision:F.decision,decided_by:F.by,
+      stress_alone:r0(o.stress_alone),stress_with_book:r0(o.stress_full),book_alone:r0(o.stress_before)};
+    if(m.tq)f.ai={verdict:m.tq.decision,used:F.use,implied_vol_pct:r1(m.tq.implied_vol*100),forecast_vol_pct:r1(m.tq.forecast_vol*100),horizon_h:m.tq.horizon,
+      expected_pnl_per_btc:r0(m.tq.expected_pnl),loss_prob_pct:r0(m.tq.p_loss*100),paths:10000,health_locked:!!(m.h&&m.h.locked)}}
+  if(d.proposals&&d.recommended){const r=d.proposals.find(x=>x.name===d.recommended);if(r)f.fix={name:r.name,contracts_closed:r.contracts_closed,cost:r2(r.est_cost_usd),stress_after:r0(r.stress_after)}}
+  return f}
+function spExRender(){
+  const el=$("#sp-ex");if(!el||!SP.res)return;
+  if(SP.st.order&&SP.ml&&SP.ml.loading){el.innerHTML="";return}
+  const key=JSON.stringify(spFacts()),x=SP.ex;
+  if(x&&x.key===key&&x.loading){el.innerHTML=`<div class="exbox small muted">Writing a plain-English explanation of these numbers…</div>`;return}
+  if(x&&x.key===key&&x.r){const r=x.r;el.innerHTML=`<div class="exbox"><div class="row" style="justify-content:space-between"><b>In plain words</b><span class="pill ${r.source==="gemini"?"ok":"paper"}">${r.source==="gemini"?"Google Gemini · numbers checked":"fixed template"}</span></div>
+    <div style="margin-top:6px">${esc(r.text)}</div><div class="small dim" style="margin-top:6px">${esc(r.note||"")} The explanation never changes the decision.</div></div>`;return}
+  el.innerHTML=`<div style="margin-top:10px"><button class="act" id="sp-exbtn">Explain in plain words</button> <span class="small muted">${x&&x.key===key&&x.err?`<span class="neg">${esc(x.err)}</span>`:"what Sentinel checked, what it decided and why"}</span></div>`;
+  $("#sp-exbtn").onclick=async()=>{SP.ex={key,loading:true};spExRender();
+    try{const r=await (await fetch("/api/explain",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({facts:JSON.parse(key)})})).json();
+      if(SP.ex.key!==key)return;SP.ex=r.ok?{key,r}:{key,err:r.error||"could not explain"}}
+    catch(e){if(SP.ex.key===key)SP.ex={key,err:e.message}}
+    spExRender()}}
 function spLogAdd(what,before,after){SP.log.unshift({t:Date.now()/1000,book:SP.st.preset,what,budget:SP.st.budget,stress_before:before,stress_after:after,market:{btc_move_pct:SP.st.move,iv_pts:SP.st.iv,hours:SP.st.h}});SP.log=SP.log.slice(0,50);spSave()}
 function spLog(){$("#sp-log").innerHTML=SP.log.length?SP.log.map(r=>`<div class="c"><time>${new Date(r.t*1000).toLocaleTimeString()} · book ${esc(r.book)} · budget ${susd(r.budget)} · BTC ${r.market.btc_move_pct}% · IV ${r.market.iv_pts} pts · +${r.market.hours} h</time>${esc(r.what)}${r.stress_before!=null?` · stress ${susd(r.stress_before)}${r.stress_after!=null?" → "+susd(r.stress_after):""}`:""}</div>`).join(""):'<div class="c muted">No actions yet. Apply a proposal or an alternative and it is recorded here with the inputs used.</div>'}
 function spHow(){$("#sp-how").innerHTML=`<ul class="tight"><li><b>Pricing:</b> every option is repriced with Black-Scholes at its own implied vol, solved from its mark at the snapshot (the pricing v2/v3 use at admission). The market sliders move BTC, every IV and the clock, then reprice. Perpetuals move one-for-one with BTC.</li>
