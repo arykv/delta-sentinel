@@ -384,11 +384,30 @@ def monitor_view():
     return {"t": t, "spot": m["S"], "spot_source": m["source"], "health": m["health"], "books": books}
 
 
+_LIVE = {"snap": None}
+LIVE_REUSE_S = 120                       # bars are hourly; a read under 2 minutes old is served again instead of refetched
+
+
+def live_cached():
+    """The last good snapshot, at once, so the page never waits on a blank panel. Labelled as a past snapshot."""
+    snap = _LIVE["snap"]
+    if snap is None:
+        for f in (STATE / "live_cache.json", HERE / "data" / "live_cache.json"):
+            if f.exists():
+                snap = json.loads(f.read_text())
+                break
+    if not snap:
+        return {"ok": False, "error": "no snapshot yet"}
+    return dict(snap, source="last saved snapshot", provisional=True)
+
+
 def live_snapshot():
     """Current health on Delta's latest MARK:BTCUSD bars + ATM straddle from the live chain. Falls back to cache."""
     cache = STATE / "live_cache.json"
     if not cache.exists() and (HERE / "data" / "live_cache.json").exists():
         cache = HERE / "data" / "live_cache.json"
+    if _LIVE["snap"] and time.time() - _LIVE["snap"]["fetched"] < LIVE_REUSE_S:
+        return _LIVE["snap"]
     try:
         import requests
         from health import MarketHealth
@@ -424,6 +443,7 @@ def live_snapshot():
                     break
         snap = {"ok": True, "fetched": end, "bar_time": bars[-1][0], "spot": spot, "health": h,
                 "history": [{"t": t, "c": c} for t, c in bars[-24 * 7:]], "straddle": best, "source": "live Delta India API"}
+        _LIVE["snap"] = snap
         try:
             (STATE / "live_cache.json").write_text(json.dumps(snap))
         except OSError:
@@ -722,7 +742,7 @@ class H(SimpleHTTPRequestHandler):
             f = HERE / "data" / "study_summary.json"
             return self._json(json.loads(f.read_text()) if f.exists() else {"error": "not generated"})
         if u.path == "/api/live":
-            return self._json(live_snapshot())
+            return self._json(live_cached() if parse_qs(u.query).get("cached") == ["1"] else live_snapshot())
         if u.path == "/api/testnet" and (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]").lower() not in ALLOWED_HOSTS:
             return self._json({"error": "request refused: unknown host"}, 403)   # account details only for our own hosts
         if u.path == "/api/testnet":

@@ -9,6 +9,11 @@ http://localhost:8800 (paper mode, plus Delta testnet orders with your own key, 
 A trader on AlgoHub often runs several bots. Each one may size itself sensibly, but nothing checks the bots against
 each other. Two option sellers can be exposed to the same BTC move, so together they break a loss limit that neither
 breaks alone. Stops and margin act one position at a time, or only at the exchange's limit.
+Delta's own Algo Marketplace help page describes the design: "Subscriptions are isolated, so you can copy multiple
+strategies independently at once", and it recommends subscribing to several. The risk controls it lists (a trailing
+stop loss, force exit, immediate exit) all work per subscription
+([source](https://www.delta.exchange/support/solutions/articles/80001185498-how-algo-marketplace-works-on-delta-exchange),
+checked 17 Dec).
 
 ## The journey (Portfolio tab, the first screen)
 1. **Pick a book** (live Delta India quotes, or one of three real hours from our replay) and **set a risk budget**:
@@ -82,7 +87,7 @@ measuring retention, margin calls and net fees per trader against the control gr
 ```
 python3 -m venv .venv && .venv/bin/pip install numpy scipy requests
 .venv/bin/python server.py                      # http://localhost:8800
-.venv/bin/python -m unittest discover -s tests  # 140 tests
+.venv/bin/python -m unittest discover -s tests  # 142 tests
 ```
 **Testnet key:** create it yourself on Delta India's Demo account (Read + Trading, your own IP whitelisted). Either
 export `DELTA_TESTNET_API_KEY` and `DELTA_TESTNET_API_SECRET` before starting the server, or put those two

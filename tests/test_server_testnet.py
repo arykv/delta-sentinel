@@ -233,3 +233,22 @@ class CredFile(unittest.TestCase):
         os.chmod(self.path, 0o600)
         os.environ["SENTINEL_HOSTED"] = "1"
         self.assertEqual(server.testnet_creds(), (None, None, "none"))
+
+
+class LiveSnapshotCache(unittest.TestCase):
+    """The Order gate shows the last saved market snapshot at once, labelled, while the fresh read runs."""
+
+    def tearDown(self):
+        server._LIVE["snap"] = None
+
+    def test_cached_snapshot_is_labelled_provisional(self):
+        server._LIVE["snap"] = {"ok": True, "fetched": time.time() - 3600, "bar_time": 1, "source": "live Delta India API"}
+        c = server.live_cached()
+        self.assertTrue(c["ok"]); self.assertTrue(c["provisional"])
+        self.assertEqual(c["source"], "last saved snapshot")
+        self.assertEqual(server._LIVE["snap"]["source"], "live Delta India API")   # the stored snapshot is not relabelled
+
+    def test_recent_read_is_reused_not_refetched(self):
+        snap = {"ok": True, "fetched": time.time() - 10, "bar_time": 1, "source": "live Delta India API"}
+        server._LIVE["snap"] = snap
+        self.assertIs(server.live_snapshot(), snap)
