@@ -55,7 +55,9 @@ order API. Code: `precheck.py`, route in `server.py`, tests in `tests/test_prech
 
 The id store lives in one server process. Ids are kept 24 h and never evicted early: at 10,000 ids new ones are refused
 (HTTP 400, BLOCK) until old ones expire, so flooding cannot make an id be decided twice. Send `signal_ts` as well, so an
-id replayed after 24 h is refused as stale. On the hosted copy each serverless instance has
+id replayed after 24 h is refused as stale. Answers that allow nothing (BLOCK, HOLD, stale) are not stored, since
+deciding them again sends nothing. This demo endpoint has no caller authentication, so one caller could fill the shared
+store; a production deployment would authenticate callers and give each its own store and quota. On the hosted copy each serverless instance has
 its own store; a production deployment would keep it in a shared store. Tests: `tests/test_precheck.py`.
 
 ## Failure semantics: fail closed for new risk

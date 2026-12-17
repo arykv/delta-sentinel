@@ -84,6 +84,12 @@ class Precheck(unittest.TestCase):
         finally:
             precheck._SEEN_MAX = old; precheck._SEEN.clear()
 
+    def test_zero_size_answers_not_stored(self):
+        import time as _t
+        precheck._SEEN.clear()
+        r = precheck.precheck(dict(req_27oct(), signal_id="stale-1", signal_ts=_t.time() - 120), now=P["admit_27oct"]["t0"])
+        self.assertEqual(r["decision"], "BLOCK"); self.assertNotIn("stale-1", precheck._SEEN)
+
     def test_bad_signal_id_refused(self):
         with self.assertRaises(supervisor.Invalid):
             precheck.precheck(dict(req_27oct(), signal_id=""))

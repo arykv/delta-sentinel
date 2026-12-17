@@ -17,7 +17,8 @@ retry can never be decided twice or swapped for a bigger order. A bot that sends
 with BLOCK when the signal is older than `max_signal_age_s` (default 30 s, at most 300) or more than 60 s in the future.
 The id store is in this server process only. Ids are kept 24 h and never evicted early; when 10,000 are held, new ids
 are refused (fail closed). Send `signal_ts` too, so an id replayed after 24 h is refused as stale. A production
-deployment would keep the store in a shared database, per caller.
+deployment would authenticate callers and keep a store and quota per caller, so one caller cannot use up the ids
+for others. Answers that allow nothing (BLOCK, HOLD, stale) are not stored.
 
 Failure semantics are fail-closed for NEW risk: a malformed request answers HTTP 400 with decision BLOCK and
 allowed 0, and the caller must treat a timeout or any non-200 the same way. Sentinel never blocks a reduce-only order:
@@ -69,6 +70,9 @@ def precheck(req, now=None):
                 raise supervisor.Invalid("too many signal ids in the last 24 h on this server; new ids are refused "
                                          "(fail closed) until older ones expire")
     out = _check(req, now, wall)
+    if sid is not None and not out.get("allowed_btc"):
+        # nothing new may be sent, so deciding this id again later is harmless: don't spend store space on it
+        return dict(out, signal_id=sid, replayed=False)
     if sid is not None:
         out["signal_id"] = sid
         with _SEEN_LOCK:
