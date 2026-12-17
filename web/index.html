@@ -99,6 +99,7 @@ a{color:var(--stone);text-underline-offset:2px}
 .rail .st.done{color:var(--good);border-color:#24402c}.rail .st.skip{color:var(--muted);text-decoration:line-through}
 .rail .st.now{color:#0b0b0a;background:var(--acid);border-color:var(--acid)}
 .rail .nx{flex:1 1 300px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:6px}
+.vtag{display:inline-block;font:11px/1 var(--mono);color:var(--muted);border:1px solid var(--line2);padding:4px 7px;margin-bottom:8px;letter-spacing:.02em}
 .stale-x{opacity:.3;pointer-events:none;filter:grayscale(1)}
 .rec{display:grid;grid-template-columns:92px 1fr;gap:2px 10px;margin:6px 0 2px;font-size:12px}
 .rec dt{font:11px var(--mono);color:var(--muted);padding-top:1px}.rec dd{margin:0}
@@ -154,7 +155,7 @@ a{color:var(--stone);text-underline-offset:2px}
 <main id="v-replay">
   <div class="panel">
     <div class="row" style="justify-content:space-between">
-      <div><h3 id="r-title">Replay</h3><div class="small muted" id="r-sub"></div></div>
+      <div><span class="vtag">Historical replay · v2 entry gate · Delta marks</span><h3 id="r-title">Replay</h3><div class="small muted" id="r-sub"></div></div>
       <div class="row"><label class="small muted" for="win">Window</label><select id="win"></select></div>
     </div>
   </div>
@@ -208,7 +209,7 @@ a{color:var(--stone);text-underline-offset:2px}
 </main>
 
 <main id="v-evidence" class="hide">
-  <div class="panel"><h3 id="e-head">Evidence</h3><div class="lede" id="e-lede"></div><div class="small muted" id="e-sub"></div></div>
+  <div class="panel"><span class="vtag">Tests on Delta's history · the weekly replays use the earlier v2 entry gate</span><h3 id="e-head">Evidence</h3><div class="lede" id="e-lede"></div><div class="small muted" id="e-sub"></div></div>
   <div class="grid">
     <section>
       <div class="panel" id="hs-panel"><h2>Does the health lock come before bigger moves? Pre-registered, out of sample</h2><div class="small muted">Loading…</div></div>
@@ -230,7 +231,7 @@ a{color:var(--stone);text-underline-offset:2px}
 </main>
 
 <main id="v-v3" class="hide">
-  <div class="panel"><h3 id="q-head">Is the market paying you enough to take this risk?</h3><div class="lede" id="q-lede">Loading…</div><div class="row small" id="q-pills" style="margin-top:6px"></div></div>
+  <div class="panel"><span class="vtag">v3 trade check · rules + frozen volatility model · frozen 16 Dec</span><h3 id="q-head">Is the market paying you enough to take this risk?</h3><div class="lede" id="q-lede">Loading…</div><div class="row small" id="q-pills" style="margin-top:6px"></div></div>
   <div class="grid">
     <section>
       <div class="panel" id="po-panel"><h2>Paper order on live Delta quotes · nothing is sent</h2>
@@ -486,7 +487,7 @@ async function loadEvidence(){loadHealthStudy();
   $("#e-head").textContent=`${n} consecutive weeks, every one reported (17 Sep – 10 Dec 2026)`;
   $("#e-lede").innerHTML=`Against stops alone, Sentinel was better in <b>${c.vs_B_wins}</b> and worse in <b>${c.vs_B_losses}</b> of ${n} weeks: average <b class="${c.vs_B_mean>=0?"pos":"neg"}">${pp(c.vs_B_mean)}</b> per week. Worst week: Sentinel ${pct(c.worst_window)}, stops ${pct(A.B_stops.worst_window)}, no controls ${pct(A.A_unmanaged.worst_window)}.`
     +(m?` Against stops trading at the same average size (${m.size.toFixed(2)} BTC): <b class="${m.C_minus_matched_mean>=0?"pos":"neg"}">${pp(m.C_minus_matched_mean)}</b> per week, better in ${m.C_better}, worse in ${m.C_worse}.`:"");
-  $("#e-sub").textContent="Policy frozen before the run; thresholds were not tuned on these weeks. Only the 28 Nov – 9 Dec crash had been looked at beforehand.";
+  $("#e-sub").textContent="The weekly replays test the v2 entry gate (budget check plus health lock, 0.1 BTC steps), frozen before the run; thresholds were not tuned on these weeks, and only the 28 Nov – 9 Dec crash had been looked at beforehand. The current trade check is v3 (Trade quality tab). The portfolio supervisor (new on 17 Dec) is tested by the health-lock study below and the order-flow study on the Case for Delta tab.";
   echart();
   const order=["A_unmanaged","B_stops","B_matched_size","C_sentinel","C_gate_only","C_health_only","H_vol_ratio","H_shock","H_changepoint","T_vol_level","T_drawdown"];
   const label={A_unmanaged:"A · no controls",B_stops:"B · per-bot stops",B_matched_size:"B at Sentinel's average size",C_sentinel:"C · stops + full Sentinel",C_gate_only:"Sentinel: stress gate only",C_health_only:"Sentinel: health only",H_vol_ratio:"health: vol-ratio detector only",H_shock:"health: shock detector only",H_changepoint:"health: change-point only",T_vol_level:"simple rule: realised-vol threshold",T_drawdown:"simple rule: 5% account drawdown"};
