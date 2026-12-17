@@ -59,18 +59,20 @@ buy protective options further out (wings: for each option sold, the same kind 5
 straddle becomes an iron butterfly). Both appear side by side with **Use REDUCE** and **Use HEDGE**. The trader sets
 once how Sentinel picks between them:
 
-- **Auto (default).** Sentinel picks HEDGE only if all three hold, otherwise REDUCE:
+- **Auto (default).** HEDGE is preferred: it keeps the trade (and its volume on Delta) instead of cutting it. Sentinel
+  picks HEDGE whenever all three hold, and falls back to REDUCE otherwise:
   1. *It fits:* with the wings, the whole account's worst loss is within budget.
   2. *It pays for itself:* the premium the extra size brings in (the most it can ever earn) is more than the wings
      cost. Otherwise the insurance costs more than the trade it keeps.
-  3. *It is affordable:* the wings cost at most 10% of the loss budget. Wings are bought options, so the most they
+  3. *It is affordable:* the wings cost at most a quarter (25%) of the loss budget. Wings are bought options, so the most they
      can lose is that premium, and they can be sold back before expiry.
 - **Always REDUCE:** never buys wings.
 - **Always HEDGE if it fits:** takes the wings whenever rule 1 holds.
 
-On 27 Oct ($3,000 budget), Auto picks REDUCE: the extra 0.069 BTC earns at most about $142 of premium, and the wings
-cost about $144. At a $2,500 budget, Auto picks HEDGE: the extra 0.323 BTC earns up to about $664 for $144 of wings,
-and the worst loss is $2,242. HEDGE is never offered while quotes are stale, the health lock is on, or the AI check
+On the 27 Oct book, Auto picks HEDGE for every budget from $1,900 to $2,950. At $2,500 the extra 0.323 BTC earns up to
+about $664 for $144 of wings, and the worst loss is $2,242. At exactly $3,000 it picks REDUCE: the extra 0.069 BTC
+earns at most about $142 of premium, less than the $144 the wings cost, so the insurance would cost more than the
+trade it keeps. Below $1,900 the wings cost more than a quarter of the budget. HEDGE is never offered while quotes are stale, the health lock is on, or the AI check
 says skip. Wing prices are Black-Scholes model prices at the sold legs' implied vol: check the live ask before buying.
 
 ## How it works

@@ -499,7 +499,7 @@ def _choice_line(f, hw):
     if credit <= cost:
         return (f" In Auto mode Sentinel picks REDUCE: the most the extra {extra} BTC can earn is its premium, about "
                 f"{_usd(credit)}, less than the {_usd(cost)} the wings cost.")
-    return f" In Auto mode Sentinel picks REDUCE: the wings cost more than 10% of the budget, or do not fit it."
+    return f" In Auto mode Sentinel picks REDUCE: the wings cost more than a quarter of the budget."
 
 
 def answer_template(f, intent):

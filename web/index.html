@@ -1428,23 +1428,23 @@ function spXbot(){
     const arr='<div class="s2-arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></div>';
     const three=`${card("1 · Existing positions",o.stress_before,0)}${arr}${card(`2 · New order alone · ${btc(o.requested)} BTC`,o.stress_alone,0)}${arr}${card("3 · Both together",o.stress_full,!fit(o.stress_full))}`;
     const head=pend?"Checking…":F.fin>0?`Allow ${btc(F.fin)} BTC`:F.decision==="HOLD"?"Wait for fresh quotes":"Send nothing new";
-    const story=`<div class="s2-strip">${three}${arr}<div class="s2-card dec"><div class="l">4 · Sentinel's decision</div><div style="margin-top:12px"><span class="s2-badge c-${dc}">${pend?"Checking":F.decision}</span></div><div class="n">${head}</div><div class="st">Requested ${btc(o.requested)} BTC</div>${hP?`<div class="st c-HEDGE" style="margin-top:4px">Your setting picks HEDGE: keep ${btc(hw.size)} BTC + wings</div>`:""}</div></div>`;
+    const story=`<div class="s2-strip">${three}${arr}<div class="s2-card dec"><div class="l">4 · Sentinel's decision</div><div style="margin-top:12px"><span class="s2-badge c-${hP?"HEDGE":dc}">${pend?"Checking":hP?"HEDGE":F.decision}</span></div><div class="n">${hP?`Keep ${btc(hw.size)} BTC + wings`:head}</div><div class="st">${hP?`Wings ~${susd(hw.premium_paid)} · worst loss ${susd(hw.stress_after)}`:`Requested ${btc(o.requested)} BTC`}</div></div></div>`;
     const TIP={APPROVE:"The whole order fits your budget.",REDUCE:"A smaller size fits: send that.",HEDGE:"Keep the size and buy protection.",BLOCK:"Nothing new is sent.",HOLD:"Prices are too old: wait for fresh quotes."};
-    const legend=`<div class="s2-legend"><span class="s2-lab">Decision framework</span><div class="s2-pills" role="list" aria-label="Sentinel's possible answers">${["APPROVE","REDUCE","HEDGE","BLOCK","HOLD"].map(a=>`<span role="listitem" class="s2-pill p-${a}${!pend&&a===F.decision?" on":""}" title="${TIP[a]}"${!pend&&a===F.decision?' aria-current="true"':""}>${a}${a==="HEDGE"&&hedgeOn?' <i class="c-HEDGE">· second choice</i>':""}</span>`).join("")}</div></div>`;
+    const legend=`<div class="s2-legend"><span class="s2-lab">Decision framework</span><div class="s2-pills" role="list" aria-label="Sentinel's possible answers">${["APPROVE","REDUCE","HEDGE","BLOCK","HOLD"].map(a=>`<span role="listitem" class="s2-pill p-${a}${!pend&&a===(hP?"HEDGE":F.decision)?" on":""}" title="${TIP[a]}"${!pend&&a===(hP?"HEDGE":F.decision)?' aria-current="true"':""}>${a}${a==="HEDGE"&&hedgeOn&&!hP?' <i class="c-HEDGE">· second choice</i>':""}${a===F.decision&&hP?' <i>· second choice</i>':""}</span>`).join("")}</div></div>`;
     const A=(o.alternatives||[]).find(x=>!x.cuts&&x.kept_fraction==null&&!x.hedge_legs&&x.hedge_btc==null&&Math.abs(x.size-F.fin)<1e-9);
     const btn=pend?'<button type="button" class="s2-btn pri" disabled>Waiting for the AI check</button>':F.decision==="HOLD"?'<button type="button" class="s2-btn pri" data-fresh>Load fresh quotes</button>'
       :`<button type="button" class="s2-btn ${hP?"sec":"pri"} s2-use">${F.decision==="BLOCK"?"Confirm BLOCK":"Use "+F.decision}</button>`;
     const prevH=hedgeOn?'<button type="button" class="s2-btn sec s2-prev s2-ph">Preview HEDGE</button>':"";
-    const decBox=`<div class="s2-box"><span class="s2-badge c-${dc}">${pend?"Checking":F.decision}</span><h3>${head}</h3><p>${esc(pend?"The rules' answer so far is "+rulesTxt+"; the AI check can only lower it.":decWhy[0].toUpperCase()+decWhy.slice(1).replace(/\.$/,"")+".")}</p>
+    const decBox=`<div class="s2-box"><span class="s2-badge c-${dc}">${pend?"Checking":hP?"Second choice · "+F.decision:F.decision}</span><h3>${head}</h3><p>${esc(pend?"The rules' answer so far is "+rulesTxt+"; the AI check can only lower it.":decWhy[0].toUpperCase()+decWhy.slice(1).replace(/\.$/,"")+".")}</p>
       <div class="s2-stats"><div>Allowed<b>${pend?"–":btc(F.fin)+" BTC"}</b></div><div>Requested<b>${btc(o.requested)} BTC</b></div>${A&&!pend?`<div>Worst loss after<b>${susd(A.stress_after)}</b></div>`:""}</div>
       <div class="s2-btns">${btn}</div></div>`;
-    const hgBox=hedgeOn?`<div class="s2-box hg"><span class="s2-badge c-HEDGE">Second choice · HEDGE</span><h4>Second choice: HEDGE</h4><p>${hw.size>=o.requested-1e-9?`Keep the full ${btc(hw.size)} BTC order`:`Take ${btc(hw.size)} BTC instead of ${btc(F.fin)} BTC`} and buy protective options (${spTerm("wing","wings")}) about ${hw.width_pct}% further out.</p>
+    const hgBox=hedgeOn?`<div class="s2-box hg"><span class="s2-badge c-HEDGE">${hP?"Sentinel's pick · HEDGE":"Second choice · HEDGE"}</span><h4>${hP?"Sentinel's pick: HEDGE":"Second choice: HEDGE"}</h4><p>${hw.size>=o.requested-1e-9?`Keep the full ${btc(hw.size)} BTC order`:`Take ${btc(hw.size)} BTC instead of ${btc(F.fin)} BTC`} and buy protective options (${spTerm("wing","wings")}) about ${hw.width_pct}% further out.</p>
       <div class="s2-stats"><div>Wing cost<b>~${susd(hw.premium_paid)}</b></div><div>Worst loss<b>${susd(hw.stress_after)}</b></div></div>
       <div class="s2-btns">${pend?"":`<button type="button" class="s2-btn ${hP?"pri":"sec"} s2-hedge">Use HEDGE</button>`}<button type="button" class="s2-btn sec s2-prev">Preview legs</button></div></div>`:"";
     const sit=fit(o.stress_before)&&fit(o.stress_alone)&&!fit(o.stress_full)?`Each position fits your ${susd(B)} budget on its own, but together the account would lose ${susd(o.stress_full)} in the stress test, ${susd(o.stress_full-B)} over budget.`
       :!fit(o.stress_full)?`Together the account would lose ${susd(o.stress_full)} in the stress test, ${susd(o.stress_full-B)} over your ${susd(B)} budget.`:`Together the account would lose at most ${susd(o.stress_full)} in the stress test, within your ${susd(B)} budget.`;
-    const why=`<div class="s2-why"><div class="t">Why Sentinel chose ${pend?"…":F.decision}<span class="s2-tag">template · Sentinel's numbers</span></div><p>${esc(sit)}${pend?"":" "+esc(decWhy[0].toUpperCase()+decWhy.slice(1).replace(/\.$/,""))+"."}</p></div>`;
-    el.classList.remove("hide");el.innerHTML=`${lockBanner}${story}${legend}${P?spChoiceUI(P):""}<div class="s2-act${hedgeOn?"":" one"}">${decBox}${hgBox}</div>${why}`;
+    const why=`<div class="s2-why"><div class="t">Why Sentinel chose ${pend?"…":hP?"HEDGE":F.decision}<span class="s2-tag">template · Sentinel's numbers</span></div><p>${esc(sit)}${pend?"":" "+esc(hP?P.why.replace(/^Auto picks HEDGE: /,"Sentinel picks HEDGE: "):decWhy[0].toUpperCase()+decWhy.slice(1).replace(/\.$/,"")+".")}</p></div>`;
+    el.classList.remove("hide");el.innerHTML=`${lockBanner}${story}${legend}${P?spChoiceUI(P):""}<div class="s2-act${hedgeOn?"":" one"}">${hP?hgBox+decBox:decBox+hgBox}</div>${why}`;
     const ft=$("#sp-askfoot");if(ft)ft.textContent=/^v3 admission pair/.test(d.stress_set||"")?"Stress test: BTC ±5%, volatility +10 pts. Model estimate, not a forecast.":`Stress test: ${d.stress_set}. Model estimate, not a forecast.`;
     const af=$("#sp-after");if(af){af.innerHTML=`<div class="s2-lab" style="margin-top:22px">How Sentinel got there</div><div class="s2-strip">${three}</div>${hgBox}`;}
     document.querySelectorAll("#sp-xbot .s2-use,#sp-xbot .s2-prev,#sp-after .s2-prev").forEach(b=>b.onclick=spGoto("#sp-order"));
@@ -1695,14 +1695,14 @@ function spChoice(){try{const v=localStorage.getItem("sentinelChoice");return v=
 function spPick(F,hw,B){
   const O=SP.st.order||{},L=O.legs||[],sd=x=>(x.side||O.side||"sell")==="buy"?-1:1,
     per=L.reduce((t,x)=>t+sd(x)*(+(sd(x)>0?(x.bid??x.mark):(x.ask??x.mark))||0),0),
-    extra=Math.max(0,hw.size-F.fin),credit=Math.round(extra*per*100)/100,prem=hw.premium_paid,cap=0.1*B,
+    extra=Math.max(0,hw.size-F.fin),credit=Math.round(extra*per*100)/100,prem=hw.premium_paid,cap=0.25*B,
     fits=hw.stress_after<=B+1e-6,pays=credit>prem,cheap=prem<=cap,mode=spChoice();
   let pick="REDUCE",why;
   if(mode==="reduce")why="Your setting is Always REDUCE, so Sentinel sends the smaller size and buys no wings.";
   else if(mode==="hedge"){pick=fits?"HEDGE":"REDUCE";why=fits?`Your setting is HEDGE whenever it fits: the wings cost about ${susd(prem)} and keep the worst loss at ${susd(hw.stress_after)}, within your ${susd(B)} budget.`:`Your setting is HEDGE, but with the wings the worst loss would still be over your ${susd(B)} budget, so Sentinel falls back to REDUCE.`}
   else if(!fits)why=`Auto picks REDUCE: even with the wings the worst loss would be over your ${susd(B)} budget.`;
   else if(!pays)why=`Auto picks REDUCE: the most the extra ${btc(extra)} BTC can earn is its premium, about ${susd(credit)}, and the wings cost about ${susd(prem)}. Insurance would cost more than the trade it keeps.`;
-  else if(!cheap)why=`Auto picks REDUCE: the wings cost about ${susd(prem)}, more than 10% of your ${susd(B)} budget (${susd(cap)}).`;
+  else if(!cheap)why=`Auto picks REDUCE: the wings cost about ${susd(prem)}, more than a quarter of your ${susd(B)} budget (${susd(cap)}).`;
   else{pick="HEDGE";why=`Auto picks HEDGE: keeping ${btc(extra)} BTC more earns up to about ${susd(credit)} of premium, more than the ${susd(prem)} the wings cost, and the worst loss stays at ${susd(hw.stress_after)}, within your ${susd(B)} budget.`}
   return {pick,why,mode,extra,credit,prem,fits,pays,cheap}}
 const CHOICES=[["auto","Auto"],["reduce","Always REDUCE"],["hedge","Always HEDGE if it fits"]];
