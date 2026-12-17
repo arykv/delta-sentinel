@@ -347,7 +347,7 @@ body.simple .sp-ans.simple-only{display:grid}
 <main id="v-delta" class="hide">
   <div class="grid">
     <section>
-      <div class="panel" id="mk-panel"><h2>Delta's Algo Marketplace today (live from Delta's public API)</h2><div id="mk-out" class="small muted">Reading Delta's strategy list…</div></div>
+      <div class="panel" id="mk-panel"><h2>Delta's Algo Marketplace today (live from Delta's public API)</h2><div id="mk-out" class="small muted">Reading Delta's strategy list…</div><div id="mk-xray" class="small muted" style="margin-top:10px">Pricing each strategy's open positions under Sentinel's stress test…</div></div>
       <div class="panel xb" id="dc-flow"><h2>Order flow · the same order under three rules</h2><div class="small muted">Computing on the server…</div></div>
       <div class="panel" id="af-panel"><h2>Over 12 weeks · every order under each rule, Delta's recorded marks</h2><div class="small muted">Loading…</div></div>
       <div class="panel" id="co-panel"><h2>Lifetime fees · do traders who lose less keep trading longer?</h2>
@@ -1114,8 +1114,24 @@ async function loadMarket(){const el=$("#mk-out");if(!el||MK)return;MK=1;
      <p style="margin:8px 0 0">${pair}Delta's list reports every strategy on its own and has no per-trader view, so nothing on it shows when one trader's subscriptions stack the same risk. Sentinel adds up every bot a trader runs before a new order goes in.</p>
      <div class="dim" style="margin-top:6px">Source: GET ${esc(String(d.source||"").replace(/^https?:\/\//,""))} (Delta India public API, no keys) · fetched ${t} · ${d.live?"live, re-read at most every 15 minutes":"saved snapshot: Delta did not answer just now"}</div>`}
   catch(e){MK=0;el.innerHTML=`<span class="muted">Delta's strategy list is unavailable right now: ${esc(e.message)}</span>`}}
+let MX=0;
+async function loadXray(){const el=$("#mk-xray");if(!el||MX)return;MX=1;
+  try{const d=await J("/api/marketplace/xray");if(!d.ok)throw new Error(d.error||"unavailable");
+    const n=x=>Number(x).toLocaleString("en-US"),pc=x=>x==null?"–":Number(x).toFixed(2)+"%",t=d.fetched_utc?esc(d.fetched_utc.replace("T"," ").slice(0,16))+" UTC":"time not recorded";
+    const pr=d.rows.filter(r=>r.stress_loss_pct_aum!=null),lo=pr.length?Math.min(...pr.map(r=>r.stress_loss_pct_aum)):null,top=pr[0];
+    const say=pr.length?`Right now ${n(d.with_positions)} of ${n(d.strategies)} live strategies hold open positions, and ${pr.length===d.with_positions?(pr.length===1?"it":"all "+n(pr.length)):n(pr.length)+" of them"} would lose more than ${Math.floor(lo)}% of ${pr.length===1?"its":"their"} capital in Sentinel's stress test (largest: <b>${esc(top.name)}</b>, ${fmt(top.stress_loss_usd,2)} or ${pc(top.stress_loss_pct_aum)} of its AUM). A trader copying several adds these up; Sentinel checks the sum before each order.`:`Right now none of the ${n(d.strategies)} live strategies has an open position Sentinel could price, so there is no stress loss to show.`;
+    const hist=r=>{const a=(r.history||{})["30d"],b=(r.history||{})["90d"],p=[];
+      if(a&&a.roi_pct!=null)p.push(`30d ROI ${pc(a.roi_pct)}; worst 7-day window ${pc(a.worst_7d_window_pct)}`);if(b&&b.roi_pct!=null)p.push(`90d ROI ${pc(b.roi_pct)}; worst week ${pc(b.worst_week_pct)}`);return p.join("<br>")||"–"};
+    const row=r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td class="n">${n(r.subscribers)}</td><td class="n">${r.aum_usd==null?"–":"$"+Number(r.aum_usd).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td>`
+      +(r.stress_loss_usd!=null?`<td class="n neg">${fmt(r.stress_loss_usd,2)}</td><td class="n neg">${pc(r.stress_loss_pct_aum)}</td>`:`<td colspan="2" class="muted">${r.positions?"not priced: "+esc((r.not_priced||[]).join("; ")):"no positions open"}</td>`)
+      +`<td class="small">${hist(r)}</td></tr>`;
+    el.classList.remove("muted");
+    el.innerHTML=`<h3 style="margin:6px 0">Sentinel X-ray of every live strategy</h3><p style="margin:0 0 6px">${say}</p>
+     <div style="overflow-x:auto"><table><thead><tr><th>Strategy</th><th>Type</th><th class="n">Subscribers</th><th class="n">AUM</th><th class="n">Stress loss</th><th class="n">% of AUM</th><th>Delta's live record (ROI on 1,000 USD)</th></tr></thead><tbody>${d.rows.map(row).join("")}</tbody></table></div>
+     <div class="dim" style="margin-top:6px">Stress set: ${esc(d.stress_set)}; loss from current mark, unrealised P&amp;L not counted. Positions and AUM from Delta's strategy list, prices from Delta's public tickers, ROI history from Delta's live_analytics (30d daily, 90d weekly buckets) · fetched ${t} · ${d.live?"live, re-read at most every 15 minutes":"saved snapshot: Delta did not answer just now"}</div>`}
+  catch(e){MX=0;el.innerHTML=`<span class="muted">Sentinel X-ray unavailable right now: ${esc(e.message)}</span>`}}
 async function loadDelta(){
-  loadFlow();loadMarket();
+  loadFlow();loadMarket();loadXray();
   if(!DC){DC=await J("/api/delta_case");if(DC.error){$("#dc-note").textContent=DC.error;return}
     const o=DC.policies.map(r=>`<option value="${esc(r.key)}">${esc(r.label)}</option>`).join("");$("#dc-a").innerHTML=o;$("#dc-b").innerHTML=o;
     $("#dc-a").value="A_unmanaged";$("#dc-b").value="E_v3_tqe";["#dc-a","#dc-b","#dc-n"].forEach(k=>$(k).oninput=renderDelta);

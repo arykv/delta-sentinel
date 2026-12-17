@@ -810,6 +810,9 @@ class H(SimpleHTTPRequestHandler):
         if u.path == "/api/marketplace":                   # Delta's public strategy list (GET, no keys): live, cached 15 min, else snapshot
             import marketplace
             return self._json(marketplace.view())
+        if u.path == "/api/marketplace/xray":              # each live strategy's open positions under Sentinel's stress set (GET, no keys)
+            import xray
+            return self._json(xray.view())
         if u.path == "/api/study":
             f = HERE / "data" / "study_summary.json"
             return self._json(json.loads(f.read_text()) if f.exists() else {"error": "not generated"})

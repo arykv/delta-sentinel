@@ -1,0 +1,28 @@
+{
+ "what": "Linear quantile regression (tau=0.99) of |BTC close(t+24h)/close(t)-1| on features from hourly candles <= t",
+ "fitted_on": "data/btc_1h.json train split 2025-10-30 17:00 to 2026-08-12 17:00",
+ "prereg": "research/audit2/adaptive_stress.md",
+ "evidence": "research/audit2/out/adaptive_stress.json",
+ "tau": 0.99,
+ "horizon_h": 24,
+ "lookback_h": 168,
+ "features": [
+  "intercept",
+  "abs_r_1h",
+  "rv_6h",
+  "rv_24h",
+  "rv_168h",
+  "range_24h",
+  "abs_move_24h"
+ ],
+ "coefficients": [
+  0.021388968669810285,
+  -0.20025654514498809,
+  -0.283942952998452,
+  0.16893450573072974,
+  0.3488737452664077,
+  0.8427092350400438,
+  -0.5239813156866829
+ ],
+ "verdict": "FAIL"
+}

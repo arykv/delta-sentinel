@@ -120,6 +120,11 @@ figures are not on the dashboard.
 - **QLIKE, plainly:** for each forecast, x = actual variance ÷ forecast variance, and the loss is x − ln x − 1. The loss
   is 0 when the forecast is exact, and it punishes under-forecast risk more than over-forecast risk.
 - **Did the stress number bound real losses? Usually; it failed in the crash (pre-registered, `research/audit2/stress_coverage.py`).** In every hour the continuous v3 run held options (475 hours, 8 trades, 28 Sep–3 Dec, 0 skipped), the frozen book's real loss over the next 24 h, from Delta's recorded marks, stayed within Sentinel's stress estimate in 94.53% of hours (95% CI 86.02–100%, day blocks); over 4 h, 98.95% (96.55–100%). All 26 breaches at 24 h are one episode (windows starting 2 Dec 08:00–3 Dec 09:00 UTC; at the worst hour BTC fell 14.33% and the legs' IVs rose 79.60–107.76 pts), with losses of up to 4.888 times the estimate. With BTC inside ±5% and no leg's IV up more than 10 pts there were 0 breaches. The unmanaged book (2,026 hours, 46 trades): 95.90% (92.98–98.43%) at 24 h, 83 breaches in 8 episodes, every one with BTC beyond ±5%. Stops are ignored (the book is frozen), and the stress set is a two-point shock with no stated probability, so there is no nominal target (`research/audit2/out/stress_coverage.json`).
+- **Can a learned shock replace the fixed ±5%? Not yet: our pre-registered test FAILED (`research/audit2/adaptive_stress.md`).**
+  A linear quantile model of the next-24 h BTC move (99th percentile, six candle features, fitted on 30 Oct 2025–12 Aug 2026,
+  tested on 2,919 held-out hours to 13 Dec 2026) covered 95.72% of hours vs 91.09% for the fixed 5%, and 91.10% vs 68.49%
+  in the top-10% volatility hours, but its average shock was 6.60%, above the pre-registered 5.00% (and 5.50%) width bar.
+  Not wired into decisions. It reacts after a crash starts (2–3 Dec: 1 of 26 hours covered).
 
 ## 6. What is genuinely out of sample
 - **Model parameters:** every training target ends before 17 Sep 2026, so the 12-week forecast scores use parameters
@@ -163,7 +168,7 @@ The frozen v3 and its forward test must not change, so these defects stay. Each 
 
 ## 8. Reproduce
 ```
-.venv/bin/python -m unittest discover -s tests          # 197 tests
+.venv/bin/python -m unittest discover -s tests          # 203 tests
 .venv/bin/python research/audit2/build_evidence.py      # rebuilds data/corrected_evidence.json
 .venv/bin/python build_supervisor_presets.py            # rebuilds the 3 historical books; prints logged vs recomputed stress
 ```

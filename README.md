@@ -99,7 +99,7 @@ All historical replays, not live results. Full figures and caveats: [FINAL_EVIDE
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.9 or newer
 .venv/bin/python server.py                      # http://localhost:8800
-.venv/bin/python -m unittest discover -s tests  # 197 tests
+.venv/bin/python -m unittest discover -s tests  # 203 tests
 ```
 **Testnet key:** create it on Delta India's Demo account (Read + Trading, your own IP whitelisted). Export
 `DELTA_TESTNET_API_KEY` and `DELTA_TESTNET_API_SECRET`, or put those two `NAME=value` lines in
