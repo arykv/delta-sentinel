@@ -596,7 +596,7 @@ body.simple .sp-lock .act{background:#15161a;border:1px solid #33343b;border-rad
 #v-how .hw-stage .act:active{transform:translateY(2px);box-shadow:none}
 #v-how .hw-stage .act:focus-visible{outline:3px solid var(--hs-yellow,#ffce00);outline-offset:2px}
 #v-how .hw-stage .act:disabled{opacity:.6;cursor:default}
-#v-how .hw-note{font:400 14px/1.5 "Lato",Arial,sans-serif;color:rgba(255,255,255,.88);margin:14px 0 0;max-width:820px}
+#v-how .hw-note{font:400 14px/1.5 "Lato",Arial,sans-serif;color:#fff;margin:14px 0 0;max-width:820px}
 #v-how .hw-stage pre.receipt{background:#fff;color:var(--hs-ink,#2d2c2b);border:0;border-radius:12px;padding:16px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:16px!important}
 #v-how .hw-card{background:var(--hs-paper,#f9f4f2);border-radius:16px;padding:40px}
 #v-how .hw-card .card{background:#fff}
@@ -2684,6 +2684,13 @@ table.hm td,table.hm th{border-bottom-color:#fff}
 
 body button.pri,body.simple button.pri{background:var(--hs-blue);color:#fff;border:2px solid transparent;border-radius:32px;box-shadow:var(--hs-lip)}body button.pri:hover{background:var(--hs-blue-h)}
 body button.act{border-radius:24px;font-family:"Lato",Arial,sans-serif}
+
+/* contrast fixes (WCAG AA on the light theme) */
+:root{--dim:#67635e}body.simple{--dim:#63605d}
+.tm-line{color:var(--hs-cap)!important}.tm-uid{color:var(--hs-cap)!important}
+.s2-arr{color:var(--hs-cap)!important}
+.rail .st.now{color:#fff!important}
+.xbbox.dec.d-REDUCE{background:var(--hs-yellow)!important}.xbbox.dec.d-REDUCE,.xbbox.dec.d-REDUCE *{color:var(--hs-ink)!important}
 </style>
 </body>
 </html>
