@@ -134,6 +134,10 @@ body.simple:not(.det) #sp-verdict:not(.err):not(.ld){display:none}
   body.simple header{padding:0 12px;gap:0 6px}body.simple .brand{min-height:44px}body.simple .mode{display:none}
   body.simple .vsw{order:1;margin-left:auto}body.simple nav{order:2;min-height:44px;flex:0 1 auto;min-width:0}body.simple .more{order:3}
   body.simple nav button,body.simple .more>button{padding:0 8px;font-size:13px}}
+#sp-hook{font:650 25px/1.25 var(--sans);letter-spacing:-.015em;margin:0 0 6px;color:var(--ink);text-transform:none}
+.sp-intro{font-size:15px;font-weight:450;line-height:1.4;margin:0;color:var(--muted)}
+.xbbox.dec .sp-next{margin-top:10px;padding:6px 12px;font-size:13px}
+@media(max-width:700px){#sp-hook{font-size:21px}body.simple .xbrow .xbbox.dec{order:-1;flex-basis:100%}body.simple .xbrow .xbop{display:none}}
 .sp-ask{font-size:15px;margin:0 0 10px}.sp-ask .dim{font-size:12.5px}
 .sp-ans{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0 0}
 body.simple .sp-ans.simple-only{display:grid}
@@ -167,7 +171,7 @@ body.simple .sp-ans.simple-only{display:grid}
 <main id="v-sup" class="hide">
   <div class="panel" id="sp-top" style="border-color:#2b3a52">
     <div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div style="max-width:880px"><h3 class="simple-only" style="font-size:18px;margin-bottom:0;line-height:1.35">Before a bot's order goes in, Sentinel tests your whole account against your loss budget and gives one clear answer.</h3><h3 class="adv" style="font-size:18px;margin-bottom:4px">Sentinel supervises all your trading bots as one portfolio.</h3>
+      <div style="max-width:880px"><h2 id="sp-hook" class="simple-only hide" aria-live="polite"></h2><h3 class="simple-only sp-intro">Before a bot's order goes in, Sentinel tests your whole account against your loss budget and gives one clear answer.</h3><h3 class="adv" style="font-size:18px;margin-bottom:4px">Sentinel supervises all your trading bots as one portfolio.</h3>
         <div class="muted adv">Two bots can each look safe on their own while together they break your risk limit. Pick a book, set your budget, move the market: every risk number below is recomputed on the server from the positions shown (on a historical book, the AI verdict is the one the frozen v3 run logged at that hour). Paper only: nothing here sends an order. The option orders shown are previews of the Delta bodies; this prototype's testnet connection sends only BTCUSD perpetual orders, from the Order gate tab.</div></div>
       <div class="row"><span id="sp-kind" class="adv"></span><button class="act" id="sp-reset" title="Restore the chosen book and default settings">Reset demo</button></div>
     </div>
@@ -573,7 +577,7 @@ body.simple .sp-ans.simple-only{display:grid}
       <div class="panel" id="pc-panel"><h2>The pre-trade check, as an API: <code>POST /api/v1/precheck</code></h2>
         <div class="small muted">What the Algo Marketplace would call before a bot's order reaches Delta. In: the account's positions, the new order, the trader's budget. Out: APPROVE, REDUCE, BLOCK or HOLD with the size allowed and the reason. A timeout or error means send nothing new (fail closed for new risk); reduce-only exits never go through it. The budget rule and the market-health lock (read from a cache computed once per hourly bar; if that lookup fails, the lock layer says so and does not block); the AI check takes seconds and stays a separate layer. Contract: <code>docs/PRECHECK_API.md</code>.</div>
         <div id="pc-load" class="small" style="margin-top:8px"></div>
-        <div class="row" style="margin-top:10px"><button class="act pri" id="pc-go">Send the 27 Oct order to the API</button><span class="small muted">Real HTTP call to this server; nothing goes to Delta.</span></div>
+        <div class="row" style="margin-top:10px"><button class="act pri" id="pc-go">Send the 27 Oct order to the API</button><button class="act" id="pc-nokey">Send it without the API key</button><span class="small muted">Real HTTP call to this server; nothing goes to Delta. The hosted demo requires the header <code>X-Sentinel-Key: sentinel-demo-2026</code> (a public demo key, shown on purpose; a real deployment gives each platform its own). Without it the answer is HTTP 401 and BLOCK.</span></div>
         <pre id="pc-out" class="receipt hide" style="margin-top:8px;max-height:320px;overflow:auto"></pre></div>
       <div class="panel" id="bm-panel"><h2>Break it: <span id="bm-h">1,000</span> bot signals, 15% faulty</h2>
         <div class="small muted">A seeded generator writes bot signals for two replay books (27 Oct, budget $3,000; 1 Dec crash week, budget $4,000). About 15% carry a fault: a duplicate retry, a retry with a bigger size, a stale signal, a fat-finger size, a burst that breaks the budget only together, or a broken body. <b>The signals are synthetic; every check is the real precheck code</b>: each signal goes through <code>precheck.precheck()</code>, the function behind <code>POST /api/v1/precheck</code>, on this server. Nothing goes to Delta. The same seed gives the same signals and decisions; only the timings change.</div>
@@ -1080,10 +1084,11 @@ async function loadFlow(){loadAdmissionStudy();coInit();
       </tbody></table></div>`).join("")
      +`<div class="small dim" style="margin-top:8px">Rules only: the AI check can still turn an order into BLOCK (Portfolio tab). These are ${rows.length} books, not a rate: the supervisor's volume effect over months is not measured yet; that is what the pilot measures. The 12-week numbers below are for the v2/v3 entry gates, which cut volume by ${DC&&DC.headline?DC.headline.volume_given_up_pct+"%":"most"}.</div>`}
   catch(e){el.dataset.done="";el.innerHTML=`<h2>Order flow · the same order under three rules</h2><div class="small neg">${esc(e.message)}</div>`}}
+const PC_DEMO_KEY="sentinel-demo-2026";   // a public demo key, shown on purpose; a real deployment issues one key per platform
 async function pcTry(){const o=$("#pc-out");o.classList.remove("hide");o.textContent="Sending…";
   try{const p=(await J("/api/sup/presets")).presets.find(x=>x.id==="admit_27oct");if(!p)throw new Error("27 Oct book unavailable");
     const body={positions:p.positions,S0:p.S0,t0:p.t0,budget:3000,order:p.order},t=performance.now();
-    const r=await fetch("/api/v1/precheck",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    const r=await fetch("/api/v1/precheck",{method:"POST",headers:{"Content-Type":"application/json",...(pcTry.nokey?{}:{"X-Sentinel-Key":PC_DEMO_KEY})},body:JSON.stringify(body)});
     const d=await r.json(),ms=Math.round(performance.now()-t);
     o.textContent=`HTTP ${r.status} · round trip ${ms} ms from this browser\n\n`+JSON.stringify(d,null,1)}
   catch(e){o.textContent="Request failed: "+e.message+". A platform would treat this as BLOCK (send nothing new)."}}
@@ -1093,7 +1098,7 @@ async function pcLoad(){const el=$("#pc-load");if(el.dataset.done)return;el.data
     el.innerHTML=`<b>Measured</b> (${esc(L.generated_utc)}, ${esc(L.machine)}): one client p50 <b>${a.p50_ms} ms</b>, p95 <b>${a.p95_ms} ms</b>, ${Math.round(a.throughput_per_s)} checks/s · four clients at once p50 ${b.p50_ms} ms, p95 ${b.p95_ms} ms. Localhost round trips; a production service would run several processes. Script: <code>research/audit2/precheck_load.py</code>.`}
   catch(e){el.dataset.done="";el.innerHTML=`<span class="muted">Load test: ${esc(e.message)}</span>`}}
 async function loadHow(){
-  pcLoad();$("#pc-go").onclick=pcTry;
+  pcLoad();$("#pc-go").onclick=()=>{pcTry.nokey=0;pcTry()};$("#pc-nokey").onclick=()=>{pcTry.nokey=1;pcTry()};
   const el=$("#how-speed");if(el.dataset.done)return;el.dataset.done=1;
   try{const p=(await J("/api/sup/presets")).presets.find(x=>x.id==="live"&&!x.error&&x.order);if(!p)throw new Error("live book unavailable right now");
     const d=await J("/api/sup/eval?q="+encodeURIComponent(JSON.stringify({positions:p.positions,S0:p.S0,t0:p.t0,budget:p.budget||3000,market:{move_pct:0,iv_pts:0,hours:0},stress:{set:"admission",dS_pct:5,dv_pts:10},order:p.order})));
@@ -1126,7 +1131,7 @@ async function loadXray(){const el=$("#mk-xray");if(!el||MX)return;MX=1;
       +(r.stress_loss_usd!=null?`<td class="n neg">${fmt(r.stress_loss_usd,2)}</td><td class="n neg">${pc(r.stress_loss_pct_aum)}</td>`:`<td colspan="2" class="muted">${r.positions?"not priced: "+esc((r.not_priced||[]).join("; ")):"no positions open"}</td>`)
       +`<td class="small">${hist(r)}</td></tr>`;
     el.classList.remove("muted");
-    el.innerHTML=`<h3 style="margin:6px 0">Sentinel X-ray of every live strategy</h3><p style="margin:0 0 6px">${say}</p>
+    el.innerHTML=`<h3 style="margin:6px 0">Strategy nutrition label: Sentinel X-ray of every live strategy</h3><div class="small dim" style="margin:0 0 4px">What a copier should see before subscribing: stress loss on today's open positions, plus Delta's own 30- and 90-day record with the worst week. Our Round 1 proposal promised this label; it is now built on live Delta data.</div><p style="margin:0 0 6px">${say}</p>
      <div style="overflow-x:auto"><table><thead><tr><th>Strategy</th><th>Type</th><th class="n">Subscribers</th><th class="n">AUM</th><th class="n">Stress loss</th><th class="n">% of AUM</th><th>Delta's live record (ROI on 1,000 USD)</th></tr></thead><tbody>${d.rows.map(row).join("")}</tbody></table></div>
      <div class="dim" style="margin-top:6px">Stress set: ${esc(d.stress_set)}; loss from current mark, unrealised P&amp;L not counted. Positions and AUM from Delta's strategy list, prices from Delta's public tickers, ROI history from Delta's live_analytics (30d daily, 90d weekly buckets) · fetched ${t} · ${d.live?"live, re-read at most every 15 minutes":"saved snapshot: Delta did not answer just now"}</div>`}
   catch(e){MX=0;el.innerHTML=`<span class="muted">Sentinel X-ray unavailable right now: ${esc(e.message)}</span>`}}
@@ -1286,7 +1291,7 @@ function spPayBox(sel,legs,tag,none){
     catch(e){body.innerHTML=`<span class="neg">${esc(e.message)}</span>`}}}
 function spXbot(){
   const el=$("#sp-xbot"),d=SP.res,s=SP.st;if(!el||!d)return;
-  if(!s.order||!d.order){el.classList.add("hide");el.innerHTML="";return}
+  if(!s.order||!d.order){el.classList.add("hide");el.innerHTML="";const hk=$("#sp-hook");if(hk)hk.classList.add("hide");return}
   const o=d.order,F=spFinal(o),B=d.budget,fit=v=>v<=B+1e-6,names=[...new Set(d.bots.map(b=>b.bot))];
   const bookK=names.length===1?`${names[0]} · open positions alone`:names.length?`Open book · ${names.length} bots`:"Open book (empty)";
   const box=(k,v,ok,sub)=>`<div class="xbbox${ok?"":" over"}"><div class="k">${esc(k)}</div><div class="v" style="color:${ok?css("--good"):css("--bad")}">${susd(v)}</div><div class="s ${ok?"pos":"neg"}">${ok?"✓ within your "+susd(B):"✗ over by "+susd(v-B)}</div>${sub?`<div class="s muted">${sub}</div>`:""}</div>`;
@@ -1309,10 +1314,11 @@ function spXbot(){
     <div class="nums"><div><span class="small muted">Wings cost about</span><b>${susd(hw.premium_paid)}</b><span class="small dim">model price</span></div>
      <div><span class="small muted">Worst loss in the test then</span><b>${susd(hw.stress_after)}</b><span class="small ${hw.stress_after<=B+1e-6?"pos":"neg"}">${hw.stress_after<=B+1e-6?"✓ within your "+susd(B):"✗ over your "+susd(B)}</span></div></div>
     <div class="small dim">A preview: this demo does not buy the wings. Show details lists the exact legs.</div></div>`:"";
-  el.classList.remove("hide");
+  el.classList.remove("hide");{const hk=$("#sp-hook");if(hk){hk.textContent=head;hk.classList.remove("hide")}}
   const legs=s.order.legs||[],sd=legs.length&&legs.every(l=>(l.side||s.order.side||"sell")==="sell")?"sell":legs.every(l=>(l.side||s.order.side)==="buy")?"buy":"trade";
-  el.innerHTML=`${lockBanner}<div class="sp-ask simple-only"><b>${esc(o.bot)}</b> asks to ${sd} <b>${btc(o.requested)} BTC</b> of options <span class="dim">(${legs.map(l=>esc(l.sym)).join(" + ")})</span></div>
-   <div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="font-size:17px;margin:0">${esc(head)}</h3><span class="small muted">${spTerm("stress","stress loss")} (worst loss in the test) · ${esc(d.stress_set)}</span></div>
+  el.innerHTML=`${lockBanner}<div class="sp-ask simple-only"><b>${esc(o.bot)}</b> asks to ${sd} <b>${btc(o.requested)} BTC</b> of options <span class="dim" title="${legs.map(l=>esc(l.sym)).join(" + ")}">(${legs.map(l=>l.K!=null&&l.kind?`a $${(+l.K).toLocaleString("en-US")} ${l.kind==="C"?"call":"put"}`:esc(l.sym)).join(" and ")})</span></div>
+   ${spSimpleUI()?`<div class="small muted" title="Stress set: ${esc(d.stress_set)}">${spTerm("stress","Stress test")}: ${/^v3 admission pair/.test(d.stress_set||"")?"what the account would lose if BTC moved 5% up or down and option prices jumped (volatility +10 points)":esc(d.stress_set)}.</div>`:""}
+   <div class="row${spSimpleUI()?" hide":""}" style="justify-content:space-between;align-items:baseline"><h3 style="font-size:17px;margin:0">${esc(head)}</h3><span class="small muted">${spTerm("stress","stress loss")} (worst loss in the test) · ${esc(d.stress_set)}</span></div>
    <div class="xbrow">${box(bookK,o.stress_before,fit(o.stress_before),"")}<div class="xbop">+</div>
     ${box(`${o.bot} · new order alone (${btc(o.requested)} BTC)`,o.stress_alone,fit(o.stress_alone),"")}<div class="xbop">→</div>
     ${box("Both in one account",o.stress_full,fit(o.stress_full),off>1?`${susd(off)} less than the two added up: part offsets`:"repriced together: they lose in the same scenario, so nothing offsets")}<div class="xbop">→</div>
@@ -1377,7 +1383,9 @@ function spRail(){const el=$("#sp-rail");if(!el||!SP.res)return;
   else if(cur===3){nx="Each action is recorded: what the trader did, what Sentinel detected, the decision, why, and what was done.";go=["Download receipts",()=>{$("#sp-dl").click()}]}
   else nx=`Walk-through done${fixSkip?" (no fix was needed after this move)":""}. <b>Reset demo</b> runs it again.`;
   el.innerHTML=st.map((x,i)=>`<span class="st ${i===cur?"now":x[2]?"skip":x[1]?"done":""}">${x[1]&&!x[2]&&i!==cur?"✓ ":""}${x[0]}</span>`).join("")+`<span class="nx"><span>${nx}</span>${go?'<button class="act pri" id="sp-go" style="padding:4px 10px;font-size:12px">'+go[0]+'</button>':""}</span>`;
-  if(go)$("#sp-go").onclick=go[1]}
+  if(go)$("#sp-go").onclick=go[1];
+  const tl=document.querySelector("#sp-xbot .xbbox.dec");if(tl){const old=tl.querySelector(".sp-next");if(old)old.remove();
+    if(spSimpleUI()&&cur===0&&o&&go){const b=document.createElement("button");b.className="act pri sp-next";b.type="button";b.textContent=go[0];b.onclick=go[1];tl.appendChild(b);const g=$("#sp-go");if(g)g.classList.add("hide")}}}
 // one line for a receipt's Why: each bot's signed part of the loss in the scenario that sets the stress (server numbers, negative = offsets)
 function spBotLine(d){const L=d.per_bot_loss;if(!L||!L.length||!(d.stress>0))return "";
   return `Under the loss test (${d.worst_scenario}) the book loses ${susd(d.stress)}: `+L.map(b=>`${b.bot} ${susd(b.loss_usd)} (${b.share_pct}%)`).join(", ")+".";}

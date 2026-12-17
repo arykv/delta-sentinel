@@ -70,7 +70,7 @@ health reading is not from the same day: the two are shown together only to show
 | `STALE_SIGNAL` | `signal_ts` too old or in the future: BLOCK, nothing else runs |
 | `BAD_REQUEST` | HTTP 400 (malformed request, or the id store is full) |
 | `SIGNAL_ID_CONFLICT` | HTTP 409 (same `signal_id`, different body) |
-| `UNAUTHORIZED` | HTTP 401: the server was started with `SENTINEL_PRECHECK_KEY` and the `X-Sentinel-Key` header is missing or wrong (BLOCK). Without that variable, as on the public demo, no key is asked for |
+| `UNAUTHORIZED` | HTTP 401: the server was started with `SENTINEL_PRECHECK_KEY` and the `X-Sentinel-Key` header is missing or wrong (BLOCK). The hosted demo requires the public demo key `sentinel-demo-2026`; a local server started without the variable asks for none |
 
 `hedge` appears when the order does not fit in full and the supervisor finds a hedge that keeps more size within budget:
 `wings` (for every option the order sells, buy the same kind 1.5 to 5% further out) and, when the loss is one-sided,

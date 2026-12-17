@@ -62,6 +62,8 @@ the reason.
 - **Idempotent `signal_id`:** the same id and body returns the stored answer; the same id with a changed body
   returns **HTTP 409** with BLOCK.
 - **Stale `signal_ts`:** an old signal is blocked with `allowed_btc: 0`.
+- **API key:** set `SENTINEL_PRECHECK_KEY` and every call needs header `X-Sentinel-Key`; a wrong or missing key gets HTTP 401
+  and BLOCK. The hosted demo has it on with the public demo key `sentinel-demo-2026` (How it works has both buttons).
 - Measured on 17 Dec (one Python process on the team laptop, localhost, other jobs running): p50 13.1 ms, p95
   18.7 ms before the health layer and the hedge search; p50 14.0 ms, p95 40.8 ms after (`research/audit2/precheck_load.py`,
   [docs/PRECHECK_API.md](docs/PRECHECK_API.md)).
