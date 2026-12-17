@@ -156,91 +156,99 @@ body.simple .sp-ans.simple-only{display:grid}
 @media(max-width:700px){.sp-ans{grid-template-columns:minmax(0,1fr);gap:4px}.sp-ans .a{display:flex;gap:10px;align-items:baseline;padding:6px 10px}.sp-ans .a b{flex:0 0 auto}.sp-ans .a span{margin-top:0}.sp-hedge .nums{gap:10px 20px}}
 .detrow{gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 20px}body.simple .detrow.simple-only{display:flex}
 
-/* ===== Simple view: the user's mockups (.claude/design/laptop.svg, phone.svg) ===== */
-body.simple{--bg:#0e1520;--panel:#141e2a;--panel2:#141e2b;--line:#2a3949;--line2:#2b3a4a;--ink:#eef3f8;--muted:#9cabbc;--dim:#8796a8;background:#0e1520;color:#eef3f8;font-family:Arial,system-ui,-apple-system,"Segoe UI",sans-serif}
-body.simple header{background:#0e1520;border-bottom:1px solid #263241}
-body.simple .brand{font:700 20px/1 Arial,sans-serif;align-items:center;gap:12px}
-body.simple .brand::before{content:"D";width:28px;height:28px;border-radius:8px;background:#1cc7a5;color:#061117;font:700 17px/28px Arial,sans-serif;text-align:center;align-self:center}
-body.simple nav button{font-family:Arial,sans-serif;font-size:16px;color:#9cabbc}
-body.simple nav button.on{color:#73e2ca;border-bottom-color:#1cc7a5}
+/* ===== Simple view (Juice reference, juice8 desktop / juice3 phone): minimal, one answer ===== */
+body.simple{--bg:#0d0e11;--panel:#15161a;--panel2:#15161a;--line:#26272d;--line2:#26272d;--ink:#ededf0;--muted:#8b8d96;--dim:#8b8d96;--ok:#3ecf8e;--rd:#f5a524;--hg:#4c8dff;--bk:#f2555a;--hd:#8b8d96;background:#0d0e11;color:#ededf0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+body.simple header{background:#0d0e11;border-bottom:1px solid #1d1e23}
+body.simple .brand{font:650 14px/1 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;align-items:center;gap:10px}
+body.simple .brand::before{content:"";width:12px;height:12px;background:none;border:2px solid #ededf0;border-radius:2px;transform:rotate(45deg)}
+body.simple nav button{font-size:14px;color:#8b8d96;border-bottom:0!important;border-radius:8px;padding:6px 12px!important;margin:0 2px}
+body.simple nav button.on{color:#ededf0;background:#1c1d22;box-shadow:inset 0 0 0 1px #2a2b31}
 body.simple .mode .pill{display:none}
-.qpill{border:1px solid #304252;background:#172331;border-radius:17px;padding:7px 16px;font:14px Arial,sans-serif;color:#9cabbc;white-space:nowrap}
+.qpill{border:1px solid #26272d;background:#15161a;border-radius:999px;padding:6px 12px;font-size:12.5px;color:#8b8d96;white-space:nowrap}
+.qpill::before{content:"●";color:#3ecf8e;margin-right:6px;font-size:10px}
 body.simple .qpill.simple-only:not(.hide){display:inline-block}
-body.simple .panel{background:#141e2a;border-color:#2a3949;border-radius:13px}
+body.simple .panel{background:#15161a;border-color:#26272d;border-radius:12px}
 body.simple #sp-top,body.simple #sp-xbot{background:none;border:0;padding:0;box-shadow:none}
 body.simple #sp-xbot{margin-bottom:0}
 body.simple #sp-hook,body.simple .sp-intro{display:none!important}
-.s2-eyebrow{font:700 14px/1 Arial,sans-serif;letter-spacing:2px;color:#5dd8bd;margin:10px 0 16px}
-.s2-h1{font:700 39px/1.18 Arial,sans-serif;letter-spacing:-.01em;margin:0;color:#eef3f8;max-width:1360px}
-.s2-sub{font:18px/1.45 Arial,sans-serif;color:#9cabbc;margin:12px 0 0}
-body.simple .spctl{display:flex;flex-wrap:wrap;gap:20px;margin-top:26px}
-body.simple .spctl>label{font:16px/1.3 Arial,sans-serif;color:#eef3f8}
-body.simple .spctl>label:not(.adv):not(.hide){background:#141e2b;border:1px solid #2b3a4a;border-radius:10px;padding:10px 16px}
-body.simple .spctl label.wide{flex:0 1 430px;grid-column:auto}
-body.simple .spctl>label[title]:not(.adv){flex:0 1 310px}
-body.simple .spctl label b{font:700 17px Arial,sans-serif;color:#eef3f8}
-body.simple .spctl select{background:#141e2b;border:0;color:#eef3f8;font:16px Arial,sans-serif;padding:2px 0}
-body.simple input[type=range]{accent-color:#32c4a7}
-body.simple #sp-reset{background:#172331;border:1px solid #344656;border-radius:8px;color:#eef3f8}
-.s2-strip{display:flex;align-items:stretch;gap:12px;margin-top:26px}
-.s2-card{flex:1 1 0;min-width:0;background:#141e2a;border:1px solid #2a3949;border-radius:13px;padding:18px 18px 16px}
-.s2-card.dec{flex:1.2 1 0}
-.s2-card .l{font:16px/1.3 Arial,sans-serif;color:#a4b2c0}
-.s2-card .n{font:700 31px/1.1 Arial,sans-serif;font-variant-numeric:tabular-nums;margin-top:14px;color:#eef3f8}
-.s2-card .st{font:17px/1.35 Arial,sans-serif;margin-top:12px}
-.s2-ok{color:#73e2ca}.s2-bad{color:#ff8f80}.s2-amb{color:#ffc66e}
-.s2-card.over,.s2-card.d-BLOCK,.s2-card.d-HOLD{background:#1d1a22;border-color:#8f534d}
-.s2-card.over .n,.s2-card.d-BLOCK .n,.s2-card.d-HOLD .n,.s2-card.d-BLOCK .st,.s2-card.d-HOLD .st{color:#ff8f80}
-.s2-card.d-REDUCE{background:#201e1b;border-color:#d2953b}.s2-card.d-REDUCE .n,.s2-card.d-REDUCE .st{color:#ffc66e}
-.s2-card.d-APPROVE{background:#111f24;border-color:#236f67}.s2-card.d-APPROVE .n,.s2-card.d-APPROVE .st{color:#73e2ca}
-.s2-card .sp-next{margin-top:12px;background:#23b896;color:#061117;border:0;border-radius:8px;font:700 14px Arial,sans-serif;padding:9px 14px}
-.s2-arr{align-self:center;font-size:28px;color:#9cabbc}.s2-arr .v,.s2-short,.s2-phlab,.s2-hedge .compact{display:none}
-.s2-pills{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
-.s2-pills .k{font:15px Arial,sans-serif;color:#9cabbc;margin-right:8px}
-.s2-pill{border:1px solid #304152;border-radius:19px;padding:9px 20px;font:15px Arial,sans-serif;color:#9cabbc}
-.s2-pill.on.d-REDUCE{background:#66471e;border-color:#d29a4c;color:#ffc66e}
-.s2-pill.on.d-APPROVE{background:#113a33;border-color:#278f7e;color:#73e2ca}
-.s2-pill.on.d-BLOCK,.s2-pill.on.d-HOLD{background:#4a2723;border-color:#8f534d;color:#ff8f80}
-.s2-pill.alt{background:#111f24;border-color:#278f7e;color:#73e2ca}
-.s2-hedge{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:26px;background:#111f24;border:1px solid #236f67;border-radius:13px;padding:20px 22px}
-.s2-hedge .t{font:700 17px Arial,sans-serif;color:#73e2ca}
-.s2-hedge p{margin:8px 0 0;font:16px/1.5 Arial,sans-serif;color:#9cabbc}
-.s2-btns{display:flex;gap:10px;flex:0 0 auto}
-.s2-btn{border-radius:8px;padding:11px 18px;font:700 14px Arial,sans-serif;cursor:pointer}
-body.simple .s2-btn.pri,body.simple .s2-card .sp-next{background:#23b896;color:#061117;border:0}
-body.simple #sp-top>.row>div:first-child{max-width:none;flex:1 1 auto}.s2-btn.sec{background:#172331;color:#eef3f8;border:1px solid #344656;font-weight:400}
-.s2-why{margin-top:26px;background:#121b25;border-left:4px solid #36c1a5;padding:18px 22px 4px}
-.s2-why .t,body.simple #sp-ask h2{font:700 14px Arial,sans-serif;color:#73e2ca;letter-spacing:.02em;text-transform:uppercase;margin:0}
-.s2-why p{margin:10px 0 0;font:16px/1.5 Arial,sans-serif;color:#9cabbc}
-body.simple #sp-ask{margin:0 0 18px;background:#121b25;border:0;border-left:4px solid #36c1a5;border-radius:0;padding:16px 22px 18px}
-body.simple #sp-ask .askq{background:#141e2b;border:1px solid #2b3a4a;border-radius:10px;color:#eef3f8;padding:8px 12px;flex:1 1 320px;font:15px Arial,sans-serif}
-body.simple #sp-ask .act{background:#172331;border:1px solid #344656;border-radius:8px;color:#eef3f8}
-body.simple #sp-ask button[type=submit]{background:#23b896;color:#061117;border:0;font-weight:700}
-body.simple .sp-lock{background:#141e2a;border-color:#2a3949;border-radius:13px;margin:22px 0 0}
-body.simple .sp-lock .act{background:#172331;border:1px solid #344656;border-radius:8px;color:#eef3f8}
+body.simple:not(.det) #sp-railbox{display:none!important}
+body.simple #sp-top>.row>div:first-child{max-width:none;flex:1 1 auto}
+.s2-h1{font:600 38px/1.18 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em;margin:18px 0 0;color:#ededf0;max-width:1100px}
+.s2-sub{font-size:17px;line-height:1.5;color:#8b8d96;margin:12px 0 0}
+body.simple #sp-reset{background:#15161a;border:1px solid #26272d;border-radius:8px;color:#ededf0;margin-top:18px}
+body.simple .spctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:28px;background:#15161a;border:1px solid #26272d;border-radius:12px;padding:14px 18px}
+body.simple .spctl>label,body.simple .spctl>label>span{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+body.simple .spctl>label{font-size:14px;line-height:1.3;color:#8b8d96;background:none;border:0;padding:0}
+body.simple .spctl label.wide{flex:1 1 420px;grid-column:auto}body.simple .spctl label.wide>span{display:none}
+body.simple .spctl>label[title]:not(.adv){flex:0 1 420px;flex-direction:row;align-items:center;gap:14px}
+body.simple .spctl>label[title] input{flex:1 1 160px}
+body.simple .spctl label b{font:600 20px Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#ededf0;font-variant-numeric:tabular-nums;margin-left:6px}
+body.simple .spctl select{background:#1c1d22;border:1px solid #2a2b31;border-radius:999px;color:#ededf0;font-size:14px;padding:7px 12px}
+body.simple input[type=range]{accent-color:#ededf0}
+.s2-n0{display:inline}body.simple .s2-n0{display:none}
+.s2-strip{display:flex;align-items:stretch;gap:10px;margin-top:24px}
+.s2-card{flex:1 1 0;min-width:0;background:#15161a;border:1px solid #26272d;border-radius:12px;padding:16px 18px;position:relative;overflow:hidden}
+.s2-card .l,.s2-lab{font:600 11.5px/1.3 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8b8d96}
+.s2-card .n{font:600 32px/1.1 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:16px;color:#ededf0}
+.s2-card .st{font-size:14px;margin-top:8px;color:#8b8d96}.s2-card .st.ok{color:#3ecf8e}.s2-card .st.bad{color:#f2555a}
+.s2-card.over{box-shadow:inset 0 2px 0 #f2555a}
+.s2-bar{height:3px;background:#24252b;border-radius:2px;margin-top:12px}.s2-bar i{display:block;height:100%;border-radius:2px;background:#3ecf8e}.s2-card.over .s2-bar i{background:#f2555a}
+.s2-arr{align-self:center;color:#5d5f67;font-size:15px}.s2-arr .v{display:none}
+.s2-badge{display:inline-flex;align-items:center;gap:6px;font:650 12px/1 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.04)}
+.s2-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.c-APPROVE{color:#3ecf8e}.c-REDUCE{color:#f5a524}.c-HEDGE{color:#4c8dff}.c-BLOCK{color:#f2555a}.c-HOLD,.c-pending{color:#8b8d96}
+.s2-card.dec .n{font-size:28px;margin-top:12px}
+.s2-legend{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:28px}
+.s2-pills{display:flex;flex-wrap:wrap;gap:6px}
+.s2-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #26272d;border-radius:999px;padding:5px 11px;font-size:12px;color:#8b8d96}
+.s2-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
+.s2-pill.on{background:#1c1d22;border-color:#3a3b42;color:#ededf0}.s2-pill.on::before{opacity:1}
+.s2-pill i{font-style:normal}.s2-pill.p-APPROVE::before{background:#3ecf8e}.s2-pill.p-REDUCE::before{background:#f5a524}.s2-pill.p-HEDGE::before{background:#4c8dff}.s2-pill.p-BLOCK::before{background:#f2555a}.s2-pill.p-HOLD::before{background:#8b8d96}
+.s2-act{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:12px}
+.s2-act.one{grid-template-columns:minmax(0,1fr)}
+.s2-box{background:#15161a;border:1px solid #26272d;border-radius:12px;padding:20px 22px}
+.s2-box h3{font:600 30px/1.15 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:-.02em;margin:12px 0 0;color:#ededf0;font-variant-numeric:tabular-nums}
+.s2-box h4{font:600 21px/1.2 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:12px 0 0;color:#4c8dff}
+.s2-box p{margin:8px 0 0;color:#8b8d96;font-size:14.5px;line-height:1.5}
+.s2-stats{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:16px;padding:12px 14px;background:#111215;border-radius:10px}
+.s2-stats div{font-size:12.5px;color:#8b8d96}.s2-stats b{display:block;margin-top:3px;font:600 17px Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#ededf0;font-variant-numeric:tabular-nums}
+.s2-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.s2-btn{border-radius:9px;padding:10px 18px;font:600 14px Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;cursor:pointer}
+body.simple .s2-btn.pri{background:#ededf0;color:#0d0e11;border:0}body.simple .s2-btn.pri:disabled{opacity:.5;cursor:default}
+body.simple .s2-btn.sec{background:#15161a;color:#ededf0;border:1px solid #33343b}
+.s2-why{margin-top:14px;background:#15161a;border:1px solid #26272d;border-bottom:0;border-radius:12px 12px 0 0;padding:20px 22px 4px}
+.s2-why .t{font:600 17px Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#ededf0}.s2-why p{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:#a9abb3}
+.s2-tag{white-space:nowrap;font:500 11px Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#8b8d96;border:1px solid #2a2b31;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+body.simple #sp-ask{margin:0;background:#15161a;border:1px solid #26272d;border-top:0;border-bottom:0;border-radius:0;padding:10px 22px 6px}
+body.simple #sp-ask h2{font:600 13px Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#8b8d96;letter-spacing:.06em;text-transform:uppercase;margin:6px 0 0}
+body.simple #sp-ask .askq{background:#111215;border:1px solid #2a2b31;border-radius:9px;color:#ededf0;padding:9px 12px;flex:1 1 300px;font-size:14px}
+body.simple #sp-ask .act{background:#15161a;border:1px solid #2a2b31;border-radius:999px;color:#c9cad0}
+body.simple #sp-ask button[type=submit]{background:#ededf0;color:#0d0e11;border:0;border-radius:9px;font-weight:600}
+body.simple #sp-ask .exbox{background:#111215;border-left:2px solid #3a3b42}
+.s2-foot{font-size:12px;color:#6f717a;background:#15161a;border:1px solid #26272d;border-top:0;border-radius:0 0 12px 12px;padding:8px 22px 16px;margin-bottom:24px}
+body.simple .s2-foot.simple-only:empty{display:none}
+body.simple .sp-lock{background:#15161a;border:1px solid #26272d;border-radius:12px;margin:22px 0 0}
+body.simple .sp-lock .act{background:#15161a;border:1px solid #33343b;border-radius:8px;color:#ededf0}
+#sp-after{display:none}.s2-ph{display:none}
 @media(max-width:700px){
- body.simple .brand{font-size:16px}body.simple .brand::before{width:23px;height:23px;line-height:23px;font-size:14px;border-radius:7px}
- .qpill{font-size:11px;padding:4px 10px}
- .s2-eyebrow{font-size:11px;letter-spacing:1.5px;margin:4px 0 12px}.s2-h1{font-size:24px;line-height:1.17}.s2-sub{font-size:13px}
- body.simple .spctl{gap:8px;margin-top:18px}body.simple .spctl>label:not(.adv):not(.hide){flex:1 1 100%;padding:8px 12px}
- .s2-strip{flex-direction:column;gap:0;margin-top:16px}
- .s2-card{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:10px 13px;border-radius:11px}
- .s2-card .l{font-size:12px;grid-column:1/-1}.s2-card .n{font-size:22px;margin-top:6px}.s2-card .st{font-size:12px;margin:0;align-self:center;text-align:right}
- .s2-card .sp-next{grid-column:1/-1}
- .s2-arr{font-size:14px;line-height:1;padding:3px 0;text-align:center}.s2-arr .h,.s2-long,.s2-pills,.s2-hedge .full,.s2-hedge .s2-prev{display:none}.s2-arr .v,.s2-short{display:inline}
- .s2-phlab{display:block;font:11px Arial,sans-serif;color:#9cabbc;margin:18px 0 6px}
- .s2-hedge{margin-top:0;padding:12px 13px;border-radius:11px;gap:10px}.s2-hedge .compact{display:block}.s2-hedge .t{font-size:13px}.s2-hedge p{font-size:12px;margin-top:4px}
- .s2-btn{padding:8px 12px;font-size:12px}
- body.simple header{flex-wrap:wrap;row-gap:0;padding-top:8px}
- body.simple .brand{font-size:15px;gap:8px;min-height:36px}body.simple .vsw{margin-left:auto;order:1}body.simple .vsw button{font-size:11px;padding:3px 7px}
- body.simple .qpill.simple-only:not(.hide){order:0;font-size:10px;padding:3px 8px;margin-left:6px}
- body.simple nav{order:2;flex:1 1 auto;min-height:38px}body.simple nav button{font-size:14px;padding:0 6px}body.simple .more{order:3;min-height:38px}body.simple .more>button{font-size:14px}
- body.simple #sp-top{position:relative}body.simple #sp-top>.row{display:block}body.simple #sp-reset{position:absolute;top:0;right:0;padding:3px 8px;font-size:11px}
- body.simple .spctl>label{font-size:12px}body.simple .spctl select{font-size:13px}body.simple .spctl label b{font-size:13px}
- body.simple .spctl>label[title]:not(.adv){flex-direction:row;align-items:center;gap:12px}body.simple .spctl>label[title] input{flex:1 1 auto;min-width:0}
- .s2-strip{margin-top:12px}.s2-card{padding:8px 13px}.s2-card .n{margin-top:2px}.s2-arr{padding:2px 0}
- body.simple #sp-xbot:not(.hide){display:flex;flex-direction:column}body.simple #sp-xbot>*{order:2}body.simple #sp-xbot>.s2-strip{order:0}body.simple #sp-xbot>.sp-lock{order:1;margin-top:12px}
- .s2-why{padding:14px 14px 2px}.s2-why p{font-size:14px}body.simple #sp-ask{padding:12px 14px 14px}
+ body.simple header{flex-wrap:wrap;row-gap:4px;padding-top:8px}body.simple .brand{font-size:13px;min-height:34px}
+ body.simple .qpill.simple-only:not(.hide){order:0;font-size:10.5px;padding:4px 9px;margin-left:auto}
+ body.simple .vsw{order:1;margin-left:8px}body.simple .vsw button{font-size:11px;padding:3px 7px}
+ body.simple nav{order:2;flex:1 1 100%;min-height:40px;background:#15161a;border:1px solid #26272d;border-radius:10px;padding:3px;justify-content:space-between;margin-bottom:6px}
+ body.simple nav button{flex:1 1 auto;font-size:13px;padding:6px 4px!important}body.simple .more{order:3;display:none!important}
+ .s2-h1{font-size:24px;margin-top:30px}body.simple .brand{letter-spacing:.08em}
+ #sp-xbot .s2-act>.s2-box>p{display:none}.s2-stats{gap:6px 18px;flex-wrap:nowrap;justify-content:space-between}.s2-stats b{font-size:15px;white-space:nowrap}.s2-stats div{min-width:0}.s2-sub{font-size:14px}
+ body.simple #sp-top{position:relative}body.simple #sp-top>.row{display:block}body.simple #sp-reset{position:absolute;top:-2px;right:0;margin:0;padding:3px 8px;font-size:11px}
+ body.simple .spctl{flex-direction:column;align-items:stretch;gap:12px;padding:12px 14px;margin-top:18px}
+ body.simple .spctl>label[title]:not(.adv),body.simple .spctl label.wide{flex:1 1 auto}body.simple .spctl select{font-size:12.5px;width:100%}
+ #sp-xbot .s2-strip,#sp-xbot .s2-legend,#sp-xbot .s2-act>.s2-box.hg{display:none}
+ .s2-act{grid-template-columns:minmax(0,1fr);margin-top:16px}.s2-box{padding:16px}.s2-box h3{font-size:26px}
+ .s2-ph{display:inline-flex}
+ body.simple #sp-xbot:not(.hide){display:flex;flex-direction:column}body.simple #sp-xbot>*{order:2}body.simple #sp-xbot>.s2-act{order:0}body.simple #sp-xbot>.sp-lock{order:1;margin-top:12px}
+ .s2-why{padding:16px 16px 2px}body.simple #sp-ask{padding:8px 16px 6px}.s2-foot{padding:8px 16px 14px}
+ body.simple #sp-after:not(:empty){display:block}
+ #sp-after .s2-strip{flex-direction:column;gap:0;margin-top:10px}#sp-after .s2-arr{text-align:center;padding:4px 0}#sp-after .s2-arr .h{display:none}#sp-after .s2-arr .v{display:inline}
+ #sp-after .s2-card .n{font-size:26px;margin-top:8px}#sp-after .s2-box.hg{margin-top:14px}
 }
 </style>
 </head>
@@ -260,13 +268,13 @@ body.simple .sp-lock .act{background:#172331;border:1px solid #344656;border-rad
 <main id="v-sup" class="hide">
   <div class="panel" id="sp-top" style="border-color:#2b3a52">
     <div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div style="max-width:880px"><div class="simple-only s2-eyebrow">ACCOUNT RISK SUPERVISOR</div><h1 class="simple-only s2-h1">Each bot passes its own check. Together they can break your loss limit.</h1><p class="simple-only s2-sub">Sentinel checks the whole account before <span class="s2-short">the order reaches Delta.</span><span class="s2-long">any bot's order reaches Delta, then chooses the safest action within your budget.</span></p><h2 id="sp-hook" class="simple-only hide" aria-live="polite"></h2><h3 class="simple-only sp-intro">Before a bot's order goes in, Sentinel tests your whole account against your loss budget and gives one clear answer.</h3><h3 class="adv" style="font-size:18px;margin-bottom:4px">Sentinel supervises all your trading bots as one portfolio.</h3>
+      <div style="max-width:880px"><h1 class="simple-only s2-h1">Each bot passes its own check. Together they can break your loss limit.</h1><p class="simple-only s2-sub">Sentinel checks the whole account before any bot's order reaches Delta.</p><h2 id="sp-hook" class="simple-only hide" aria-live="polite"></h2><h3 class="simple-only sp-intro">Before a bot's order goes in, Sentinel tests your whole account against your loss budget and gives one clear answer.</h3><h3 class="adv" style="font-size:18px;margin-bottom:4px">Sentinel supervises all your trading bots as one portfolio.</h3>
         <div class="muted adv">Two bots can each look safe on their own while together they break your risk limit. Pick a book, set your budget, move the market: every risk number below is recomputed on the server from the positions shown (on a historical book, the AI verdict is the one the frozen v3 run logged at that hour). Paper only: nothing here sends an order. The option orders shown are previews of the Delta bodies; this prototype's testnet connection sends only BTCUSD perpetual orders, from the Order gate tab.</div></div>
       <div class="row"><span id="sp-kind" class="adv"></span><button class="act" id="sp-reset" title="Restore the chosen book and default settings">Reset demo</button></div>
     </div>
     <div class="spctl">
       <label class="wide"><span>1 · Book</span><select id="sp-preset"></select></label>
-      <label title="Your budget: the most you accept losing in the stress test. Sentinel keeps the whole account's stress loss at or under it."><span>2 · Your risk budget <b id="sv-bud">$3,000</b></span><input type="range" id="sp-bud" min="500" max="10000" step="100" value="3000"></label>
+      <label title="Your budget: the most you accept losing in the stress test. Sentinel keeps the whole account's stress loss at or under it."><span><i class="s2-n0" style="font-style:normal">2 · </i>Your risk budget <b id="sv-bud">$3,000</b></span><input type="range" id="sp-bud" min="500" max="10000" step="100" value="3000"></label>
       <label class="adv"><span>3 · Market now: BTC <b id="sv-mv">0%</b></span><input type="range" id="sp-mv" min="-20" max="20" step="0.5" value="0"></label>
       <label class="adv"><span>Implied vol change <b id="sv-iv">+0 pts</b></span><input type="range" id="sp-iv" min="-20" max="40" step="1" value="0"></label>
       <label class="adv"><span>Hours passed <b id="sv-h">0 h</b></span><input type="range" id="sp-h" min="0" max="72" step="1" value="0"></label>
@@ -279,7 +287,7 @@ body.simple .sp-lock .act{background:#172331;border:1px solid #344656;border-rad
   </div>
   <div class="panel xb hide" id="sp-xbot"></div>
   <div class="panel xb simple-only hide" id="sp-sbook" aria-live="polite"></div>
-  <div id="sp-askslot" class="simple-only"></div>
+  <div id="sp-askslot" class="simple-only"></div><div id="sp-askfoot" class="simple-only s2-foot"></div><div id="sp-after" class="simple-only"></div>
   <div class="panel simple-only" id="sp-railbox"></div>
   <div class="detrow simple-only"><button type="button" class="act" id="sp-det" aria-expanded="false">Show details</button><span class="small muted">Market sliders, the AI check and its model card, other choices, order previews, the stress grid, positions and receipts.</span></div>
   <div class="grid">
@@ -1366,7 +1374,7 @@ function spRender(){
 function spQPill(){const el=$("#sp-qpill");if(!el)return;const L=(SP.presets||[]).find(p=>p.id==="live"&&p.t0);
   if(!L){el.textContent=SP.liveErr?"Paper mode · live quotes unavailable":"Paper mode";el.classList.remove("hide");return}
   const m=Math.max(0,Math.round((Date.now()/1000-L.t0)/60)),ph=window.matchMedia&&matchMedia("(max-width:700px)").matches;
-  el.textContent=ph?`Paper · quotes ${m}m`:`Paper mode · Live quotes · ${m} min ago`;el.title=`Latest Delta India quotes: ${utc(L.t0)}`;el.classList.remove("hide")}
+  el.textContent=ph?`Paper · ${m}m`:`Paper mode · Live Delta quotes · ${m} min ago`;el.title=`Latest Delta India quotes: ${utc(L.t0)}`;el.classList.remove("hide")}
 setInterval(()=>{try{spQPill()}catch(e){}},30000);
 function spSimple(){spQPill();const el=$("#sp-sbook"),d=SP.res,s=SP.st;if(!el||!d)return;
   const has=!!(s.order&&d.order);el.classList.toggle("hide",has);if(has){el.innerHTML="";return}
@@ -1387,7 +1395,9 @@ function spPayBox(sel,legs,tag,none){
     catch(e){body.innerHTML=`<span class="neg">${esc(e.message)}</span>`}}}
 function spXbot(){
   const el=$("#sp-xbot"),d=SP.res,s=SP.st;if(!el||!d)return;
-  if(!s.order||!d.order){el.classList.add("hide");el.innerHTML="";const hk=$("#sp-hook");if(hk)hk.classList.add("hide");return}
+  const clr=()=>{const a=$("#sp-after"),f=$("#sp-askfoot");if(a)a.innerHTML="";if(f)f.textContent=""};
+  if(!s.order||!d.order){el.classList.add("hide");el.innerHTML="";const hk=$("#sp-hook");if(hk)hk.classList.add("hide");clr();return}
+  if(!spSimpleUI())clr();
   const o=d.order,F=spFinal(o),B=d.budget,fit=v=>v<=B+1e-6,names=[...new Set(d.bots.map(b=>b.bot))];
   const bookK=names.length===1?`${names[0]} · open positions alone`:names.length?`Open book · ${names.length} bots`:"Open book (empty)";
   const box=(k,v,ok,sub)=>`<div class="xbbox${ok?"":" over"}"><div class="k">${esc(k)}</div><div class="v" style="color:${ok?css("--good"):css("--bad")}">${susd(v)}</div><div class="s ${ok?"pos":"neg"}">${ok?"✓ within your "+susd(B):"✗ over by "+susd(v-B)}</div>${sub?`<div class="s muted">${sub}</div>`:""}</div>`;
@@ -1411,25 +1421,31 @@ function spXbot(){
      <div><span class="small muted">Worst loss in the test then</span><b>${susd(hw.stress_after)}</b><span class="small ${hw.stress_after<=B+1e-6?"pos":"neg"}">${hw.stress_after<=B+1e-6?"✓ within your "+susd(B):"✗ over your "+susd(B)}</span></div></div>
     <div class="small dim">A preview: this demo does not buy the wings. Show details lists the exact legs.</div></div>`:"";
   if(spSimpleUI()){
-    const st=(v)=>fit(v)?`<span class="s2-ok"><span class="s2-long">Worst loss · within budget</span><span class="s2-short">Within budget</span></span>`:`<span class="s2-bad"><span class="s2-long">Over budget by ${susd(v-B)}</span><span class="s2-short">Over by ${susd(v-B)}</span></span>`;
+    const pend=F.pending,dc=pend?"pending":F.decision,pct=v=>Math.max(2,Math.min(100,v/B*100)).toFixed(1);
+    const card=(l,v,over)=>`<div class="s2-card${over?" over":""}"><div class="l">${l}</div><div class="n">${susd(v)}</div><div class="st ${fit(v)?"ok":"bad"}">${fit(v)?"✓ Within budget":"⚠ Over by "+susd(v-B)}</div><div class="s2-bar" aria-hidden="true"><i style="width:${pct(v)}%"></i></div></div>`;
     const arr='<div class="s2-arr" aria-hidden="true"><span class="h">→</span><span class="v">↓</span></div>';
-    const card=(l,v,cls,tip)=>`<div class="s2-card${cls}"${tip?` title="${tip}"`:""}><div class="l">${l}</div><div class="n">${susd(v)}</div><div class="st">${st(v)}</div></div>`;
-    const dw=F.pending?"Checking…":F.decision,allow=F.pending?`Provisional: ${esc(rulesTxt)}`:F.fin>0?`Allow ${btc(F.fin)} BTC<span class="s2-long"> · requested ${btc(o.requested)} BTC</span>`:`Nothing new<span class="s2-long"> · requested ${btc(o.requested)} BTC</span>`;
-    const legsTip=esc(`${o.bot}: ${(s.order.legs||[]).map(l=>l.K!=null&&l.kind?`$${(+l.K).toLocaleString("en-US")} ${l.kind==="C"?"call":"put"} (${l.sym})`:l.sym).join(" + ")}`);
-    const story=`<div class="s2-strip">${card("Open positions alone",o.stress_before,"",esc(bookK))}${arr}${card(`<span class="s2-long">New order alone</span><span class="s2-short">New order</span> · ${btc(o.requested)} BTC`,o.stress_alone,"",legsTip)}${arr}${card(`<span class="s2-long">Both in one account</span><span class="s2-short">Combined account</span>`,o.stress_full,fit(o.stress_full)?"":" over","")}${arr}
-      <div class="s2-card dec d-${F.pending?"pending":F.decision}" aria-live="polite"><div class="l">Sentinel decides</div><div class="n">${dw}</div><div class="st">${allow}</div></div></div>`;
-    const others=["APPROVE","REDUCE","BLOCK","HOLD"].filter(a=>F.pending||a!==F.decision);
-    const pills=`<div class="s2-pills" role="list" aria-label="Sentinel's possible answers"><span class="k">DECISION</span>${F.pending?"":`<span role="listitem" class="s2-pill on d-${F.decision}" aria-current="true" title="${esc(decWhy)}">${F.decision}</span>`}${hedgeOn?'<span role="listitem" class="s2-pill alt" title="Keep the full size and buy protective options">HEDGE · SECOND CHOICE</span>':""}${others.map(a=>`<span role="listitem" class="s2-pill" title="${{APPROVE:"send the whole order",REDUCE:"send a smaller size that fits",BLOCK:"send nothing new",HOLD:"wait: prices are too old"}[a]}">${a}</span>`).join("")}</div>`;
-    const hedge=hedgeOn?`<div class="s2-phlab">SECOND CHOICE</div><div class="s2-hedge"><div><div class="t"><span class="full">SECOND CHOICE · HEDGE</span><span class="compact">HEDGE · Keep ${btc(hw.size)} BTC</span></div>
-      <p class="full">Keep the full ${btc(hw.size)} BTC order and buy protective options (${spTerm("wing","wings")}) ${hw.width_pct}% further out. Wings cost about ${susd(hw.premium_paid)} (model price).<br>Worst loss ${susd(hw.stress_after)} vs your ${susd(B)} budget.</p>
-      <p class="compact">Wings about ${susd(hw.premium_paid)} · worst loss ${susd(hw.stress_after)}</p></div>
-      <div class="s2-btns"><button type="button" class="s2-btn pri s2-use">Use ${F.decision}</button><button type="button" class="s2-btn sec s2-prev">Preview</button></div></div>`:"";
-    const sit=fit(o.stress_before)&&fit(o.stress_alone)&&!fit(o.stress_full)?`Both positions are safe alone, but together the account reaches ${susd(o.stress_full)}, ${susd(o.stress_full-B)} above your ${susd(B)} budget.`
-      :!fit(o.stress_full)?`Together the account reaches ${susd(o.stress_full)}, ${susd(o.stress_full-B)} above your ${susd(B)} budget.`:`Together the account's worst loss is ${susd(o.stress_full)}, within your ${susd(B)} budget.`;
-    const why=F.pending?"":`<div class="s2-why"><div class="t">Why Sentinel chose ${F.decision}</div><p>${esc(sit)} ${esc(decWhy[0].toUpperCase()+decWhy.slice(1).replace(/\.$/,""))}.</p>
-      <p class="small" style="font-size:14px;margin-bottom:12px" title="Stress set: ${esc(d.stress_set)}">${/^v3 admission pair/.test(d.stress_set||"")?"Stress test: BTC ±5% · volatility +10 pts":"Stress test: "+esc(d.stress_set)} · illustrative model, not a forecast</p></div>`;
-    el.classList.remove("hide");el.innerHTML=`${lockBanner}${story}${pills}${hedge}${why}`;
-    el.querySelectorAll(".s2-use,.s2-prev").forEach(b=>b.onclick=spGoto("#sp-order"));
+    const three=`${card("1 · Existing positions",o.stress_before,0)}${arr}${card(`2 · New order alone · ${btc(o.requested)} BTC`,o.stress_alone,0)}${arr}${card("3 · Both together",o.stress_full,!fit(o.stress_full))}`;
+    const head=pend?"Checking…":F.fin>0?`Allow ${btc(F.fin)} BTC`:F.decision==="HOLD"?"Wait for fresh quotes":"Send nothing new";
+    const story=`<div class="s2-strip">${three}${arr}<div class="s2-card dec"><div class="l">4 · Sentinel's decision</div><div style="margin-top:12px"><span class="s2-badge c-${dc}">${pend?"Checking":F.decision}</span></div><div class="n">${head}</div><div class="st">Requested ${btc(o.requested)} BTC</div></div></div>`;
+    const TIP={APPROVE:"The whole order fits your budget.",REDUCE:"A smaller size fits: send that.",HEDGE:"Keep the size and buy protection.",BLOCK:"Nothing new is sent.",HOLD:"Prices are too old: wait for fresh quotes."};
+    const legend=`<div class="s2-legend"><span class="s2-lab">Decision framework</span><div class="s2-pills" role="list" aria-label="Sentinel's possible answers">${["APPROVE","REDUCE","HEDGE","BLOCK","HOLD"].map(a=>`<span role="listitem" class="s2-pill p-${a}${!pend&&a===F.decision?" on":""}" title="${TIP[a]}"${!pend&&a===F.decision?' aria-current="true"':""}>${a}${a==="HEDGE"&&hedgeOn?' <i class="c-HEDGE">· second choice</i>':""}</span>`).join("")}</div></div>`;
+    const A=(o.alternatives||[]).find(x=>!x.cuts&&x.kept_fraction==null&&!x.hedge_legs&&x.hedge_btc==null&&Math.abs(x.size-F.fin)<1e-9);
+    const btn=pend?'<button type="button" class="s2-btn pri" disabled>Waiting for the AI check</button>':F.decision==="HOLD"?'<button type="button" class="s2-btn pri" data-fresh>Load fresh quotes</button>'
+      :`<button type="button" class="s2-btn pri s2-use">${F.decision==="BLOCK"?"Confirm BLOCK":"Use "+F.decision}</button>`;
+    const prevH=hedgeOn?'<button type="button" class="s2-btn sec s2-prev s2-ph">Preview HEDGE</button>':"";
+    const decBox=`<div class="s2-box"><span class="s2-badge c-${dc}">${pend?"Checking":F.decision}</span><h3>${head}</h3><p>${esc(pend?"The rules' answer so far is "+rulesTxt+"; the AI check can only lower it.":decWhy[0].toUpperCase()+decWhy.slice(1).replace(/\.$/,"")+".")}</p>
+      <div class="s2-stats"><div>Allowed<b>${pend?"–":btc(F.fin)+" BTC"}</b></div><div>Requested<b>${btc(o.requested)} BTC</b></div>${A&&!pend?`<div>Worst loss after<b>${susd(A.stress_after)}</b></div>`:""}</div>
+      <div class="s2-btns">${btn}${prevH}</div></div>`;
+    const hgBox=hedgeOn?`<div class="s2-box hg"><span class="s2-badge c-HEDGE">Second choice · HEDGE</span><h4>Second choice: HEDGE</h4><p>Keep the full ${btc(hw.size)} BTC order and buy protective options (${spTerm("wing","wings")}) about ${hw.width_pct}% further out.</p>
+      <div class="s2-stats"><div>Wing cost<b>~${susd(hw.premium_paid)}</b></div><div>Worst loss<b>${susd(hw.stress_after)}</b></div></div>
+      <div class="s2-btns"><button type="button" class="s2-btn sec s2-prev">Preview HEDGE</button></div></div>`:"";
+    const sit=fit(o.stress_before)&&fit(o.stress_alone)&&!fit(o.stress_full)?`Each position fits your ${susd(B)} budget on its own, but together the account would lose ${susd(o.stress_full)} in the stress test, ${susd(o.stress_full-B)} over budget.`
+      :!fit(o.stress_full)?`Together the account would lose ${susd(o.stress_full)} in the stress test, ${susd(o.stress_full-B)} over your ${susd(B)} budget.`:`Together the account would lose at most ${susd(o.stress_full)} in the stress test, within your ${susd(B)} budget.`;
+    const why=`<div class="s2-why"><div class="t">Why Sentinel chose ${pend?"…":F.decision}<span class="s2-tag">template · Sentinel's numbers</span></div><p>${esc(sit)}${pend?"":" "+esc(decWhy[0].toUpperCase()+decWhy.slice(1).replace(/\.$/,""))+"."}</p></div>`;
+    el.classList.remove("hide");el.innerHTML=`${lockBanner}${story}${legend}<div class="s2-act${hedgeOn?"":" one"}">${decBox}${hgBox}</div>${why}`;
+    const ft=$("#sp-askfoot");if(ft)ft.textContent=/^v3 admission pair/.test(d.stress_set||"")?"Stress test: BTC ±5%, volatility +10 pts. Model estimate, not a forecast.":`Stress test: ${d.stress_set}. Model estimate, not a forecast.`;
+    const af=$("#sp-after");if(af){af.innerHTML=`<div class="s2-lab" style="margin-top:22px">How Sentinel got there</div><div class="s2-strip">${three}</div>${hgBox}`;}
+    document.querySelectorAll("#sp-xbot .s2-use,#sp-xbot .s2-prev,#sp-after .s2-prev").forEach(b=>b.onclick=spGoto("#sp-order"));
     return}
   el.classList.remove("hide");{const hk=$("#sp-hook");if(hk){hk.textContent=head;hk.classList.remove("hide")}}
   const legs=s.order.legs||[],sd=legs.length&&legs.every(l=>(l.side||s.order.side||"sell")==="sell")?"sell":legs.every(l=>(l.side||s.order.side)==="buy")?"buy":"trade";
@@ -1501,7 +1517,7 @@ function spRail(){const el=$("#sp-rail");if(!el||!SP.res)return;
   else nx=`Walk-through done${fixSkip?" (no fix was needed after this move)":""}. <b>Reset demo</b> runs it again.`;
   el.innerHTML=st.map((x,i)=>`<span class="st ${i===cur?"now":x[2]?"skip":x[1]?"done":""}">${x[1]&&!x[2]&&i!==cur?"✓ ":""}${x[0]}</span>`).join("")+`<span class="nx"><span>${nx}</span>${go?'<button class="act pri" id="sp-go" style="padding:4px 10px;font-size:12px">'+go[0]+'</button>':""}</span>`;
   if(go)$("#sp-go").onclick=go[1];
-  const tl=document.querySelector("#sp-xbot .xbbox.dec,#sp-xbot .s2-card.dec"),use=document.querySelector("#sp-xbot .s2-use");if(use&&spSimpleUI()&&cur===0&&o&&go){use.onclick=go[1];const g=$("#sp-go");if(g)g.classList.add("hide")}
+  const tl=document.querySelector("#sp-xbot .xbbox.dec"),use=document.querySelector("#sp-xbot .s2-use");if(use&&spSimpleUI()&&cur===0&&o&&go){use.onclick=go[1];const g=$("#sp-go");if(g)g.classList.add("hide")}
   else if(tl){const old=tl.querySelector(".sp-next");if(old)old.remove();
     if(spSimpleUI()&&cur===0&&o&&go){const b=document.createElement("button");b.className="act pri sp-next";b.type="button";b.textContent=go[0];b.onclick=go[1];tl.appendChild(b);const g=$("#sp-go");if(g)g.classList.add("hide")}}}
 // one line for a receipt's Why: each bot's signed part of the loss in the scenario that sets the stress (server numbers, negative = offsets)
