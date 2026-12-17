@@ -253,6 +253,7 @@ body.simple .sp-lock .act{background:#15161a;border:1px solid #33343b;border-rad
  #sp-after .s2-card .n{font-size:26px;margin-top:8px}#sp-after .s2-box.hg{margin-top:14px}
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap" rel="stylesheet">
 </head>
 <body>
 <script>try{if(localStorage.getItem("sentinel_ui")!=="full"&&!/[?&]ui=full/.test(location.search))document.body.classList.add("simple")}catch(e){if(!/[?&]ui=full/.test(location.search))document.body.classList.add("simple")}</script>
@@ -2138,5 +2139,41 @@ body.simple input[type=range]:focus-visible{outline:none}body.simple input[type=
  if(!red)new MutationObserver(()=>{const t=document.getElementById("tr-tip");if(t&&!t.dataset.obs){t.dataset.obs=1;new MutationObserver(()=>{t.classList.remove("pop");void t.offsetWidth;t.classList.add("pop")}).observe(t,{childList:true})}}).observe(document.body,{childList:true});
 })();
 </script>
+<style id="ds">
+/* Design-system pass: tokens, type, pills, shells and selector from the team's DESIGN.md, dark-stage variants. No source art, marks or copy. */
+:root{--d-blue:#124c96;--d-navy:#11315f;--d-stage:#0a376d;--d-stage-edge:#0b2346;--d-sel:#114573;--d-sel-edge:#012b50;--d-mist:#b8c7d5;--d-copy:#9db0c5;--d-ivory:#fffffd;--d-pill-edge:#e1dbd2;--d-sky:#26a4ff;--d-in:cubic-bezier(.33,1,.68,1)}
+/* display type: heavy tight grotesk, punch-line rhythm; Inter stays for every functional label */
+body.simple .s2-h1,body.simple #sp-xbot .s2-card.dec .n{font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.05em;font-feature-settings:"cv11"}
+body.simple .s2-h1{line-height:1.06}
+/* opening = midnight stage: bounded navy panel, seam lip, muted stage copy */
+body.simple #sp-top{background:var(--d-stage)!important;border:1px solid var(--d-stage-edge)!important;border-radius:30px!important;box-shadow:0 2px 0 var(--d-stage-edge)!important}
+body.simple #sp-top .tm-line{color:var(--d-copy)}body.simple #sp-top .tm-uid{color:var(--d-mist)}
+body.simple #sp-top .pf{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:24px;box-shadow:0 1px 0 var(--d-stage-edge)}
+body.simple #sp-top .pf:hover{border-color:rgba(255,255,255,.3)}
+/* card shells: 24px corners, solid seam instead of soft elevation */
+.s2-card,.s2-box,.s2-auto,.s2-why{border-radius:24px}
+/* pressable tokens: pill, keyline, solid lower lip; press sinks into the lip */
+body.simple .s2-btn.pri{background:var(--d-ivory);color:var(--d-blue);border:1px solid var(--d-pill-edge);box-shadow:0 2px 0 var(--d-pill-edge);border-radius:999px;font:800 15px/20px Inter,system-ui,sans-serif;min-height:44px;padding:0 22px}
+body.simple .s2-btn.pri:hover:not(:disabled){box-shadow:0 3px 0 var(--d-pill-edge);filter:none;transform:translateY(-1px)}
+body.simple .s2-btn.pri:active:not(:disabled){box-shadow:0 0 0 var(--d-pill-edge);transform:translateY(2px)}
+body.simple #sp-tour{background:var(--d-ivory);color:var(--d-blue);border:1px solid var(--d-pill-edge);box-shadow:0 2px 0 var(--d-pill-edge);font:800 13px/18px Inter,system-ui,sans-serif;padding:7px 16px}
+body.simple #sp-tour:hover{box-shadow:0 3px 0 var(--d-pill-edge);filter:none}
+body.simple #sp-tour:active{box-shadow:0 0 0 var(--d-pill-edge)}
+body.simple #sp-reset{background:transparent;border:1px solid rgba(255,255,255,.22);color:#dfe6ee;border-radius:999px;box-shadow:none}
+body.simple #sp-reset:hover{border-color:rgba(255,255,255,.45)}
+/* REDUCE/HEDGE chooser = benefit selector: selected row gets the edge and lip, others stay transparent */
+.s2-seg button[aria-checked="true"],.s2-seg button.on{background:var(--d-sel)!important;color:#fff!important;box-shadow:inset 0 0 0 1px var(--d-sel-edge),0 1px 0 var(--d-sel-edge)}
+/* slider accent from the palette's sky blue */
+body.simple input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--d-sky) 0,var(--d-sky) var(--p),#2a2b31 var(--p),#2a2b31 100%)}
+body.simple input[type=range]::-moz-range-progress{background:var(--d-sky)}
+body.simple #sp-top input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--d-sky) 0,var(--d-sky) var(--p),rgba(255,255,255,.18) var(--p),rgba(255,255,255,.18) 100%)}
+/* motion tokens: 200ms paint/shadow, 0.6s scale-in */
+.pf,.s2-card,.s2-seg button{transition-duration:.2s}
+html.anim body.simple .s2-proof .pf{animation:dsIn .6s var(--d-in) both}
+html.anim body.simple .s2-proof .pf:nth-child(2){animation-delay:.06s}html.anim body.simple .s2-proof .pf:nth-child(3){animation-delay:.12s}html.anim body.simple .s2-proof .pf:nth-child(4){animation-delay:.18s}
+@keyframes dsIn{0%{opacity:0;transform:scale(.94)}100%{opacity:1;transform:none}}
+@media(max-width:700px){body.simple #sp-top{border-radius:24px!important}body.simple #sp-top #sp-tour{padding:3px 10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){html.anim body.simple .s2-proof .pf{animation:none!important}}
+</style>
 </body>
 </html>
