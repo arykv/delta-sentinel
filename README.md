@@ -2,7 +2,7 @@
 
 Team Claudus (Masters' Union) · Techfest IIT Bombay 2026 × Delta Exchange, Algo Trading Innovation Challenge.
 
-**Live demo:** https://sentinel-flax-psi.vercel.app (paper mode) · **Code:** https://github.com/arykv/delta-sentinel
+**Live demo:** https://sentinel-flax-psi.vercel.app (paper mode) · **Code:** https://github.com/arykv/delta-sentinel · **2-page README (PDF):** [submission/DeltaSentinel_README_TeamClaudus.pdf](submission/DeltaSentinel_README_TeamClaudus.pdf)
 
 Delta Sentinel is one risk supervisor across all of a trader's bots on Delta's Algo Marketplace. Before any bot's
 order goes in, it reprices the whole account (every option leg at its own implied vol) under a stress test (BTC ±5%

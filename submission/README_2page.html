@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Delta Sentinel · Team Claudus · 2-page README</title>
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#14181f;--mut:#5a6372;--line:#e3e6ec;--teal:#0f9e84;--amb:#c77d06;--red:#cf3b3f;--blue:#2f6fde;--bg:#f6f8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:13mm 14mm 11mm;position:relative;overflow:hidden;page-break-after:always}
+.page:last-child{page-break-after:auto}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:.02em}
+.logo{width:22px;height:22px;border-radius:6px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.team{font-size:10.5px;color:var(--mut);text-align:right;line-height:1.35}
+h1{font-size:23px;line-height:1.2;margin:10px 0 4px;letter-spacing:-.01em}
+.lede{font-size:12px;color:var(--mut);line-height:1.45}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}
+.link{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:11px}
+.link b{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.link a{color:var(--blue);text-decoration:none;font-weight:600;font-size:12px}
+h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:11px 0 5px}
+p,li{font-size:11.2px;line-height:1.45}
+ul{padding-left:15px} li{margin:2px 0}
+.strip{display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr 14px 1.15fr;align-items:center;gap:4px;margin:6px 0}
+.c{border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:#fff}
+.c .l{font-size:9.5px;color:var(--mut)} .c .n{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;margin:2px 0}
+.c .s{font-size:9.5px}
+.c.r{border-color:#f0b9ba;background:#fff6f6} .c.a{border-color:#f1d29c;background:#fffaf0}
+.arr{text-align:center;color:var(--mut);font-size:13px}
+.ok{color:var(--teal)} .bad{color:var(--red)} .am{color:var(--amb)}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:5px 0}
+.five div{border:1px solid var(--line);border-radius:7px;padding:5px 6px;font-size:9.8px;line-height:1.3}
+.five b{display:block;font-size:10.5px;margin-bottom:1px}
+.shot{width:100%;border:1px solid var(--line);border-radius:8px;margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{width:100%;border-collapse:collapse;font-size:10.6px;margin-top:3px}
+td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+td.n{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px}
+pre{font-family:ui-monospace,Menlo,monospace;font-size:9.6px;background:#0f141b;color:#e6edf3;border-radius:7px;padding:7px 9px;line-height:1.45;white-space:pre-wrap}
+.foot{position:absolute;left:14mm;right:14mm;bottom:6mm;font-size:8.8px;color:var(--mut);display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
+</style></head><body>
+
+<section class="page">
+  <div class="top"><div class="brand"><span class="logo">D</span>Delta Sentinel</div>
+    <div class="team">Team Claudus · Masters' Union<br>Techfest IIT Bombay 2026 × Delta Exchange · Algo Trading Innovation Challenge</div></div>
+  <h1>Each bot passes its own check. Together they can break your loss limit.</h1>
+  <p class="lede">Delta Sentinel is one risk check across all of a trader's bots on Delta's Algo Marketplace. Before any bot's order reaches Delta, it reprices the <b>whole account</b> under a stress test and answers in one word: APPROVE, REDUCE, HEDGE, BLOCK or HOLD, with the reason in plain English.</p>
+  <div class="links">
+    <div class="link"><b>Live web app (open and use, no login)</b><a href="https://sentinel-flax-psi.vercel.app/?book=admit_27oct">sentinel-flax-psi.vercel.app</a></div>
+    <div class="link"><b>Code repository</b><a href="https://github.com/arykv/delta-sentinel">github.com/arykv/delta-sentinel</a></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p>Retail traders run several bots at once. Delta's help page says Marketplace subscriptions are isolated, and each bot's risk control sees only itself. Two option sellers can bet on the same calm BTC, so a move that each bot survives alone can break the trader's budget together. Margin asks "is there enough collateral?". Nobody asks "does the whole book fit what this trader can afford to lose?"</p>
+
+  <h2>The journey (a real hour from our replay, 27 Oct 2026, 12:00 UTC)</h2>
+  <p>The straddle bot asks to sell 1 BTC while the strangle bot is already open. Budget: $3,000. Stress test: BTC ±5% with implied vol +10 points.</p>
+  <div class="strip">
+    <div class="c"><div class="l">1 · Open positions alone</div><div class="n">$1,166</div><div class="s ok">✓ within budget</div></div><div class="arr">→</div>
+    <div class="c"><div class="l">2 · New order alone · 1 BTC</div><div class="n">$2,622</div><div class="s ok">✓ within budget</div></div><div class="arr">→</div>
+    <div class="c r"><div class="l">3 · Both in one account</div><div class="n bad">$3,163</div><div class="s bad">✗ over by $163</div></div><div class="arr">→</div>
+    <div class="c a"><div class="l">4 · Sentinel decides</div><div class="n am">REDUCE</div><div class="s">allow 0.931 BTC, or HEDGE: keep 1 BTC + wings (~$144), worst loss $2,242</div></div>
+  </div>
+  <div class="five">
+    <div><b class="ok">APPROVE</b>fits the budget, send as is</div>
+    <div><b class="am">REDUCE</b>largest size that fits, in 0.001 BTC contracts</div>
+    <div><b style="color:var(--blue)">HEDGE</b>keep the size, buy protective wings</div>
+    <div><b class="bad">BLOCK</b>no safe size, or the market-health lock is on</div>
+    <div><b style="color:var(--mut)">HOLD</b>quotes too old to judge</div>
+  </div>
+  <img class="shot" src="simple_view.png" alt="Simple view of the live app on the 27 Oct book">
+  <p style="font-size:10px;color:var(--mut);margin-top:3px"><b>Try it:</b> move the budget slider, pick another book (live Delta quotes, a fat-finger 10x order, a BTC −10% crash), or drag the BTC / vol / time sliders. The decision, the numbers and the explanation change every time. <b>Ask Sentinel</b> answers "why this size?" or "what if BTC falls 5%?" from the numbers on screen.</p>
+  <div class="foot"><span>Delta Sentinel · 2-page README · page 1 of 2</span><span>Paper mode on the hosted link · BTC options and perpetuals · all numbers from the app and the repo</span></div>
+</section>
+
+<section class="page">
+  <div class="top"><div class="brand"><span class="logo">D</span>Delta Sentinel</div><div class="team">How it works · Case for Delta · Run it</div></div>
+
+  <div class="two">
+  <div>
+  <h2>How it works (real APIs, real model)</h2>
+  <ul>
+    <li><b>Live Delta data:</b> BTC options chain, marks and candles from Delta India's public API (no key, works from any server).</li>
+    <li><b>Stress engine</b> (<code>supervisor.py</code>): Black-Scholes repricing of every leg at its own implied vol; a linear programme finds the reduce-only fixes that close the fewest contracts.</li>
+    <li><b>AI that decides</b>: a Bayesian change-point detector (<code>health.py</code>) locks new risk in violent markets (it fired live on 17 Dec, health 22); a frozen ridge volatility forecast plus 10,000 simulated paths (<code>tqe.py</code>) can only shrink an order.</li>
+    <li><b>AI that explains</b>: Google Gemini words the decision. An answer with any number Sentinel did not compute, or with advice words, is thrown out for a fixed template.</li>
+    <li><b>Real orders on Delta's testnet</b>, 17 Dec: Sentinel cut a short BTC strangle from 50 to 48 contracts a leg; call order <b>2182448417</b> filled 48 @ 405, put <b>2182448418</b> cancelled after 60 s. A BTCUSD perpetual order (<b>2182418438</b>) was placed, resized and cancelled. Delta's raw replies: <code>/testnet_proof.json</code>.</li>
+  </ul>
+  </div>
+  <div>
+  <h2>Plugs into AlgoHub with one call</h2>
+  <pre>Bot / TradingView alert
+  → POST /api/v1/precheck   (header X-Sentinel-Key)
+  ← {"decision":"REDUCE","allowed_btc":0.931,
+     "reason":"...","hedge":{...}}
+  → Delta POST /v2/orders  (only what was allowed)</pre>
+  <ul style="margin-top:5px">
+    <li>Fails closed (bad request or timeout = send nothing new); exits always pass.</li>
+    <li>Idempotent <code>signal_id</code>; a changed body gets HTTP 409; stale signals are blocked.</li>
+    <li>p50 14.0 ms, p95 40.8 ms on one process; 210 automated tests, CI on Python 3.10–3.13.</li>
+  </ul>
+  </div>
+  </div>
+
+  <h2>The case for Delta (numbers the prototype produces)</h2>
+  <table>
+    <tr><th>What Delta gets</th><th>Number</th><th>Source in the repo</th></tr>
+    <tr><td><b>More orders kept than a hard limit.</b> A hard account limit drops the whole order; Sentinel keeps the largest part that fits.</td><td class="n">+22% BTC<br>+16% fees</td><td>Admission study, 2,017 hours, 0 orders over budget (<code>research/audit2/out/admission_flow.md</code>)</td></tr>
+    <tr><td><b>Volume kept with HEDGE.</b> Instead of cutting, keep the size and buy wings: more option notional than the unmanaged bots.</td><td class="n">+9.31% notional</td><td>38 orders, worst loss always within budget; fees still −7.31% (wings are cheap). Post-hoc what-if (<code>hedge_volume.md</code>)</td></tr>
+    <tr><td><b>Traders stay solvent, so they stay.</b> One $40,000 account, two option bots, 17 Sep – 10 Dec 2026.</td><td class="n">−4.46% vs −47.07%</td><td>Account replay (<code>FINAL_EVIDENCE.md</code>). Sentinel protected by trading less, not by picking trades.</td></tr>
+    <tr><td><b>A safety label for every Marketplace strategy.</b> Live X-ray of Delta's own strategy data: what each strategy holds and what a stress move would cost.</td><td class="n">15 strategies<br>2,427 subs</td><td>Public <code>/v2/strategies</code> endpoints, read live in the app (Marketplace card)</td></tr>
+  </table>
+  <div class="box"><p><b>Honest trade-off and the pilot.</b> Sentinel trades less in some hours, so it can lower fees per trader; its value is traders who survive a bad week and keep trading. Retention is not measured yet, so we propose a 90-day opt-in pilot: shadow mode first, then recommendations to a random half of multi-bot users, measuring retention, margin calls and net fees per trader against the control group, with a kill rule if net fees per trader fall.</p></div>
+
+  <div class="two">
+  <div>
+  <h2>Run it locally (2 minutes)</h2>
+  <pre>python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python server.py        # http://localhost:8800
+.venv/bin/python -m unittest discover -s tests</pre>
+  <p style="margin-top:4px;font-size:10.2px">Optional: <code>DELTA_TESTNET_API_KEY</code> / <code>_SECRET</code> (Delta India demo account, IP-whitelisted) to send testnet orders from the Order gate tab; <code>GEMINI_API_KEY</code> for the plain-words answers. Production hosts are refused in code.</p>
+  </div>
+  <div>
+  <h2>Limits we state up front</h2>
+  <ul>
+    <li>The hosted link is paper mode: Delta accepts trading keys only from whitelisted Indian IPs. Orders run from the team laptop on testnet.</li>
+    <li>BTC only. The AI keeps accounts inside the budget; it does not pick winning trades.</li>
+    <li>All evidence is historical replay; our own retracted figure (+9.1%) is documented in the repo.</li>
+  </ul>
+  </div>
+  </div>
+  <div class="foot"><span>Delta Sentinel · 2-page README · page 2 of 2</span><span>Live: sentinel-flax-psi.vercel.app · Code: github.com/arykv/delta-sentinel</span></div>
+</section>
+</body></html>
