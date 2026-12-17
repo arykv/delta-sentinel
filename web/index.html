@@ -333,6 +333,7 @@ body.simple:not(.det) #sp-verdict:not(.err):not(.ld){display:none}
 <main id="v-delta" class="hide">
   <div class="grid">
     <section>
+      <div class="panel" id="mk-panel"><h2>Delta's Algo Marketplace today (live from Delta's public API)</h2><div id="mk-out" class="small muted">Reading Delta's strategy list…</div></div>
       <div class="panel xb" id="dc-flow"><h2>Order flow · the same order under three rules</h2><div class="small muted">Computing on the server…</div></div>
       <div class="panel" id="af-panel"><h2>Over 12 weeks · every order under each rule, Delta's recorded marks</h2><div class="small muted">Loading…</div></div>
       <div class="panel" id="co-panel"><h2>Lifetime fees · do traders who lose less keep trading longer?</h2>
@@ -1057,8 +1058,22 @@ async function loadHow(){
     if(!d.ok)throw new Error(d.error||"check failed");
     el.classList.remove("muted");el.innerHTML=`One rules check on the live book (${p.positions.length} open legs plus the new order) took <b>${d.compute_ms} ms</b> on this server just now. The AI check (10,000 paths) runs separately, once per new order.`}
   catch(e){el.dataset.done="";el.textContent="Timing unavailable: "+e.message}}
+let MK=0;
+async function loadMarket(){const el=$("#mk-out");if(!el||MK)return;MK=1;
+  try{const d=await J("/api/marketplace");if(!d.ok)throw new Error(d.error||"unavailable");
+    const c=(k,v,s)=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="small muted">${s}</div></div>`,n=x=>Number(x).toLocaleString("en-US");
+    const t=d.fetched_utc?esc(d.fetched_utc.replace("T"," ").slice(0,16))+" UTC":"time not recorded",sh=d.same_contract_same_side||[],bo=d.btc_options;
+    const pair=sh.length?`Right now ${sh.map(g=>`${g.strategies.map(x=>`<b>${esc(x.strategy)}</b>`).join(" and ")} both hold a <b>${esc(g.side)} ${esc(g.product_symbol)}</b> position`).join("; ")} (Delta's positions field): a trader who copies both would hold that position twice, through two separate subscriptions. `:"";
+    el.classList.remove("muted");
+    el.innerHTML=`<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:0">${c("Live strategies",n(d.strategies),`${n(d.options.strategies)} options · ${n(d.futures.strategies)} futures (Delta's tags)`)
+      +c("Subscriptions",n(d.subscriptions),"summed per strategy: a trader in two strategies counts twice")
+      +c("Capital in strategies",fmt(d.aum_usd,2),`sum of Delta's "aum" field, ${n(d.aum_strategies)} USD-settled strategies`)
+      +c("Trading BTC",`${n(d.btc.strategies)} of ${n(d.strategies)}`,`${n(bo.strategies)} of them BTC options: ${n(bo.subscriptions)} subscriptions, ${fmt(bo.aum_usd,2)} (underlying read from the name)`)}</div>
+     <p style="margin:8px 0 0">${pair}Delta's list reports every strategy on its own and has no per-trader view, so nothing on it shows when one trader's subscriptions stack the same risk. Sentinel adds up every bot a trader runs before a new order goes in.</p>
+     <div class="dim" style="margin-top:6px">Source: GET ${esc(String(d.source||"").replace(/^https?:\/\//,""))} (Delta India public API, no keys) · fetched ${t} · ${d.live?"live, re-read at most every 15 minutes":"saved snapshot: Delta did not answer just now"}</div>`}
+  catch(e){MK=0;el.innerHTML=`<span class="muted">Delta's strategy list is unavailable right now: ${esc(e.message)}</span>`}}
 async function loadDelta(){
-  loadFlow();
+  loadFlow();loadMarket();
   if(!DC){DC=await J("/api/delta_case");if(DC.error){$("#dc-note").textContent=DC.error;return}
     const o=DC.policies.map(r=>`<option value="${esc(r.key)}">${esc(r.label)}</option>`).join("");$("#dc-a").innerHTML=o;$("#dc-b").innerHTML=o;
     $("#dc-a").value="A_unmanaged";$("#dc-b").value="E_v3_tqe";["#dc-a","#dc-b","#dc-n"].forEach(k=>$(k).oninput=renderDelta);

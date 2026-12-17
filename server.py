@@ -763,6 +763,9 @@ class H(SimpleHTTPRequestHandler):
             return self._json(d or {"error": "not generated (run delta_case.py)"})
         if u.path == "/api/corrected":
             return self._json(_read("corrected_evidence.json") or {"error": "not generated"})
+        if u.path == "/api/marketplace":                   # Delta's public strategy list (GET, no keys): live, cached 15 min, else snapshot
+            import marketplace
+            return self._json(marketplace.view())
         if u.path == "/api/study":
             f = HERE / "data" / "study_summary.json"
             return self._json(json.loads(f.read_text()) if f.exists() else {"error": "not generated"})

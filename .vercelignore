@@ -25,3 +25,7 @@ WHERE_WE_ARE.md
 # the hosted execution-cost panel then reports from the 16 Dec+ recordings and states its sample size
 data/quotes/2026-12-15.jsonl
 data/quotes/recorder.log
+# Claude Code worktrees (full copies of this repo, 45 MB each) and design-tool notes: never part of the hosted app.
+# Without this line every worktree was uploaded and bundled into api/index.py (503 MB > 500 MB limit on 17 Dec).
+.claude
+.impeccable

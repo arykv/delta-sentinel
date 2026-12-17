@@ -124,7 +124,7 @@ limits: [docs/PRECHECK_API.md](docs/PRECHECK_API.md). The How it works tab sends
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python 3.9 or newer (tests pass on 3.9.6 with numpy 2.0 and on 3.14)
 .venv/bin/python server.py                      # http://localhost:8800
-.venv/bin/python -m unittest discover -s tests  # 161 tests
+.venv/bin/python -m unittest discover -s tests  # 173 tests
 ```
 **Testnet key:** create it yourself on Delta India's Demo account (Read + Trading, your own IP whitelisted). Either
 export `DELTA_TESTNET_API_KEY` and `DELTA_TESTNET_API_SECRET` before starting the server, or put those two

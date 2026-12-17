@@ -1,0 +1,508 @@
+{
+ "source": "https://cdn.india.deltaex.org/v2/strategies",
+ "fetched_unix": 1797505236.9040372,
+ "fetched_utc": "2026-12-17T11:00:36Z",
+ "note": "Delta India public strategy list, trimmed to the fields marketplace.py reads (GET, no keys).",
+ "result": [
+  {
+   "id": 4,
+   "name": "XRP Directional",
+   "tags": [
+    "Futures",
+    "Directional",
+    "Hybrid Swing",
+    "1x Leverage",
+    "Reinvested"
+   ],
+   "stats": {
+    "subscribers": 912,
+    "pnl": "41809.83",
+    "aum": "299182.03"
+   },
+   "specs": {
+    "launch_date": "2025-12-13",
+    "settling_asset_id": 14,
+    "no_of_legs": 1,
+    "max_subscribed_users": 2000,
+    "leg_keys": [
+     "leg_1"
+    ],
+    "leg_1": {
+     "commission_rate": "0.0003",
+     "leverage": 1
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 9,
+   "name": "BTC Intraday Option Scalper",
+   "tags": [
+    "Intraday",
+    "Non-Directional",
+    "Options",
+    "Selected Days",
+    "Harvest",
+    "25x Leverage"
+   ],
+   "stats": {
+    "subscribers": 111,
+    "pnl": "-401.89",
+    "aum": "20860.33"
+   },
+   "specs": {
+    "launch_date": "2025-12-20",
+    "settling_asset_id": 14,
+    "no_of_legs": 2,
+    "max_subscribed_users": 1000,
+    "leg_keys": [
+     "leg_1",
+     "leg_2"
+    ],
+    "leg_1": {
+     "leverage": 25
+    },
+    "leg_2": {
+     "leverage": 25
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 11,
+   "name": "ETH Momentum",
+   "tags": [
+    "Futures",
+    "Directional",
+    "Hybrid Swing",
+    "1x Leverage",
+    "Reinvested"
+   ],
+   "stats": {
+    "subscribers": 97,
+    "pnl": "-1365.84",
+    "aum": "18155.23"
+   },
+   "specs": {
+    "launch_date": "2026-03-06",
+    "settling_asset_id": 14,
+    "no_of_legs": 1,
+    "max_subscribed_users": 1000,
+    "leg_keys": [
+     "leg_1"
+    ],
+    "leg_1": {
+     "commission_rate": "0.0003",
+     "leverage": 1
+    }
+   },
+   "positions": [
+    {
+     "product_symbol": "ETHUSD",
+     "size": -1121,
+     "entry_price": "1468.150000000000000000",
+     "margin_mode": "isolated",
+     "updated_at": "2026-12-17T06:03:57.527084Z"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "SOL Trend Scout",
+   "tags": [
+    "Futures",
+    "Directional",
+    "Reinvested",
+    "1x Leverage"
+   ],
+   "stats": {
+    "subscribers": 79,
+    "pnl": "-5405.56",
+    "aum": "34846.46"
+   },
+   "specs": {
+    "launch_date": "2026-04-15",
+    "settling_asset_id": 14,
+    "no_of_legs": 1,
+    "max_subscribed_users": 1000,
+    "leg_keys": [
+     "leg_1"
+    ],
+    "is_private?": false,
+    "leg_1": {
+     "commission_rate": "0.0003",
+     "leverage": 1
+    }
+   },
+   "positions": [
+    {
+     "product_symbol": "SOLUSD",
+     "size": -566,
+     "entry_price": "56.997531666666666667",
+     "margin_mode": "isolated",
+     "updated_at": "2026-12-17T06:31:25.407185Z"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "BTC Adaptive Algo",
+   "tags": [
+    "Futures",
+    "Directional",
+    "Reinvested",
+    "1x Leverage",
+    "Adaptive Algo"
+   ],
+   "stats": {
+    "subscribers": 22,
+    "pnl": "-45.94",
+    "aum": "15052.49"
+   },
+   "specs": {
+    "launch_date": "2026-04-14",
+    "settling_asset_id": 14,
+    "no_of_legs": 1,
+    "max_subscribed_users": 1000,
+    "leg_keys": [
+     "leg_1"
+    ],
+    "is_private?": "false",
+    "leg_1": {
+     "commission_rate": "0.0003",
+     "leverage": 1
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 16,
+   "name": "BTC Consistent Strangles",
+   "tags": [
+    "Options",
+    "Strangle",
+    "15x leverage",
+    "Low Volatility",
+    "Harvest"
+   ],
+   "stats": {
+    "subscribers": 375,
+    "pnl": "15688.11",
+    "aum": "222854.97"
+   },
+   "specs": {
+    "launch_date": "2026-05-15",
+    "settling_asset_id": 14,
+    "no_of_legs": 2,
+    "max_subscribed_users": 2000,
+    "leg_keys": [
+     "leg_1",
+     "leg_2"
+    ],
+    "is_private?": "false",
+    "leg_1": {
+     "leverage": 15
+    },
+    "leg_2": {
+     "leverage": 15
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 17,
+   "name": "BTC Profit Engine",
+   "tags": [
+    "Options",
+    "Premium Selling",
+    "25x leverage",
+    "Low/Medium Volatility",
+    "Harvest"
+   ],
+   "stats": {
+    "subscribers": 55,
+    "pnl": "-784.22",
+    "aum": "8808.11"
+   },
+   "specs": {
+    "launch_date": "2026-05-15",
+    "settling_asset_id": 14,
+    "no_of_legs": 2,
+    "max_subscribed_users": 1000,
+    "leg_keys": [
+     "leg_1",
+     "leg_2"
+    ],
+    "is_private?": "false",
+    "leg_1": {
+     "leverage": 25
+    },
+    "leg_2": {
+     "leverage": 25
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 18,
+   "name": "ETH Consistent Strangles",
+   "tags": [
+    "Options",
+    "Strangle",
+    "10x leverage",
+    "Medium Volatility",
+    "Harvest"
+   ],
+   "stats": {
+    "subscribers": 340,
+    "pnl": "-29519.89",
+    "aum": "101462.91"
+   },
+   "specs": {
+    "launch_date": "2026-06-05",
+    "settling_asset_id": 14,
+    "no_of_legs": 2,
+    "max_subscribed_users": 1500,
+    "leg_keys": [
+     "leg_1",
+     "leg_2"
+    ],
+    "is_private?": false,
+    "leg_1": {
+     "leverage": 10
+    },
+    "leg_2": {
+     "leverage": 10
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 19,
+   "name": "ETH Precision Switch",
+   "tags": [
+    "Futures",
+    "Directional",
+    "1x leverage",
+    "Reinvested"
+   ],
+   "stats": {
+    "subscribers": 52,
+    "pnl": "-84.76",
+    "aum": "6755.64"
+   },
+   "specs": {
+    "launch_date": "2026-07-09",
+    "settling_asset_id": 14,
+    "no_of_legs": 1,
+    "max_subscribed_users": 200,
+    "leg_keys": [
+     "leg_1"
+    ],
+    "is_private?": false,
+    "leg_1": {
+     "commission_rate": "0.0003",
+     "leverage": 1
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 20,
+   "name": "ETH Trend Edge",
+   "tags": [
+    "Futures",
+    "Directional",
+    "1x leverage",
+    "Reinvested"
+   ],
+   "stats": {
+    "subscribers": 81,
+    "pnl": "1040.96",
+    "aum": "20342.22"
+   },
+   "specs": {
+    "launch_date": "2026-07-09",
+    "settling_asset_id": 14,
+    "no_of_legs": 1,
+    "max_subscribed_users": 1000,
+    "leg_keys": [
+     "leg_1"
+    ],
+    "is_private?": false,
+    "leg_1": {
+     "commission_rate": "0.0003",
+     "leverage": 1
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 21,
+   "name": "ETH Momentum - 2X Leverage",
+   "tags": [
+    "Futures",
+    "Directional",
+    "2x leverage",
+    "Reinvested",
+    "Hybrid Swing"
+   ],
+   "stats": {
+    "subscribers": 166,
+    "pnl": "6816.97",
+    "aum": "46335.60"
+   },
+   "specs": {
+    "launch_date": "2026-07-11",
+    "settling_asset_id": 14,
+    "no_of_legs": 1,
+    "max_subscribed_users": 1000,
+    "leg_keys": [
+     "leg_1"
+    ],
+    "is_private?": false,
+    "leg_1": {
+     "commission_rate": "0.0003",
+     "leverage": 2
+    }
+   },
+   "positions": [
+    {
+     "product_symbol": "ETHUSD",
+     "size": -4133,
+     "entry_price": "1695.877077595982504455",
+     "margin_mode": "isolated",
+     "updated_at": "2026-12-17T04:07:32.063267Z"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "name": "BTC Adaptive Algo - 2X Leverage",
+   "tags": [
+    "Futures",
+    "Directional",
+    "2x leverage",
+    "Reinvested",
+    "Adaptive Algo"
+   ],
+   "stats": {
+    "subscribers": 28,
+    "pnl": "384.33",
+    "aum": "10726.05"
+   },
+   "specs": {
+    "launch_date": "2026-07-11",
+    "settling_asset_id": 14,
+    "no_of_legs": 1,
+    "max_subscribed_users": 1000,
+    "leg_keys": [
+     "leg_1"
+    ],
+    "is_private?": false,
+    "leg_1": {
+     "commission_rate": "0.0003",
+     "leverage": 2
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 24,
+   "name": "BTC Smart Zones Pro",
+   "tags": [
+    "Demand Supply Zone",
+    "Futures",
+    "Medium Volatility",
+    "Reinvested",
+    "2x leverage"
+   ],
+   "stats": {
+    "subscribers": 18,
+    "pnl": "-1286.39",
+    "aum": "2645.95"
+   },
+   "specs": {
+    "launch_date": "2026-07-15",
+    "settling_asset_id": 14,
+    "no_of_legs": 1,
+    "max_subscribed_users": 200,
+    "leg_keys": [
+     "leg_1"
+    ],
+    "is_private?": false,
+    "leg_1": {
+     "commission_rate": "0.0003",
+     "leverage": 2
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 26,
+   "name": "Quant Gold Edge",
+   "tags": [
+    "Futures",
+    "Directional",
+    "Hybrid Swing",
+    "5x Leverage",
+    "Reinvested",
+    "Gold"
+   ],
+   "stats": {
+    "subscribers": 19,
+    "pnl": "-379.88",
+    "aum": "3020.59"
+   },
+   "specs": {
+    "launch_date": "2026-10-08",
+    "settling_asset_id": 14,
+    "no_of_legs": 1,
+    "max_subscribed_users": 1000,
+    "leg_keys": [
+     "leg_1"
+    ],
+    "is_private?": false,
+    "leg_1": {
+     "commission_rate": "0.0003",
+     "leverage": 5
+    }
+   },
+   "positions": []
+  },
+  {
+   "id": 27,
+   "name": "ETH Night Premium Pro",
+   "tags": [
+    "ETH Option Selling",
+    "Options",
+    "25x leverage",
+    "Night Session Focus",
+    "Theta Decay"
+   ],
+   "stats": {
+    "subscribers": 67,
+    "pnl": "-3177.99",
+    "aum": "12788.53"
+   },
+   "specs": {
+    "launch_date": "2026-10-08",
+    "settling_asset_id": 14,
+    "no_of_legs": 2,
+    "max_subscribed_users": 1000,
+    "leg_keys": [
+     "leg_1",
+     "leg_2"
+    ],
+    "is_private?": false,
+    "leg_1": {
+     "leverage": 25
+    },
+    "leg_2": {
+     "leverage": 25
+    }
+   },
+   "positions": []
+  }
+ ]
+}
